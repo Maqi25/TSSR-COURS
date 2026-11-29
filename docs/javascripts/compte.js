@@ -37,6 +37,7 @@
     "tssr-tableau-reglages",
     "tssr-tableau-historique",
     "tssr-postits",
+    "tssr-tableau-reco",
     "tssr-planning-revision",
     "tssr-visited-pages",
     "tssr-recent-pages",

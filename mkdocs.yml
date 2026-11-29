@@ -59,13 +59,13 @@ extra_css:
   - stylesheets/menu-anime.css?v=20261126-1
   - stylesheets/methodologie.css?v=20261123-1
   - stylesheets/compte.css?v=20261127-1
-  - stylesheets/tableau-de-bord.css?v=20261127-4
+  - stylesheets/tableau-de-bord.css?v=20261129-2
   - stylesheets/postit.css?v=20261127-1
 
 extra_javascript:
   # compte en premier : il doit voir toutes les écritures des autres scripts
   - javascripts/compte-config.js?v=20261125-2
-  - javascripts/compte.js?v=20261127-3
+  - javascripts/compte.js?v=20261129-1
   - javascripts/activite.js?v=20261127-1
   - javascripts/mermaid-survol.js?v=20261121-1
   - javascripts/theme.js?v=20261123-2
@@ -83,7 +83,7 @@ extra_javascript:
   - javascripts/menu-anime.js?v=20261123-1
   - javascripts/methodologie.js?v=20261123-2
   - javascripts/suivi-tp.js?v=20261125-1
-  - javascripts/tableau-de-bord.js?v=20261127-3
+  - javascripts/tableau-de-bord.js?v=20261129-2
   - javascripts/postit.js?v=20261127-1
 
 markdown_extensions:

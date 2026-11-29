@@ -498,3 +498,335 @@ html.tdb-ouvert { overflow: hidden; }
   .tdb-modal[open] { animation: none; }
   .tdb-fermer:hover { transform: none; }
 }
+
+/* ==========================================================================
+   Animations « fun » du tableau de bord
+   ========================================================================== */
+/* tuiles en cascade */
+.md-typeset .tdb-tuile {
+  animation: tdb-monte 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.md-typeset .tdb-tuile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px -14px var(--md-accent-fg-color);
+}
+
+/* cartes : apparition douce */
+.md-typeset .tdb-carte { animation: tdb-monte 0.55s ease both; animation-delay: 0.25s; }
+
+@keyframes tdb-monte {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* jauge qui se remplit, avec un reflet */
+.md-typeset .tdb-jauge-rempli {
+  overflow: hidden;
+  animation: tdb-remplit 1.2s cubic-bezier(0.3, 0.8, 0.3, 1) 0.3s both;
+}
+
+.md-typeset .tdb-jauge-rempli::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-100%);
+  animation: tdb-reflet 2.6s ease-in-out 1.5s infinite;
+}
+
+.md-typeset .tdb-jauge-repere { animation: tdb-pop 0.4s ease 1.4s both; }
+
+@keyframes tdb-remplit { from { width: 0; } }
+@keyframes tdb-reflet { 60%, 100% { transform: translateX(100%); } }
+@keyframes tdb-pop { from { opacity: 0; transform: scaleY(0); } }
+
+/* courbes qui se tracent, points qui apparaissent */
+.md-typeset .tdb-ligne {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tdb-trace 1.4s ease-out 0.3s forwards;
+}
+
+@keyframes tdb-trace { to { stroke-dashoffset: 0; } }
+
+.md-typeset .tdb-marqueur {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tdb-point 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) 0.9s both;
+}
+
+@keyframes tdb-point { from { transform: scale(0); } }
+
+/* barres qui poussent */
+.md-typeset .tdb-barre {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: tdb-pousse 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.05) 0.35s both;
+}
+
+@keyframes tdb-pousse { from { transform: scaleX(0); } }
+
+/* calendrier : les cases s'allument en vague */
+.md-typeset .tdb-jour {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tdb-case 0.35s ease both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes tdb-case { from { opacity: 0; transform: scale(0.3); } }
+
+/* ---------- recommandations à cocher ---------- */
+.md-typeset .tdb-reco-progression {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0 0 0.5rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.68rem;
+}
+
+.md-typeset .tdb-reco-barre {
+  flex: 1;
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .tdb-reco-barre i {
+  display: block;
+  width: var(--v);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #22c55e, #84cc16);
+  animation: tdb-remplit 0.9s ease 0.2s both;
+}
+
+.md-typeset .tdb-reco .tdb-reco-item {
+  display: block;
+  animation: tdb-monte 0.4s ease both;
+}
+
+.md-typeset .tdb-reco-tete {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+/* case à cocher maison */
+.md-typeset .tdb-coche {
+  position: relative;
+  flex: none;
+  align-self: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  cursor: pointer;
+}
+
+.md-typeset .tdb-coche input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.md-typeset .tdb-coche-case {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--md-default-fg-color--lighter);
+  border-radius: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.md-typeset .tdb-coche:hover .tdb-coche-case { border-color: #22c55e; transform: scale(1.08); }
+.md-typeset .tdb-coche input:focus-visible + .tdb-coche-case { outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px; }
+
+.md-typeset .tdb-coche input:checked + .tdb-coche-case {
+  border-color: #22c55e;
+  background: #22c55e;
+  animation: tdb-coche 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.md-typeset .tdb-coche input:checked + .tdb-coche-case::after {
+  content: "";
+  position: absolute;
+  left: 0.32rem;
+  top: 0.08rem;
+  width: 0.32rem;
+  height: 0.6rem;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+@keyframes tdb-coche {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* recommandation faite : texte barré, qui se « range » */
+.md-typeset .tdb-reco-item.is-fait .tdb-reco-texte {
+  color: var(--md-default-fg-color--light);
+  text-decoration: line-through;
+  text-decoration-color: #22c55e;
+}
+
+.md-typeset .tdb-reco-item.is-coche { animation: tdb-range 0.65s ease forwards; }
+
+@keyframes tdb-range {
+  0%, 40% { opacity: 1; transform: none; background: rgba(34, 197, 94, 0.12); }
+  100% { opacity: 0; transform: translateX(24px); }
+}
+
+.md-typeset .tdb-reco-date { color: #22c55e; font-size: 0.62rem; }
+
+/* champ « ce que je fais » */
+.md-typeset .tdb-reco-pied {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.35rem 0 0 1.7rem;
+}
+
+.md-typeset .tdb-reco-note {
+  flex: 1;
+  min-height: 1.9rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px dashed var(--md-default-fg-color--lightest);
+  border-radius: 10px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  resize: none;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.md-typeset .tdb-reco-note:focus {
+  outline: none;
+  border-style: solid;
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-accent-fg-color) 20%, transparent);
+}
+
+.md-typeset .tdb-reco-ok {
+  flex: none;
+  min-width: 5rem;
+  color: #22c55e;
+  font-size: 0.62rem;
+  opacity: 0;
+}
+
+.md-typeset .tdb-reco-ok.is-visible { animation: tdb-enregistre 2s ease forwards; }
+
+@keyframes tdb-enregistre {
+  0% { opacity: 0; transform: translateY(4px); }
+  15%, 70% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+/* section « Fait » : on neutralise le style « encadré dépliable » du thème */
+.md-typeset details.tdb-reco-faites {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.md-typeset details.tdb-reco-faites > summary {
+  margin: 0;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: #22c55e;
+  font-weight: 800;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.md-typeset details.tdb-reco-faites > summary::before,
+.md-typeset details.tdb-reco-faites > summary::after { display: none; }
+
+/* confettis */
+.tdb-confetti {
+  position: fixed;
+  z-index: 100;
+  width: 7px;
+  height: 10px;
+  margin: -5px 0 0 -3px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: tdb-confetti 0.95s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes tdb-confetti {
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), calc(var(--dy) + 60px)) rotate(var(--rot));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .tdb-tuile,
+  .md-typeset .tdb-carte,
+  .md-typeset .tdb-jauge-rempli,
+  .md-typeset .tdb-jauge-rempli::after,
+  .md-typeset .tdb-jauge-repere,
+  .md-typeset .tdb-marqueur,
+  .md-typeset .tdb-barre,
+  .md-typeset .tdb-jour,
+  .md-typeset .tdb-reco-barre i,
+  .md-typeset .tdb-reco .tdb-reco-item,
+  .md-typeset .tdb-coche input:checked + .tdb-coche-case,
+  .md-typeset .tdb-reco-item.is-coche { animation: none; }
+  .md-typeset .tdb-ligne { animation: none; stroke-dashoffset: 0; }
+}
+
+/* ---------- priorités pour l'examen ---------- */
+.md-typeset .tdb-carte-examen {
+  border-left: 4px solid #8b5cf6;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(139, 92, 246, 0.14), transparent 45%),
+    var(--md-code-bg-color);
+}
+
+.md-typeset .tdb-badge {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 99px;
+  background: rgba(139, 92, 246, 0.18);
+  color: #a78bfa;
+  font-size: 0.6rem;
+  font-weight: 800;
+  vertical-align: 0.08em;
+  white-space: nowrap;
+}
+
+[data-md-color-scheme="default"] .md-typeset .tdb-badge { color: #6d28d9; }
+
+.md-typeset .tdb-reco-avancement {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.35rem 0 0 1.7rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.64rem;
+}
+
+.md-typeset .tdb-reco-avancement .tdb-reco-barre { max-width: 14rem; }
+.md-typeset .tdb-reco-avancement.is-faible .tdb-reco-barre i { background: linear-gradient(90deg, #ef4444, #f97316); }
+.md-typeset .tdb-reco-avancement.is-moyen .tdb-reco-barre i { background: linear-gradient(90deg, #f59e0b, #facc15); }
+.md-typeset .tdb-reco-avancement.is-bon .tdb-reco-barre i { background: linear-gradient(90deg, #22c55e, #84cc16); }
+
+.md-typeset details.tdb-reco-avenir > summary { color: var(--md-default-fg-color--light); }
+.md-typeset .tdb-reco-liste-avenir li { color: var(--md-default-fg-color--light); font-size: 0.7rem; }

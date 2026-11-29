@@ -43,7 +43,7 @@
   };
   var CLES_DONNEES = ["tssr-qcm-examen-profils", "tssr-qcm-examen-meilleurs", "tssr-qcm-examen-vues", "tssr-quiz-suivi",
     "tssr-suivi-tp", "tssr-visited-pages", "tssr-recent-pages", "tssr-activite", "tssr-planning-revision",
-    "tssr-tableau-reglages", "tssr-tableau-historique", "tssr-avatar", "tssr-theme"];
+    "tssr-tableau-reglages", "tssr-tableau-historique", "tssr-tableau-reco", "tssr-avatar", "tssr-theme"];
 
   /* ------------------------------------------------------------------
    * Outils
@@ -235,16 +235,87 @@
     return liste.sort(function (x, y) { return x.score - y.score; });
   }
 
+  /* ------------------------------------------------------------------
+   * Priorités pour l'examen : les notions les plus évaluées, rangées par
+   * compétence du REAC TSSR 2026 (même correspondance que la page Référentiel).
+   * cibles : [dossier du cours, [préfixes de modules] ou null = tout le cours]
+   * ------------------------------------------------------------------ */
+  var PRIORITES = [
+    { id: "depannage", ccp: 1, comp: 3, titre: "Méthode de dépannage et outils de diagnostic", cibles: [["cours-01-bases-des-reseaux", ["module-5"]], ["cours-02-systeme-client-microsoft", ["module-9", "module-10"]]] },
+    { id: "itil-glpi", ccp: 1, comp: 3, titre: "ITIL et traitement des tickets avec GLPI", cibles: [["cours-06-sensibilisation-itil-et-gestion-de-parc", ["module-1", "module-5", "module-9"]]] },
+    { id: "deploiement", ccp: 1, comp: 2, titre: "Installer et déployer des postes (images, sysprep, PXE)", cibles: [["cours-02-systeme-client-microsoft", ["module-2", "module-12"]]] },
+    { id: "ia", ccp: 1, comp: 1, titre: "IA : usages et encadrement", pages: ["revisions/fiche-ia/"] },
+    { id: "ipv4", ccp: 2, comp: 4, titre: "Adressage IPv4, sous-réseaux et communication", cibles: [["cours-01-bases-des-reseaux", ["module-3", "module-4"]]] },
+    { id: "vlan-routage", ccp: 2, comp: 4, titre: "Commutation, VLAN et routage", cibles: [["cours-07-les-infrastructures-reseau", ["module-2", "module-3"]]] },
+    { id: "acl-nat", ccp: 2, comp: 4, titre: "Listes de contrôle d'accès et NAT", cibles: [["cours-07-les-infrastructures-reseau", ["module-5", "module-6"]]] },
+    { id: "ad-gpo", ccp: 2, comp: 5, titre: "Active Directory et stratégies de groupe", cibles: [["cours-08-les-services-reseau-en-environnement-microsoft", ["module-2", "module-3"]]] },
+    { id: "dhcp-dns", ccp: 2, comp: 5, titre: "Services DHCP et DNS", cibles: [["cours-08-les-services-reseau-en-environnement-microsoft", ["module-5", "module-6"]]] },
+    { id: "linux-admin", ccp: 2, comp: 5, titre: "Linux : comptes, droits, maintenance", cibles: [["cours-04-administration-d-une-distribution-gnu-linux", ["module-10", "module-11", "module-12"]]] },
+    { id: "vsphere", ccp: 2, comp: 6, titre: "Virtualisation vSphere (réseau, stockage)", cibles: [["cours-13-virtualisation-de-serveurs", ["module-3", "module-4", "module-5"]]] },
+    { id: "ntfs", ccp: 2, comp: 7, titre: "Droits NTFS et partages", cibles: [["cours-02-systeme-client-microsoft", ["module-6", "module-8"]]] },
+    { id: "securite", ccp: 2, comp: 7, titre: "Sécurité : pare-feu, VPN, certificats", cibles: [["cours-16-reseau-et-securite", ["module-1", "module-2", "module-3", "module-4", "module-5"]]] },
+    { id: "bash", ccp: 3, comp: 8, titre: "Scripts Bash", cibles: [["cours-10-initiation-au-scripting-bash", null]] },
+    { id: "powershell", ccp: 3, comp: 8, titre: "Scripts PowerShell", cibles: [["cours-11-initiation-a-powershell", null]] },
+    { id: "sauvegarde", ccp: 3, comp: 9, titre: "Sauvegarde, restauration et reprise", cibles: [["cours-15-sauvegarde-et-restauration", null]] },
+    { id: "supervision", ccp: 3, comp: 10, titre: "Supervision, journaux et mises à jour", cibles: [["cours-16-reseau-et-securite", ["module-6"]], ["cours-04-administration-d-une-distribution-gnu-linux", ["module-12"]]] },
+  ];
+
+  function prioritesExamen(c) {
+    var B = base();
+    var quizParPage = {};
+    c.a.quiz.forEach(function (q) { quizParPage[q.page] = q; });
+    var liste = PRIORITES.map(function (pr) {
+      // éléments concernés : modules du menu, ou pages précises (fiche IA)
+      var elements = [];
+      (pr.cibles || []).forEach(function (cb) {
+        c.modules.forEach(function (m) {
+          var nomModule = m.page.split("/").filter(Boolean).pop();
+          if (m.cours === cb[0] && (!cb[1] || cb[1].some(function (pre) { return nomModule === pre || nomModule.indexOf(pre + "-") === 0; }))) elements.push(m);
+        });
+      });
+      (pr.pages || []).forEach(function (chemin) {
+        var abs = new URL(B + chemin, location.href).pathname;
+        var q = quizParPage[abs];
+        elements.push({ page: abs, titre: chemin, vu: c.a.vues.indexOf(abs) >= 0 || !!q, scoreQuiz: q ? pctEssai(q.essais[q.essais.length - 1]) : null, statut: null });
+      });
+      var dispo = elements.filter(function (m) { return m.statut !== "verrouille"; });
+      // progression d'un élément : 40 % s'il est ouvert, + 60 % selon le score de quiz (80 % = maximum)
+      var prog = dispo.length ? Math.round(moyenne(dispo.map(function (m) {
+        return (m.vu ? 40 : 0) + (m.scoreQuiz != null ? Math.min(1, m.scoreQuiz / 80) * 60 : 0);
+      }))) : 0;
+      var vus = dispo.filter(function (m) { return m.vu; }).length;
+      var scores = dispo.filter(function (m) { return m.scoreQuiz != null; }).map(function (m) { return m.scoreQuiz; });
+      var cible = dispo.filter(function (m) { return !m.vu; })[0] ||
+        dispo.slice().sort(function (x, y) { return (x.scoreQuiz == null ? -1 : x.scoreQuiz) - (y.scoreQuiz == null ? -1 : y.scoreQuiz); })[0];
+      var aVenir = !dispo.length;
+      return {
+        id: "exam:" + pr.id,
+        icone: aVenir ? "🔒" : prog >= 80 ? "🟢" : prog >= 40 ? "🟠" : "🔴",
+        badge: "CCP " + pr.ccp + " · C" + pr.comp,
+        texte: pr.titre + " ",
+        lien: cible ? cible.page : null,
+        progression: aVenir ? null : prog,
+        detail: aVenir ? "" : vus + "/" + dispo.length + " ouvert" + (vus > 1 ? "s" : "") + (scores.length ? " · quiz " + Math.round(moyenne(scores)) + " %" : " · pas encore de quiz"),
+        aVenir: aVenir,
+      };
+    });
+    // les moins avancées d'abord, les cours à venir à la fin
+    return liste.sort(function (x, y) {
+      if (x.aVenir !== y.aVenir) return x.aVenir ? 1 : -1;
+      return (x.progression || 0) - (y.progression || 0);
+    });
+  }
+
   function recommandations(c, points) {
     var reco = [], r = c.r, B = base();
     // 1. TP des cours passés jamais refaits ou à reprendre
     var tpAFaire = c.tpEtat.filter(function (t) { return !t.dernier; });
-    if (tpAFaire.length) reco.push({ icone: "🛠️", texte: "Refais en VM le TP « " + tpAFaire[0].titre + " » : " + c.tpMaitrises + " TP maîtrisé" + (c.tpMaitrises > 1 ? "s" : "") + " sur " + c.prog.tps.length + ".", lien: tpAFaire[0].page });
+    if (tpAFaire.length) reco.push({ id: "tp:" + tpAFaire[0].id, icone: "🛠️", texte: "Refais en VM le TP « " + tpAFaire[0].titre + " » : " + c.tpMaitrises + " TP maîtrisé" + (c.tpMaitrises > 1 ? "s" : "") + " sur " + c.prog.tps.length + ".", lien: tpAFaire[0].page });
     // 2. le point le plus faible
-    if (points.length) reco.push({ icone: points[0].icone, texte: "Priorité : « " + points[0].titre + " » (" + points[0].raison + "). Relis la fiche du cours avant de le refaire.", lien: points[0].lien });
+    if (points.length) reco.push({ id: "point:" + points[0].titre, icone: points[0].icone, texte: "Priorité : « " + points[0].titre + " » (" + points[0].raison + "). Relis la fiche du cours avant de le refaire.", lien: points[0].lien });
     // 3. modules des cours passés jamais ouverts
     var oublies = c.attendusModules.filter(function (m) { return !m.vu; });
-    if (oublies.length) reco.push({ icone: "📖", texte: oublies.length + " module" + (oublies.length > 1 ? "s" : "") + " des cours déjà vus jamais ouvert" + (oublies.length > 1 ? "s" : "") + " ici, dont « " + oublies[0].titre + " ».", lien: oublies[0].page });
+    if (oublies.length) reco.push({ id: "module:" + oublies[0].page, icone: "📖", texte: oublies.length + " module" + (oublies.length > 1 ? "s" : "") + " des cours déjà vus jamais ouvert" + (oublies.length > 1 ? "s" : "") + " ici, dont « " + oublies[0].titre + " ».", lien: oublies[0].page });
     // 4. projection de couverture avant l'examen
     var semainesRestantes = Math.max(1, c.joursRestants / 7);
     var restants = c.modules.length - c.travailles;
@@ -256,18 +327,18 @@
     var parSemaine = Math.ceil(restants / semainesRestantes);
     var heuresNecessaires = Math.ceil(parSemaine * 1.5);
     if (restants > 0 && projection < 100) {
-      reco.push({ icone: "📈", texte: "À ce rythme (" + rythme + " module" + (rythme > 1 ? "s" : "") + " révisé" + (rythme > 1 ? "s" : "") + " en 4 semaines), tu couvriras environ " + projection +
+      reco.push({ id: "rythme", icone: "📈", texte: "À ce rythme (" + rythme + " module" + (rythme > 1 ? "s" : "") + " révisé" + (rythme > 1 ? "s" : "") + " en 4 semaines), tu couvriras environ " + projection +
         " % du programme avant le " + fmtDate(c.examen) + ". Pour tout couvrir, vise " + parSemaine + " module" + (parSemaine > 1 ? "s" : "") + " par semaine, soit environ " + heuresNecessaires + " h" +
         (heuresNecessaires > r.heures ? " (tu en prévois " + r.heures + " : augmente un peu ou concentre-toi sur les points faibles)." : " : c'est faisable avec tes " + r.heures + " h prévues."), lien: null });
     }
     // 5. régularité
-    if (c.joursParSemaine < r.joursVises) reco.push({ icone: "📅", texte: "Régularité : " + c.joursParSemaine.toFixed(1).replace(".", ",") + " jour(s) d'étude par semaine sur le dernier mois. Vise " + r.joursVises + " jours, même 30 minutes.", lien: null });
+    if (c.joursParSemaine < r.joursVises) reco.push({ id: "regularite", icone: "📅", texte: "Régularité : " + c.joursParSemaine.toFixed(1).replace(".", ",") + " jour(s) d'étude par semaine sur le dernier mois. Vise " + r.joursVises + " jours, même 30 minutes.", lien: null });
     // 6. examen blanc récent ?
     var dernierQcm = c.a.qcm.map(function (t) { return t.date; }).sort().pop();
-    if (!dernierQcm || (c.aujourd - new Date(dernierQcm)) / JOUR > 14) reco.push({ icone: "🎯", texte: dernierQcm ? "Pas d'examen blanc depuis plus de 2 semaines : passe une épreuve CCP chronométrée." : "Passe un premier examen blanc pour mesurer ton niveau par compétence.", lien: B + "qcm-examen/" });
+    if (!dernierQcm || (c.aujourd - new Date(dernierQcm)) / JOUR > 14) reco.push({ id: "examen-blanc", icone: "🎯", texte: dernierQcm ? "Pas d'examen blanc depuis plus de 2 semaines : passe une épreuve CCP chronométrée." : "Passe un premier examen blanc pour mesurer ton niveau par compétence.", lien: B + "qcm-examen/" });
     // compléments pour en avoir au moins 3
-    if (reco.length < 3) reco.push({ icone: "🧠", texte: "Fais le quiz du cours en niveau Intermédiaire pour le cours en cours.", lien: B + "cours/" });
-    if (reco.length < 3) reco.push({ icone: "📝", texte: "Relis la fiche de révision d'un cours terminé (révision espacée J+7 / J+30).", lien: B + "revisions/" });
+    if (reco.length < 3) reco.push({ id: "quiz-cours", icone: "🧠", texte: "Fais le quiz du cours en niveau Intermédiaire pour le cours en cours.", lien: B + "cours/" });
+    if (reco.length < 3) reco.push({ id: "fiche", icone: "📝", texte: "Relis la fiche de révision d'un cours terminé (révision espacée J+7 / J+30).", lien: B + "revisions/" });
     return reco.slice(0, 6);
   }
 
@@ -354,7 +425,7 @@
     series.forEach(function (s) {
       var pts = s.points.slice().sort(function (a, b) { return a.x - b.x; });
       if (s.ligne !== false && pts.length > 1) {
-        svg.appendChild(svgEl("polyline", { points: pts.map(function (p) { return X(+p.x) + "," + Y(p.y); }).join(" "), class: "tdb-ligne " + s.cls }));
+        svg.appendChild(svgEl("polyline", { points: pts.map(function (p) { return X(+p.x) + "," + Y(p.y); }).join(" "), class: "tdb-ligne " + s.cls, pathLength: 1 }));   // pathLength : animation « tracé »
       }
       if (s.marqueurs !== false) pts.forEach(function (p) {
         var grp = svgEl("g", { class: "tdb-point" });
@@ -438,7 +509,7 @@
         }
         var sec = c.a.activite[iso(d)] || 0, actif = !!c.actifs[iso(d)];
         var niveau = sec >= 3600 ? 4 : sec >= 1800 ? 3 : sec >= 900 ? 2 : sec > 0 || actif ? 1 : 0;
-        var rect = svgEl("rect", { x: gauche + s * pas, y: haut + j * pas, width: case_, height: case_, rx: 3, class: "tdb-jour n" + niveau });
+        var rect = svgEl("rect", { x: gauche + s * pas, y: haut + j * pas, width: case_, height: case_, rx: 3, class: "tdb-jour n" + niveau, style: "--d:" + (s * 18 + j * 6) + "ms" });   // vague d'apparition
         survolable(rect, fmtDate(d) + " · " + (sec ? fmtDuree(sec) + " d'étude" : actif ? "activité enregistrée" : "aucune activité"), tip, carte);
         svg.appendChild(rect);
       }
@@ -493,6 +564,7 @@
       t.appendChild(el("strong", "tdb-tuile-valeur", valeur));
       if (detail) t.appendChild(el("span", "tdb-tuile-detail", detail));
       if (extra) t.appendChild(extra);
+      t.style.setProperty("--i", kpi.children.length);   // apparition en cascade
       kpi.appendChild(t);
     }
     // jauge de préparation : barre + repère de la progression attendue aujourd'hui
@@ -520,18 +592,12 @@
     racine.appendChild(compo);
 
     /* --- 2. recommandations --- */
-    var cReco = carte("💡 Mes recommandations", "Calculées à partir de tes résultats, de tes TP et du temps qu'il reste.");
-    var ul = el("ul", "tdb-reco");
-    reco.forEach(function (x) {
-      var li = el("li");
-      li.appendChild(el("span", "tdb-reco-icone", x.icone));
-      var span = el("span", null, x.texte + " ");
-      if (x.lien) { var a = el("a", null, "Y aller →"); a.href = x.lien; span.appendChild(a); }
-      li.appendChild(span);
-      ul.appendChild(li);
-    });
-    cReco.appendChild(ul);
-    racine.appendChild(cReco);
+    racine.appendChild(blocRecommandations(prioritesExamen(c), {
+      examen: true,
+      titre: "🎓 Priorités pour l'examen",
+      sous: "Les notions qui comptent le plus aux épreuves, rangées par compétence du référentiel. Le taux combine modules ouverts et scores de quiz. Coche quand tu te sens prêt.",
+    }));
+    racine.appendChild(blocRecommandations(reco));
 
     /* --- 3. filtres + évolution --- */
     var filtres = el("div", "tdb-filtres");
@@ -662,6 +728,181 @@
     /* --- 8. réglages et données --- */
     racine.appendChild(blocReglages(r));
     racine.appendChild(blocDonnees());
+    animerNombres(racine);
+  }
+
+  // les chiffres des tuiles « montent » jusqu'à leur valeur (38 %, J-200, 1 / 23, 11 h 33…)
+  function animerNombres(zone) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    zone.querySelectorAll(".tdb-tuile-valeur").forEach(function (n, k) {
+      var m = n.textContent.match(/^(\D*)(\d+)([\s\S]*)$/);
+      if (!m || +m[2] === 0) return;
+      var avant = m[1], cible = +m[2], apres = m[3], t0 = performance.now() + k * 70, duree = 900;
+      n.textContent = avant + "0" + apres;
+      (function pas(t) {
+        var x = Math.max(0, Math.min(1, (t - t0) / duree));
+        n.textContent = avant + Math.round(cible * (1 - Math.pow(1 - x, 3))) + apres;
+        if (x < 1) requestAnimationFrame(pas);
+      })(performance.now());
+    });
+  }
+
+  /* ------------------------------------------------------------------
+   * Recommandations : case « fait » + « ce que je fais » (tssr-tableau-reco)
+   *   { id: { fait, faitLe, note, majLe, texte, icone, lien } }
+   * ------------------------------------------------------------------ */
+  function lireReco() { return lire("tssr-tableau-reco", {}); }
+  function ecrireReco(r) { ecrire("tssr-tableau-reco", r); }
+
+  // petite explosion de confettis depuis un élément
+  function confettis(depuis) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var r = depuis.getBoundingClientRect();
+    var couleurs = ["#22c55e", "#3b82f6", "#f59e0b", "#ec4899", "#8b5cf6", "#facc15"];
+    for (var i = 0; i < 18; i++) {
+      var c = el("span", "tdb-confetti");
+      var angle = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 70;
+      c.style.left = r.left + r.width / 2 + "px";
+      c.style.top = r.top + r.height / 2 + "px";
+      c.style.background = couleurs[i % couleurs.length];
+      c.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+      c.style.setProperty("--dy", Math.sin(angle) * dist - 30 + "px");
+      c.style.setProperty("--rot", Math.round(Math.random() * 720 - 360) + "deg");
+      (modal || document.body).appendChild(c);
+      setTimeout(function (n) { return function () { n.remove(); }; }(c), 1000);
+    }
+  }
+
+  function ligneReco(x, etat, onChange) {
+    var li = el("li", "tdb-reco-item" + (etat.fait ? " is-fait" : ""));
+    var tete = el("div", "tdb-reco-tete");
+    var lab = el("label", "tdb-coche");
+    var cb = el("input");
+    cb.type = "checkbox";
+    cb.checked = !!etat.fait;
+    cb.setAttribute("aria-label", "Marquer comme fait : " + x.texte);
+    lab.appendChild(cb);
+    lab.appendChild(el("span", "tdb-coche-case"));
+    tete.appendChild(lab);
+    tete.appendChild(el("span", "tdb-reco-icone", x.icone));
+    var span = el("span", "tdb-reco-texte", x.texte + " ");
+    if (x.lien) { var a = el("a", null, "Y aller →"); a.href = x.lien; span.appendChild(a); }
+    if (etat.fait && etat.faitLe) span.appendChild(el("small", "tdb-reco-date", " · fait le " + fmtDate(new Date(etat.faitLe))));
+    if (x.badge) span.insertBefore(el("span", "tdb-badge", x.badge), span.firstChild);
+    tete.appendChild(span);
+    li.appendChild(tete);
+    if (x.progression != null) {
+      var p = el("div", "tdb-reco-avancement" + (x.progression >= 80 ? " is-bon" : x.progression >= 40 ? " is-moyen" : " is-faible"));
+      var barre = el("span", "tdb-reco-barre");
+      var i = el("i"); i.style.setProperty("--v", x.progression + "%");
+      barre.appendChild(i);
+      p.appendChild(barre);
+      p.appendChild(el("span", null, x.progression + " %" + (x.detail ? " · " + x.detail : "")));
+      li.appendChild(p);
+    }
+
+    var note = el("textarea", "tdb-reco-note");
+    note.rows = 1;
+    note.maxLength = 500;
+    note.placeholder = etat.fait ? "Ce que j'ai fait…" : x.id.indexOf("exam:") === 0 ? "Ce que je fais : « fiche relue, quiz refait à 85 %, TP en VM… »" : "Ce que je fais : « TP refait mardi en VM, bloqué sur… »";
+    note.value = etat.note || "";
+    note.setAttribute("aria-label", "Ce que je fais pour : " + x.texte);
+    var ok = el("span", "tdb-reco-ok", "");
+    var minuterie;
+    function ajuster() { note.style.height = "auto"; note.style.height = Math.min(note.scrollHeight, 160) + "px"; }
+    note.addEventListener("input", function () {
+      ajuster();
+      clearTimeout(minuterie);
+      minuterie = setTimeout(function () {
+        var r = lireReco();
+        r[x.id] = Object.assign({}, r[x.id], { note: note.value.trim(), majLe: new Date().toISOString(), texte: x.texte, icone: x.icone, lien: x.lien || null });
+        ecrireReco(r);
+        ok.textContent = "✓ enregistré";
+        ok.classList.remove("is-visible"); void ok.offsetWidth; ok.classList.add("is-visible");
+      }, 600);
+    });
+    var pied = el("div", "tdb-reco-pied");
+    pied.appendChild(note);
+    pied.appendChild(ok);
+    li.appendChild(pied);
+    setTimeout(ajuster, 0);
+
+    cb.addEventListener("change", function () {
+      var r = lireReco();
+      r[x.id] = Object.assign({}, r[x.id], {
+        fait: cb.checked, faitLe: cb.checked ? new Date().toISOString() : null,
+        note: note.value.trim(), majLe: new Date().toISOString(), texte: x.texte, icone: x.icone, lien: x.lien || null,
+      });
+      ecrireReco(r);
+      if (cb.checked) {
+        confettis(lab);
+        li.classList.add("is-fait", "is-coche");
+        setTimeout(onChange, 650);         // le temps de voir la case se cocher
+      } else onChange();
+    });
+    return li;
+  }
+
+  // opt : { titre, sous, examen (true = priorités examen, identifiants « exam: ») }
+  function blocRecommandations(reco, opt) {
+    opt = opt || {};
+    var etat = lireReco();
+    var parId = {};
+    reco.forEach(function (x) { parId[x.id] = x; });
+    var duBloc = function (id) { return opt.examen ? id.indexOf("exam:") === 0 : id.indexOf("exam:") !== 0; };
+    var cReco = carte(opt.titre || "💡 Mes recommandations", opt.sous || "Coche ce que tu as fait et note en dessous ce que tu fais : tout est enregistré sur ton compte.");
+    if (opt.examen) cReco.classList.add("tdb-carte-examen");
+    var zone = el("div");
+    cReco.appendChild(zone);
+    function dessiner() {
+      etat = lireReco();
+      zone.innerHTML = "";
+      // priorités des cours pas encore ouverts : à part, hors du compteur
+      var aVenir = reco.filter(function (x) { return x.aVenir && !(etat[x.id] && etat[x.id].fait); });
+      var actives = reco.filter(function (x) { return !x.aVenir && !(etat[x.id] && etat[x.id].fait); });
+      var faites = Object.keys(etat).filter(function (id) { return etat[id].fait && duBloc(id); })
+        .sort(function (a, b) { return (etat[b].faitLe || "") < (etat[a].faitLe || "") ? -1 : 1; })
+        .slice(0, 15)
+        .map(function (id) { return parId[id] || { id: id, texte: etat[id].texte || id, icone: etat[id].icone || "✅", lien: etat[id].lien }; });
+
+      var total = actives.length + faites.length;
+      var prog = el("div", "tdb-reco-progression");
+      var pct = total ? Math.round(faites.length / total * 100) : 0;
+      prog.innerHTML = '<span class="tdb-reco-barre"><i style="--v:' + pct + '%"></i></span>';
+      prog.appendChild(el("span", null, faites.length + " fait" + (faites.length > 1 ? "s" : "") + " · " + actives.length + " à faire" + (pct === 100 ? " 🎉" : "")));
+      zone.appendChild(prog);
+
+      if (!actives.length) zone.appendChild(el("p", "tdb-vide", opt.examen ? "Toutes les priorités sont cochées 🎉 Garde le rythme jusqu'à l'examen." : "Tout est fait pour l'instant 🎉 De nouvelles recommandations apparaîtront avec tes prochains résultats."));
+      var ul = el("ul", "tdb-reco");
+      actives.forEach(function (x) { ul.appendChild(ligneReco(x, etat[x.id] || {}, dessiner)); });
+      zone.appendChild(ul);
+
+      if (aVenir.length) {
+        var dv = el("details", "tdb-reco-faites tdb-reco-avenir");
+        dv.appendChild(el("summary", null, "🔒 À venir avec les prochains cours (" + aVenir.length + ")"));
+        var ulv = el("ul", "tdb-reco tdb-reco-liste-avenir");
+        aVenir.forEach(function (x) {
+          var li = el("li");
+          li.appendChild(el("span", "tdb-badge", x.badge));
+          li.appendChild(document.createTextNode(x.texte.replace(" (cours à venir)", "")));
+          ulv.appendChild(li);
+        });
+        dv.appendChild(ulv);
+        zone.appendChild(dv);
+      }
+
+      if (faites.length) {
+        var det = el("details", "tdb-reco-faites");
+        det.open = true;
+        det.appendChild(el("summary", null, "✅ Fait (" + faites.length + ")"));
+        var ul2 = el("ul", "tdb-reco");
+        faites.forEach(function (x) { ul2.appendChild(ligneReco(x, etat[x.id], dessiner)); });
+        det.appendChild(ul2);
+        zone.appendChild(det);
+      }
+    }
+    dessiner();
+    return cReco;
   }
 
   function blocReglages(r) {
