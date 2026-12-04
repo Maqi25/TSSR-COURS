@@ -591,6 +591,9 @@
       r.poids.couverture + " % couverture (" + Math.round(c.composantes.couverture) + ") + " + r.poids.regularite + " % régularité (" + Math.round(c.composantes.regularite) + "). Pondérations réglables en bas de page.";
     racine.appendChild(compo);
 
+    /* --- 1 bis. mon plan pour être prêt (fiche conseil + simulateur) --- */
+    racine.appendChild(blocPlan(c));
+
     /* --- 2. recommandations --- */
     racine.appendChild(blocRecommandations(prioritesExamen(c), {
       examen: true,
@@ -729,6 +732,224 @@
     racine.appendChild(blocReglages(r));
     racine.appendChild(blocDonnees());
     animerNombres(racine);
+  }
+
+  /* ------------------------------------------------------------------
+   * Mon plan pour être prêt : simulateur « si chaque semaine je fais…,
+   * je serai prêt à N % le jour de l'examen ».
+   * Le plan (modules, TP, QCM, score visé, jours) est gardé dans
+   * tssr-tableau-reglages.plan (synchronisé avec le compte).
+   * ------------------------------------------------------------------ */
+  var COUT = { module: 1.5, tp: 1.5, qcm: 0.75 };   // heures estimées par module révisé, TP refait, QCM passé
+
+  // rythme réel des 4 dernières semaines
+  function rythmeActuel(c) {
+    var il28 = new Date(c.aujourd - 28 * JOUR);
+    var modules = c.modules.filter(function (m) { return m.revuLe && m.revuLe >= il28; }).length;
+    var tp = c.tpEtat.filter(function (t) { return t.histo.some(function (h) { return h.r === "ok" && new Date(h.d) >= il28; }); }).length;
+    var qcm = c.a.qcm.filter(function (t) { return new Date(t.date) >= il28; });
+    var demi = function (x) { return Math.round(x * 2) / 2; };   // même pas que les curseurs
+    return {
+      modules: demi(modules / 4),
+      tp: demi(tp / 4),
+      qcm: demi(qcm.length / 4),
+      score: c.moyQcm != null ? Math.min(100, Math.max(50, Math.round(c.moyQcm / 5) * 5)) : 70,
+      jours: Math.max(1, Math.round(c.joursParSemaine)),
+    };
+  }
+
+  // préparation projetée à une date donnée, si l'on suit le plan chaque semaine d'ici là
+  function projeter(c, plan, date) {
+    var r = c.r, p = r.poids, somme = p.resultats + p.tp + p.couverture + p.regularite || 1;
+    var W = Math.max(0, (date - c.aujourd) / (7 * JOUR));
+    var nbModules = c.modules.length || 1, nbTp = c.prog.tps.length || 1;
+    var couv = Math.min(100, (c.travailles + plan.modules * W) / nbModules * 100);
+    var tp = Math.min(100, (c.tpMaitrises + plan.tp * W) / nbTp * 100);
+    // résultats : on se rapproche du score visé à mesure qu'on s'entraîne (environ 15 QCM pour s'y stabiliser)
+    var R0 = c.composantes.resultats || 0;
+    var f = Math.min(1, plan.qcm * W / 15);
+    var res = R0 + (plan.score - R0) * f;
+    var reg = Math.min(100, plan.jours / r.joursVises * 100);
+    var comp = { resultats: res, tp: tp, couverture: couv, regularite: reg };
+    return {
+      preparation: Math.round((res * p.resultats + tp * p.tp + couv * p.couverture + reg * p.regularite) / somme),
+      composantes: comp,
+    };
+  }
+
+  // plan recommandé : tout couvrir avant l'examen, en restant raisonnable
+  function planRecommande(c) {
+    var W = Math.max(1, c.joursRestants / 7);
+    var plan = {
+      modules: Math.max(1, Math.ceil((c.modules.length - c.travailles) / W)),
+      tp: Math.min(3, Math.max(1, Math.ceil((c.prog.tps.length - c.tpMaitrises) / W))),
+      qcm: 2,
+      score: Math.max(75, c.r.objectif - 5),
+      jours: Math.max(c.r.joursVises, 4),
+    };
+    // si l'objectif n'est pas atteint, on renforce un peu le plan
+    for (var i = 0; i < 6 && projeter(c, plan, c.examen).preparation < c.r.objectif; i++) {
+      if (plan.score < 90) plan.score += 5;
+      else if (plan.tp < 3) plan.tp++;
+      else plan.modules++;
+    }
+    return plan;
+  }
+
+  function heuresPlan(plan) { return plan.modules * COUT.module + plan.tp * COUT.tp + plan.qcm * COUT.qcm; }
+  function fmtNb(x) { return String(Math.round(x * 10) / 10).replace(".", ","); }
+
+  function blocPlan(c) {
+    var r = c.r;
+    var actuel = rythmeActuel(c), reco = planRecommande(c);
+    var plan = Object.assign({}, reco, r.plan || {});
+    var projActuel = projeter(c, actuel, c.examen).preparation;
+    var cPlan = carte("🧭 Mon plan pour être prêt", "Ta fiche conseil : règle ce que tu fais chaque semaine, le tableau calcule ton niveau de préparation le jour de l'examen (" + fmtDate(c.examen) + ", objectif " + r.objectif + " %).");
+    cPlan.classList.add("tdb-carte-plan");
+
+    // 1. comparaison rythme actuel / plan
+    var bandeau = el("div", "tdb-plan-bandeau");
+    bandeau.innerHTML =
+      '<div class="tdb-plan-cas"><span>À ton rythme actuel</span><strong></strong><small></small></div>' +
+      '<div class="tdb-plan-fleche" aria-hidden="true">→</div>' +
+      '<div class="tdb-plan-cas is-plan"><span>Avec ce plan</span><strong></strong><small></small></div>';
+    var cas = bandeau.querySelectorAll(".tdb-plan-cas");
+    cas[0].querySelector("strong").textContent = projActuel + " %";
+    cas[0].querySelector("small").textContent = fmtNb(actuel.modules) + " module(s) · " + fmtNb(actuel.tp) + " TP · " + fmtNb(actuel.qcm) + " QCM par semaine (4 dernières semaines)";
+    cPlan.appendChild(bandeau);
+
+    // 2. curseurs
+    var curseurs = el("div", "tdb-plan-curseurs");
+    var DEF = [
+      ["modules", "📖 Modules révisés / semaine", 0, 10, 0.5, ""],
+      ["tp", "🛠️ TP refaits sans aide / semaine", 0, 5, 0.5, ""],
+      ["qcm", "🎯 QCM ou quiz / semaine", 0, 7, 0.5, ""],
+      ["score", "📊 Score visé aux QCM", 50, 100, 5, " %"],
+      ["jours", "📅 Jours d'étude / semaine", 1, 7, 1, " j"],
+    ];
+    var champs = {};
+    DEF.forEach(function (d) {
+      var l = el("label", "tdb-curseur");
+      var tete = el("span", "tdb-curseur-tete");
+      tete.appendChild(el("span", null, d[1]));
+      var val = el("output");
+      tete.appendChild(val);
+      l.appendChild(tete);
+      var i = el("input");
+      i.type = "range"; i.min = d[2]; i.max = d[3]; i.step = d[4];
+      i.value = plan[d[0]];
+      l.appendChild(i);
+      curseurs.appendChild(l);
+      champs[d[0]] = { input: i, out: val, suffixe: d[5] };
+      i.addEventListener("input", majPlan);
+    });
+    cPlan.appendChild(curseurs);
+
+    // 3. résultat : jauge, verdict, conseil, jalons
+    var resultat = el("div", "tdb-plan-resultat");
+    cPlan.appendChild(resultat);
+
+    var actions = el("div", "tdb-actions");
+    var bReco = el("button", "md-button", "✨ Plan recommandé"); bReco.type = "button";
+    var bActuel = el("button", "md-button", "📉 Mon rythme actuel"); bActuel.type = "button";
+    var bGarder = el("button", "md-button md-button--primary", "💾 Garder ce plan"); bGarder.type = "button";
+    var msg = el("span", "tdb-reco-ok");
+    actions.appendChild(bReco); actions.appendChild(bActuel); actions.appendChild(bGarder); actions.appendChild(msg);
+    cPlan.appendChild(actions);
+
+    function appliquer(p) {
+      Object.keys(champs).forEach(function (k) { champs[k].input.value = p[k]; });
+      majPlan();
+    }
+    bReco.addEventListener("click", function () { appliquer(reco); });
+    bActuel.addEventListener("click", function () { appliquer(actuel); });
+    bGarder.addEventListener("click", function () {
+      var reg = lire("tssr-tableau-reglages", {});
+      reg.plan = lirePlan();
+      ecrire("tssr-tableau-reglages", reg);
+      msg.textContent = "✓ plan enregistré";
+      msg.classList.remove("is-visible"); void msg.offsetWidth; msg.classList.add("is-visible");
+    });
+
+    function lirePlan() {
+      var p = {};
+      Object.keys(champs).forEach(function (k) { p[k] = Number(champs[k].input.value); });
+      return p;
+    }
+
+    function majPlan() {
+      var p = lirePlan();
+      Object.keys(champs).forEach(function (k) {
+        champs[k].out.textContent = fmtNb(p[k]) + champs[k].suffixe;
+        var i = champs[k].input;
+        i.style.setProperty("--pct", (p[k] - i.min) / (i.max - i.min) * 100 + "%");
+      });
+      var proj = projeter(c, p, c.examen);
+      var h = heuresPlan(p);
+      cas[1].querySelector("strong").textContent = proj.preparation + " %";
+      cas[1].querySelector("small").textContent = fmtNb(p.modules) + " module(s) · " + fmtNb(p.tp) + " TP · " + fmtNb(p.qcm) + " QCM par semaine · ≈ " + fmtNb(h) + " h";
+      cas[1].classList.toggle("is-ok", proj.preparation >= r.objectif);
+
+      resultat.innerHTML = "";
+      // jauge
+      var ok = proj.preparation >= r.objectif;
+      var jauge = el("div", "tdb-plan-jauge" + (ok ? " is-ok" : ""));
+      jauge.setAttribute("role", "meter");
+      jauge.setAttribute("aria-valuemin", "0"); jauge.setAttribute("aria-valuemax", "100"); jauge.setAttribute("aria-valuenow", String(proj.preparation));
+      jauge.setAttribute("aria-label", "Préparation projetée le jour de l'examen : " + proj.preparation + " %");
+      var rempli = el("span", "tdb-jauge-rempli"); rempli.style.width = proj.preparation + "%"; jauge.appendChild(rempli);
+      var obj = el("span", "tdb-jauge-repere"); obj.style.left = r.objectif + "%"; obj.title = "Objectif " + r.objectif + " %"; jauge.appendChild(obj);
+      resultat.appendChild(jauge);
+
+      // verdict + conseil
+      var cp = proj.composantes;
+      var verdict = el("p", "tdb-plan-verdict " + (ok ? "is-ok" : "is-ko"));
+      if (ok) verdict.textContent = "✅ Avec ce plan, tu seras prêt à " + proj.preparation + " % le " + fmtDate(c.examen) + " : objectif " + r.objectif + " % atteint.";
+      else {
+        var manque = r.objectif - proj.preparation, leviers = [];
+        if (cp.couverture < 95) leviers.push("réviser plus de modules (couverture " + Math.round(cp.couverture) + " %)");
+        if (cp.tp < 80) leviers.push("refaire plus de TP (" + Math.round(cp.tp) + " % maîtrisés)");
+        if (cp.resultats < r.objectif) leviers.push("viser un meilleur score aux QCM");
+        if (cp.regularite < 100) leviers.push("étudier plus de jours par semaine");
+        verdict.textContent = "⚠️ Il manque " + manque + " point" + (manque > 1 ? "s" : "") + " pour l'objectif. Leviers : " + (leviers.join(", ") || "augmente un peu chaque curseur") + ".";
+      }
+      resultat.appendChild(verdict);
+
+      var conseil = el("div", "tdb-plan-conseil");
+      conseil.innerHTML = "<strong>📋 Ma fiche conseil</strong>";
+      var ul = el("ul");
+      [
+        "Chaque semaine : <b>" + fmtNb(p.modules) + " module" + (p.modules > 1 ? "s" : "") + "</b> révisé" + (p.modules > 1 ? "s" : "") + " (cours relu + quiz du module), <b>" + fmtNb(p.tp) + " TP</b> refait" + (p.tp > 1 ? "s" : "") + " en VM sans le corrigé, <b>" + fmtNb(p.qcm) + " QCM ou quiz</b>, sur <b>" + p.jours + " jour" + (p.jours > 1 ? "s" : "") + "</b>" + (p.tp && p.tp < 1 ? " (0,5 TP = un TP toutes les 2 semaines)" : "") + ".",
+        "Temps à prévoir : environ <b>" + fmtNb(h) + " h par semaine</b>" + (h > r.heures ? " (tu en as prévu " + r.heures + " h dans les réglages : c'est serré)" : " (tu en as prévu " + r.heures + " h : c'est tenable)") + ".",
+        "Le jour de l'examen : couverture <b>" + Math.round(cp.couverture) + " %</b> · TP maîtrisés <b>" + Math.round(cp.tp) + " %</b> · résultats <b>" + Math.round(cp.resultats) + " %</b> · régularité <b>" + Math.round(cp.regularite) + " %</b>.",
+        "Commence par les <b>priorités examen</b> en rouge ci-dessous : ce sont celles qui rapportent le plus.",
+      ].forEach(function (t) { var li = el("li"); li.innerHTML = t; ul.appendChild(li); });
+      conseil.appendChild(ul);
+      resultat.appendChild(conseil);
+
+      // jalons mensuels : où je dois en être pour rester sur la trajectoire
+      var jalons = el("div", "tdb-plan-jalons");
+      jalons.appendChild(el("strong", null, "🏁 Mes jalons"));
+      var grille = el("div", "tdb-jalons");
+      var d = new Date(c.aujourd.getFullYear(), c.aujourd.getMonth() + 1, 1);
+      var dates = [];
+      while (d < c.examen) { dates.push(new Date(d)); d = new Date(d.getFullYear(), d.getMonth() + 1, 1); }
+      dates.push(c.examen);
+      dates.forEach(function (dt, k) {
+        var pr = projeter(c, p, dt).preparation, att = Math.round(c.attendu(dt));
+        var j = el("div", "tdb-jalon" + (pr >= att ? " is-ok" : " is-ko"));
+        j.style.setProperty("--i", k);
+        j.appendChild(el("span", "tdb-jalon-date", dt === c.examen ? "🎓 Examen" : dt.toLocaleDateString("fr-FR", { month: "short", year: "2-digit" })));
+        j.appendChild(el("b", null, pr + " %"));
+        j.appendChild(el("small", null, (pr >= att ? "✓ " : "⚠ ") + "attendu " + att + " %"));
+        j.title = fmtDate(dt) + " : préparation projetée " + pr + " %, trajectoire attendue " + att + " %";
+        grille.appendChild(j);
+      });
+      jalons.appendChild(grille);
+      resultat.appendChild(jalons);
+    }
+    majPlan();
+    return cPlan;
   }
 
   // les chiffres des tuiles « montent » jusqu'à leur valeur (38 %, J-200, 1 / 23, 11 h 33…)
@@ -937,6 +1158,7 @@
       ecrire("tssr-tableau-reglages", {
         examen: f.elements.examen.value || REGLAGES_DEFAUT.examen, objectif: v("objectif"), seuil: v("seuil"), heures: v("heures"), joursVises: v("joursVises"),
         poids: { resultats: v("p_resultats"), tp: v("p_tp"), couverture: v("p_couverture"), regularite: v("p_regularite") },
+        plan: lire("tssr-tableau-reglages", {}).plan,   // on garde le plan enregistré
       });
       rendre();
     });
