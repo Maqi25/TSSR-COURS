@@ -195,3 +195,72 @@
         - Le caractère **`%`** a un sens spécial dans une crontab (retour à la ligne) : l'écrire **`\%`**, par exemple dans `date +\%F`.
         - Une crontab doit **finir par une ligne vide**, sinon la dernière tâche peut être ignorée.
         - Une ligne `(CRON) info (No MTA installed, discarding output)` dans les journaux signifie que la tâche a **affiché quelque chose** et que, faute de serveur mail, cette sortie est jetée (c'est le cas du `-v` de tar).
+
+=== "🔧 Pannes à réparer"
+
+    !!! abstract "S'entraîner au dépannage, comme devant le jury"
+        À l'examen, le jury peut provoquer un **incident** sur ta VM : il note ta **méthode** autant que la réparation.
+
+        1. Fais un **snapshot** de la VM avant de commencer.
+        2. Ouvre « 💥 Provoquer la panne », tape les commandes (ou demande à quelqu'un de le faire), puis referme le bloc.
+        3. Lance un **chrono de 10 minutes** et répare **sans ouvrir la solution**.
+        4. Parle **à voix haute** : ① le symptôme · ② ce que je vérifie · ③ la cause · ④ la correction · ⑤ la preuve que c'est réparé.
+        5. Entre deux pannes, **restaure le snapshot**.
+
+    *Ces pannes partent de la fin du TP : crontab de francois en place, lignes 3 et 8 dans `/etc/crontab`.*
+
+    ---
+
+    **Panne 1 · « Plus aucune tâche planifiée ne s'exécute »** ⏱ 5 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        systemctl disable --now cron
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        tail -n 3 /home/francois/journal.txt      # ① plus d'ajout (remets la ligne * * * * * pour le test)
+        crontab -u francois -l                    # ② les tâches sont toujours là…
+        systemctl status cron                     #    … mais le service est inactive (dead) ; disabled
+        systemctl enable --now cron               # ④
+        journalctl -u cron -f                     # ⑤ « (francois) CMD (…) » à la minute suivante, Ctrl+C
+        ```
+        **③ La cause** : sans le démon **cron**, aucune table n'est lue. Quand **toutes** les tâches s'arrêtent en même temps, on regarde le service avant les lignes.
+
+    **Panne 2 · « La nouvelle tâche ajoutée à /etc/crontab ne tourne jamais »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        echo '* * * * * free -h >> /var/log/memoire-test.log' >> /etc/crontab
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        ls -l /var/log/memoire-test.log           # ① n'existe pas, même après 2 minutes
+        journalctl -u cron -n 20                  # ② « Error: bad username; while reading /etc/crontab »
+        nano /etc/crontab                         # ④ * * * * * root free -h >> /var/log/memoire-test.log
+        ls -l /var/log/memoire-test.log           # ⑤ créé à la minute suivante
+        ```
+        **③ La cause** : dans **`/etc/crontab`**, le 6e champ est l'**utilisateur**. Sans lui, cron prend `free` pour un nom d'utilisateur. Selon la version, cron peut ignorer **tout le fichier** : les tâches n° 3 et 8 s'arrêtent aussi. Pas besoin de redémarrer cron : il relit `/etc/crontab` tout seul. Retire la ligne de test après.
+
+    **Panne 3 · « heure.txt n'est jamais créé »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        (crontab -u francois -l; echo '* * * * * date +%H:%M >> /home/francois/heure.txt') | crontab -u francois -
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        ls /home/francois/heure.txt               # ① absent
+        su - francois -c 'date +%H:%M'            #    au terminal, la commande marche…
+        journalctl -u cron -n 10                  # ② la tâche tourne bien (ligne CMD) ; « No MTA installed, discarding output »
+        crontab -u francois -l | grep heure       #    la commande contient des %
+        crontab -u francois -e                    # ④ écrire : date +\%H:\%M >> /home/francois/heure.txt
+        cat /home/francois/heure.txt              # ⑤ une heure par minute
+        ```
+        **③ La cause** : dans une crontab, **`%`** veut dire « retour à la ligne ». La commande est coupée à `date +`, sa sortie part par mail (jetée, faute de serveur mail) et la redirection n'est jamais lue. Il faut écrire **`\%`**. Retire la ligne de test après.
+
+    !!! tip "Le réflexe cron"
+        **`systemctl status cron`** · **`crontab -l`** (ou `cat /etc/crontab`) · **`journalctl -u cron`** : on y voit chaque exécution (`CMD`) et les erreurs · tester la commande au terminal **avec des chemins absolus**.

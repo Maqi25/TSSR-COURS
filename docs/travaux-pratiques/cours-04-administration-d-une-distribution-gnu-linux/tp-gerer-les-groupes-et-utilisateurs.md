@@ -100,3 +100,90 @@
 
     !!! tip "Les commandes de vérification"
         **`id <compte>`** : UID, groupe principal et groupes secondaires · **`getent passwd <compte>`** : shell et répertoire personnel · **`chage -l <compte>`** : dates du mot de passe et du compte · **`passwd -S <compte>`** : état du mot de passe (`P` = actif, `L` = verrouillé).
+
+=== "🔧 Pannes à réparer"
+
+    !!! abstract "S'entraîner au dépannage, comme devant le jury"
+        À l'examen, le jury peut provoquer un **incident** sur ta VM : il note ta **méthode** autant que la réparation.
+
+        1. Fais un **snapshot** de la VM avant de commencer.
+        2. Ouvre « 💥 Provoquer la panne », tape les commandes (ou demande à quelqu'un de le faire), puis referme le bloc.
+        3. Lance un **chrono de 10 minutes** et répare **sans ouvrir la solution**.
+        4. Parle **à voix haute** : ① le symptôme · ② ce que je vérifie · ③ la cause · ④ la correction · ⑤ la preuve que c'est réparé.
+        5. Entre deux pannes, **restaure le snapshot**.
+
+    ---
+
+    **Panne 1 · « frederic ne peut plus se connecter »** ⏱ 10 min
+
+    *Le message affiché : « Votre compte a expiré ; veuillez contacter votre administrateur système ».*
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        usermod -e 1 frederic
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        su - frederic                    # ① « Votre compte a expiré »
+        chage -l frederic                # ② « Le compte expire : janv. 02, 1970 »
+        passwd -S frederic               #    P = le mot de passe, lui, est actif
+        usermod -e "" frederic           # ④ plus de date de fin pour le compte
+        chage -l frederic                # ⑤ « Le compte expire : jamais »
+        su - frederic                    #    il demande de changer le mot de passe : c'est la consigne du TP
+        ```
+        **③ La cause** : c'est le **compte** qui a expiré, pas le mot de passe. Ne pas confondre **`usermod -e`** / **`chage -E`** (date de fin du **compte**) et **`passwd -e`** (mot de passe **à changer**). `chage -E -1 frederic` répare aussi.
+
+    **Panne 2 · « francois n'a plus accès à la documentation »** ⏱ 10 min
+
+    *francois était dans le groupe documentation. Depuis qu'un collègue l'a « ajouté » au groupe stagiaires, il ne peut plus écrire dans `/srv/documentation`.*
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        usermod -G stagiaires francois   # l'erreur classique : -G sans -a
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        id francois                          # ② documentation a disparu de ses groupes
+        usermod -aG documentation francois   # ④ -a = AJOUTER sans retirer les autres
+        id francois                          # ⑤ admin, stagiaires, documentation
+        ```
+        **③ La cause** : **`usermod -G`** **remplace** toute la liste des groupes secondaires. Pour ajouter, c'est **`-aG`** (*append*), ou **`gpasswd -a francois documentation`**. francois doit **se reconnecter** pour que sa session voie le groupe.
+
+    **Panne 3 · « This account is currently not available »** ⏱ 5 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        usermod -s /usr/sbin/nologin francois
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        su - francois                    # ① « This account is currently not available. »
+        getent passwd francois           # ② le dernier champ (le shell) est /usr/sbin/nologin
+        usermod -s /bin/sh francois      # ④ le shell demandé par le TP
+        getent passwd francois           # ⑤ …:/home/francois:/bin/sh
+        ```
+        **③ La cause** : le shell de connexion **`nologin`** refuse toute session. On le donne exprès aux **comptes de service** (`www-data`, `sshd`…). Le shell choisi doit exister et figurer dans **`/etc/shells`**.
+
+    **Panne 4 · « fabrice arrive à se connecter alors qu'il est désactivé »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        usermod -U -e "" fabrice
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        passwd -S fabrice                # ② P = mot de passe actif (on attend L)
+        chage -l fabrice                 #    « Le compte expire : jamais »
+        usermod -L -e 1 fabrice          # ④ verrouiller + faire expirer
+        passwd -S fabrice                # ⑤ L
+        su - fabrice                     #    « Votre compte a expiré »
+        last fabrice                     #    s'est-il connecté entre-temps ?
+        ```
+        **③ La cause** : le compte a été réactivé (`-U` et date d'expiration vidée). C'est un **incident de sécurité** : à l'oral, dis que tu vérifies aussi **s'il y a eu des connexions** pendant ce temps (`last fabrice`, `journalctl | grep fabrice`).
+
+    !!! tip "Le réflexe pour tout problème de compte"
+        **`id`** (groupes) · **`getent passwd`** (shell, home) · **`chage -l`** (expirations) · **`passwd -S`** (verrouillé ou non) · **`journalctl -n 20`** juste après l'échec de connexion.

@@ -79,3 +79,76 @@
 
     !!! warning "Ne pas oublier le système de fichiers"
         Sans **`-r`**, seul le volume grandit : `df -h /home` affiche toujours l'ancienne taille. Soit on tape directement **`lvextend -r -l +100%FREE /dev/vgsystem/lvhome`**, soit on rattrape avec **`resize2fs /dev/vgsystem/lvhome`**.
+
+=== "🔧 Pannes à réparer"
+
+    !!! abstract "S'entraîner au dépannage, comme devant le jury"
+        À l'examen, le jury peut provoquer un **incident** sur ta VM : il note ta **méthode** autant que la réparation.
+
+        1. Fais un **snapshot** de la VM avant de commencer.
+        2. Ouvre « 💥 Provoquer la panne », tape les commandes (ou demande à quelqu'un de le faire), puis referme le bloc.
+        3. Lance un **chrono de 10 minutes** et répare **sans ouvrir la solution**.
+        4. Parle **à voix haute** : ① le symptôme · ② ce que je vérifie · ③ la cause · ④ la correction · ⑤ la preuve que c'est réparé.
+        5. Entre deux pannes, **restaure le snapshot**.
+
+    *Ces pannes partent de la fin du TP : `vgsystem` est plein (VFree = 0). Elles s'enchaînent, fais-les dans l'ordre.*
+
+    ---
+
+    **Panne 1 · « Le disque de 10 Go ajouté à la VM n'apparaît pas »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        VM **allumée**, ajoute un disque de **10 Go** dans les paramètres de la VM. Rien d'autre.
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        lsblk                                     # ① pas de sdc
+        udevadm info --query=path --name=sda      # ② repérer hostN dans le chemin (ici host2)
+        echo "- - -" > /sys/class/scsi_host/host2/scan   # ④ rescanner le bus
+        lsblk                                     # ⑤ sdc  10G
+        ```
+        **③ La cause** : le noyau ne scanne les disques qu'**au démarrage**. En production, on ne redémarre pas un serveur pour ça : on **rescanne**.
+
+    **Panne 2 · « Impossible de créer un volume de 5 Go pour les données »** ⏱ 15 min
+
+    ??? danger "💥 Provoquer la panne"
+        Rien à casser : le VG est plein. Demande simplement :
+        ```bash
+        lvcreate -n lvsrv -L 5G vgsystem
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        lvcreate -n lvsrv -L 5G vgsystem          # ① « insufficient free space (0 extents) »
+        vgs                                       # ② VFree = 0
+        pvs                                       #    les disques déjà dans le VG
+        fdisk /dev/sdc                            # ④ n → p → 1 → Entrée → Entrée, t → 8e, w
+        pvcreate /dev/sdc1
+        vgextend vgsystem /dev/sdc1
+        vgs                                       #    VFree ≈ 10 Go
+        lvcreate -n lvsrv -L 5G vgsystem
+        lvs                                       # ⑤ lvsrv 5,00g
+        ```
+        **③ La cause** : un VG ne distribue que l'espace de ses PV. Deux solutions : **ajouter un PV** (ici), ou **réduire** un autre LV (risqué : ext4 démonté obligatoirement, impossible en XFS).
+
+    **Panne 3 · « J'ai agrandi le volume, mais df affiche toujours 5 Go »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        mkfs.ext4 -q /dev/vgsystem/lvsrv
+        mkdir -p /mnt/data
+        mount /dev/vgsystem/lvsrv /mnt/data
+        lvextend -L +2G /dev/vgsystem/lvsrv       # sans -r : l'erreur
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        df -h /mnt/data                           # ① ≈ 4,9G
+        lvs                                       # ② lvsrv 7,00g : le volume a grandi, pas le FS
+        resize2fs /dev/vgsystem/lvsrv             # ④ à chaud, sans démonter
+        df -h /mnt/data                           # ⑤ ≈ 6,9G
+        ```
+        **③ La cause** : deux couches, le **volume** (LVM) et le **système de fichiers** (ext4). `lvextend` sans **`-r`** n'agrandit que le premier. En XFS : `xfs_growfs /mnt/data`.
+
+    !!! tip "Le réflexe stockage"
+        Toujours regarder **les 3 couches** : **`lsblk`** (disques et partitions) · **`pvs` / `vgs` / `lvs`** (LVM) · **`df -h`** (systèmes de fichiers montés).

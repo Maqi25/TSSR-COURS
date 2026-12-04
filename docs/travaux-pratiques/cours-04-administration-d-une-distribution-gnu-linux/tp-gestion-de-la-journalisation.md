@@ -109,3 +109,81 @@
     | `cron.info` | ✅ | ❌ | info n'est pas warning |
 
     Le corrigé ENI utilise `logger -p kern.warn` : un programme ordinaire **ne peut pas** écrire en facility `kern` (réservée au noyau), le message est classé en `user`. Il arrive quand même dans warnings.log, mais `user.warning` est plus juste. Il nomme aussi le fichier `warning.log` alors que l'énoncé demande **`warnings.log`**.
+
+=== "🔧 Pannes à réparer"
+
+    !!! abstract "S'entraîner au dépannage, comme devant le jury"
+        À l'examen, le jury peut provoquer un **incident** sur ta VM : il note ta **méthode** autant que la réparation.
+
+        1. Fais un **snapshot** de la VM avant de commencer.
+        2. Ouvre « 💥 Provoquer la panne », tape les commandes (ou demande à quelqu'un de le faire), puis referme le bloc.
+        3. Lance un **chrono de 10 minutes** et répare **sans ouvrir la solution**.
+        4. Parle **à voix haute** : ① le symptôme · ② ce que je vérifie · ③ la cause · ④ la correction · ⑤ la preuve que c'est réparé.
+        5. Entre deux pannes, **restaure le snapshot**.
+
+    *Ces pannes partent de la fin du TP : rsyslog installé, `cron.log` et `warnings.log` qui se remplissent. Si tes règles sont dans `/etc/rsyslog.d/tp.conf`, adapte le chemin.*
+
+    ---
+
+    **Panne 1 · « cron.log ne reçoit plus rien »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        sed -i 's/^cron\.\*/#cron.*/' /etc/rsyslog.conf
+        systemctl restart rsyslog
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        logger -p cron.info "TEST panne 1"
+        tail -n 2 /adm/logs/cron.log              # ① le message n'arrive pas
+        systemctl status rsyslog                  # ② le service tourne : ce n'est pas lui
+        grep -rn "cron" /etc/rsyslog.conf /etc/rsyslog.d/   #    la règle est commentée
+        nano /etc/rsyslog.conf                    # ④ retirer le #
+        rsyslogd -N1 && systemctl restart rsyslog
+        logger -p cron.info "TEST panne 1 bis"
+        tail -n 1 /adm/logs/cron.log              # ⑤ le message est là
+        ```
+        **③ La cause** : la règle est désactivée. rsyslog n'applique que les lignes **non commentées**, et seulement **après un redémarrage** du service (modifier sans redémarrer est une autre panne classique).
+
+    **Panne 2 · « warnings.log reste vide, pourtant rsyslog tourne »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        sed -i 's/\*\.=warning/*.=warnig/' /etc/rsyslog.conf
+        systemctl restart rsyslog
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        logger -p user.warning "TEST panne 2"
+        tail -n 1 /adm/logs/warnings.log          # ① rien de nouveau
+        systemctl status rsyslog                  #    active (running)… et pourtant
+        rsyslogd -N1                              # ② erreur sur la ligne « warnig » (priorité inconnue)
+        journalctl -u rsyslog -n 20               #    la même erreur, au redémarrage
+        nano /etc/rsyslog.conf                    # ④ warnig → warning
+        rsyslogd -N1 && systemctl restart rsyslog
+        logger -p user.warning "TEST panne 2 bis"
+        tail -n 1 /adm/logs/warnings.log          # ⑤ le message est là
+        ```
+        **③ La cause** : une faute de frappe dans le sélecteur. rsyslog **ignore la ligne mais démarre quand même** : le service a l'air en bonne santé. Le réflexe est **`rsyslogd -N1`**, qui vérifie la syntaxe.
+
+    **Panne 3 · « Plus aucun fichier de /adm/logs ne bouge »** ⏱ 5 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        systemctl disable --now rsyslog
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        ls -l /adm/logs                           # ① les heures de modification sont figées
+        systemctl status rsyslog                  # ② inactive (dead) ; disabled
+        systemctl enable --now rsyslog            # ④ maintenant ET au démarrage
+        systemctl is-active rsyslog               # ⑤ active
+        systemctl is-enabled rsyslog              #    enabled
+        ```
+        **③ La cause** : le service est arrêté et désactivé. À l'oral : **enabled** (lancé au démarrage) et **active** (tourne maintenant) sont deux choses différentes. Rien n'est perdu : **journald** a continué d'enregistrer (`journalctl --since "1 hour ago"`).
+
+    !!! tip "Le réflexe journalisation"
+        Envoyer un message test avec **`logger`** · **`systemctl status rsyslog`** · **`rsyslogd -N1`** · **`grep -rn`** dans `/etc/rsyslog.conf` et `/etc/rsyslog.d/` · **`journalctl -u <service>`** pour les erreurs du service lui-même.

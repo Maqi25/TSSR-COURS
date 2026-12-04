@@ -155,3 +155,74 @@
         3. **SIGTERM vs SIGKILL** : demander poliment (le programme range ses affaires) vs forcer (arrêt brutal par le noyau).
         4. **`>` vs `>>`** : écraser vs ajouter à la fin.
         5. **RAM disponible ≠ RAM libre** : le cache disque est rendu dès qu'un programme en a besoin.
+
+=== "🔧 Pannes à réparer"
+
+    !!! abstract "S'entraîner au dépannage, comme devant le jury"
+        À l'examen, le jury peut provoquer un **incident** sur ta VM : il note ta **méthode** autant que la réparation.
+
+        1. Fais un **snapshot** de la VM avant de commencer.
+        2. Ouvre « 💥 Provoquer la panne », tape les commandes (ou demande à quelqu'un de le faire), puis referme le bloc.
+        3. Lance un **chrono de 10 minutes** et répare **sans ouvrir la solution**.
+        4. Parle **à voix haute** : ① le symptôme · ② ce que je vérifie · ③ la cause · ④ la correction · ⑤ la preuve que c'est réparé.
+        5. Entre deux pannes, **restaure le snapshot**.
+
+    ---
+
+    **Panne 1 · « Le serveur est très lent »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        setsid yes > /dev/null 2>&1 &
+        setsid yes > /dev/null 2>&1 &
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        uptime                                    # ① la charge (load average) grimpe
+        nproc                                     #    à comparer au nombre de cœurs
+        top                                       # ② P = trier par %CPU : deux « yes » à ~100 %, q pour quitter
+        ps aux --sort=-%cpu | head -n 5           #    la même chose, sans top
+        kill PID1 PID2                            # ④ SIGTERM suffit (ou : pkill yes)
+        uptime                                    # ⑤ la charge redescend (moyenne sur 1 min)
+        ```
+        **③ La cause** : deux processus prennent tout le processeur. À l'oral : en production, on regarde **à qui** il appartient (colonne USER) et **ce que c'est** avant de l'arrêter. On ne tue pas un service à l'aveugle.
+
+    **Panne 2 · « Un processus refuse de s'arrêter »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        setsid bash -c 'trap "" TERM; while true; do sleep 1; done' > /dev/null 2>&1 &
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        pgrep -af "while true"                    #    trouver son PID
+        kill PID                                  # ① SIGTERM…
+        ps -p PID                                 # ② … il tourne toujours : il ignore SIGTERM
+        kill -9 PID                               # ④ SIGKILL ne peut pas être ignoré
+        ps -p PID || echo "terminé"               # ⑤
+        ```
+        **③ La cause** : le programme **ignore SIGTERM** (comme le bash interactif des étapes 7 et 8 du TP). L'ordre à suivre : **`kill`** (15), puis **`kill -9`** (9) seulement si ça ne suffit pas.
+
+    **Panne 3 · « Un fichier grossit de plusieurs Mo par minute »** ⏱ 15 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        setsid bash -c 'exec >> /var/tmp/bavard.log; while true; do ps aux; sleep 0.5; done' > /dev/null 2>&1 &
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        find / -xdev -type f -mmin -1 -size +1M 2>/dev/null   # ① les gros fichiers modifiés dans la dernière minute
+        ls -lh /var/tmp/bavard.log                #    relancer : la taille augmente
+        lsof /var/tmp/bavard.log                  # ② qui l'a ouvert → un bash, avec son PID (apt install lsof si absent)
+        fuser -v /var/tmp/bavard.log              #    autre méthode (paquet psmisc)
+        kill PID                                  # ④ arrêter le processus D'ABORD
+        rm /var/tmp/bavard.log                    #    puis supprimer le fichier
+        df -h /var                                # ⑤ la place est revenue
+        ```
+        **③ La cause** : un processus écrit sans arrêt dans un fichier. Si on supprime le fichier **avant** d'arrêter le processus, la place **n'est pas libérée** : il écrit toujours dans le fichier supprimé (visible avec `lsof +L1`).
+
+    !!! tip "Le réflexe performances"
+        **`uptime`** (charge) · **`top`** (CPU et mémoire en direct) · **`free -h`** (colonne disponible) · **`df -h`** (disques) · **`ps aux --sort=-%cpu`** ou **`--sort=-%mem`** · **`lsof`** (qui utilise ce fichier ?).

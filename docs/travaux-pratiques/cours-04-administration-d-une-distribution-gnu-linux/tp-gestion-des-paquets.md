@@ -142,3 +142,85 @@
 
     !!! warning "Le dossier vimXX change selon la version"
         `vim90` sur Debian 12, `vim82` sur Debian 11… Vérifie avec **`ls /usr/share/vim`** avant d'écrire la ligne `source`, sinon vim affiche une erreur au démarrage.
+
+=== "🔧 Pannes à réparer"
+
+    !!! abstract "S'entraîner au dépannage, comme devant le jury"
+        À l'examen, le jury peut provoquer un **incident** sur ta VM : il note ta **méthode** autant que la réparation.
+
+        1. Fais un **snapshot** de la VM avant de commencer.
+        2. Ouvre « 💥 Provoquer la panne », tape les commandes (ou demande à quelqu'un de le faire), puis referme le bloc.
+        3. Lance un **chrono de 10 minutes** et répare **sans ouvrir la solution**.
+        4. Parle **à voix haute** : ① le symptôme · ② ce que je vérifie · ③ la cause · ④ la correction · ⑤ la preuve que c'est réparé.
+        5. Entre deux pannes, **restaure le snapshot**.
+
+    ---
+
+    **Panne 1 · « apt update affiche des erreurs, plus rien ne s'installe »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        cp /etc/apt/sources.list /root/sources.list.bak
+        sed -i 's#debian/ bookworm main#debian/ bookwrom main#' /etc/apt/sources.list
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        apt update                                # ① erreur : le dépôt « … bookwrom Release » n'a pas de fichier Release
+        ping -c 2 deb.debian.org                  # ② le réseau et le DNS marchent : ce n'est pas ça
+        cat /etc/apt/sources.list                 #    bookwrom au lieu de bookworm
+        nano /etc/apt/sources.list                # ④ corriger le nom de version
+        apt update                                # ⑤ plus d'erreur
+        ```
+        **③ La cause** : une faute de frappe dans le nom de la version. **Lis le message d'erreur** : il cite la ligne fautive. Même symptôme, autres causes possibles : pas de réseau (`ip a`, `ping`), pas de DNS (`cat /etc/resolv.conf`), miroir mal écrit.
+
+    **Panne 2 · « apt se plaint d'un dépôt cdrom »** ⏱ 5 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        sed -i '1i deb cdrom:[Debian GNU/Linux 12 _Bookworm_ - Official amd64 DVD Binary-1]/ bookworm main' /etc/apt/sources.list
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        apt update                                # ① erreur sur un dépôt cdrom://
+        grep -n cdrom /etc/apt/sources.list       # ② la ligne « deb cdrom: » est active
+        sed -i 's/^deb cdrom/# deb cdrom/' /etc/apt/sources.list   # ④ la commenter (ou nano)
+        apt update                                # ⑤ plus d'erreur
+        ```
+        **③ La cause** : un dépôt **DVD** laissé actif. apt le cherche à chaque mise à jour et réclame le disque. On le **commente** plutôt que de le supprimer : on garde une trace.
+
+    **Panne 3 · « PuTTY : Network error: Connection refused »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        systemctl disable --now ssh
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        systemctl status ssh                      # ② inactive (dead) ; disabled
+        ss -tlnp | grep :22                       #    rien n'écoute sur le port 22
+        systemctl enable --now ssh                # ④ démarrer maintenant ET au démarrage
+        ss -tlnp | grep :22                       # ⑤ sshd écoute
+        ```
+        **③ La cause** : le service SSH est arrêté. **« Connection refused »** = la machine répond mais rien n'écoute sur le port. **« Connection timed out »** serait un problème **réseau** (mauvaise IP, pare-feu, carte de la VM en NAT). Si le paquet manque : `dpkg -l openssh-server`, puis `apt install openssh-server`.
+
+    **Panne 4 · « vim affiche une erreur à chaque ouverture »** ⏱ 5 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        sed -i 's/vim90/vim82/' /etc/vim/vimrc.local
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        vim                                       # ① E484 : impossible d'ouvrir /usr/share/vim/vim82/defaults.vim
+        ls /usr/share/vim                         # ② vim90 existe, pas vim82
+        sed -i 's/vim82/vim90/' /etc/vim/vimrc.local   # ④
+        vim                                       # ⑤ plus d'erreur (:q pour quitter)
+        ```
+        **③ La cause** : une configuration copiée depuis une ancienne Debian (vim 8.2 = Debian 11). Le message d'erreur donne le chemin exact qui manque.
+
+    !!! tip "Le réflexe pour tout problème de paquets"
+        Lire la **dernière ligne** de l'erreur · **`cat /etc/apt/sources.list`** · **`ping deb.debian.org`** · **`systemctl status <service>`** si le paquet est installé mais ne marche pas.

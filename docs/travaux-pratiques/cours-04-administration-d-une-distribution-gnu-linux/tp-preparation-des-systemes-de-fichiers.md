@@ -101,3 +101,85 @@
     **Toujours tester avant de redémarrer** : en mode rescue, `umount /var` puis **`mount /var`** sans autre argument. mount va lire fstab : s'il n'y a pas d'erreur, la ligne est bonne. Une erreur dans fstab peut **empêcher le démarrage**, d'où le test et le snapshot.
 
     Enfin, **`reboot`** puis `findmnt /var` : /var doit être monté depuis `/dev/mapper/vgsystem-lvvar`.
+
+=== "🔧 Pannes à réparer"
+
+    !!! abstract "S'entraîner au dépannage, comme devant le jury"
+        À l'examen, le jury peut provoquer un **incident** sur ta VM : il note ta **méthode** autant que la réparation.
+
+        1. Fais un **snapshot** de la VM avant de commencer.
+        2. Ouvre « 💥 Provoquer la panne », tape les commandes (ou demande à quelqu'un de le faire), puis referme le bloc.
+        3. Lance un **chrono de 10 minutes** et répare **sans ouvrir la solution**.
+        4. Parle **à voix haute** : ① le symptôme · ② ce que je vérifie · ③ la cause · ④ la correction · ⑤ la preuve que c'est réparé.
+        5. Entre deux pannes, **restaure le snapshot**.
+
+    *Ces pannes partent de la fin du TP : `/var` est sur `lvvar`, monté par `/etc/fstab`.*
+
+    ---
+
+    **Panne 1 · « Après un redémarrage, le serveur reste en mode urgence »** ⏱ 15 min · *la panne la plus classique à l'examen*
+
+    *L'écran affiche : « You are in emergency mode… Give root password for maintenance ».*
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        cp /etc/fstab /root/fstab.bak
+        sed -i 's/^LABEL=VAR\b/LABEL=VRA/' /etc/fstab
+        reboot
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        # ① le démarrage attend ~1 min 30, puis mode urgence : taper le mot de passe root
+        systemctl --failed                        # ② var.mount en échec
+        journalctl -xb -p err                     #    « Timed out waiting for device … by-label/VRA »
+        blkid                                     #    la vraie étiquette : LABEL="VAR"
+        nano /etc/fstab                           # ④ VRA → VAR
+        systemctl daemon-reload
+        mount -a                                  # ⑤ aucune erreur = fstab correct
+        findmnt /var
+        reboot
+        ```
+        **③ La cause** : une ligne de fstab désigne un périphérique **qui n'existe pas**. Si nano refuse d'enregistrer (« Read-only file system ») : **`mount -o remount,rw /`**.
+        **Prévention** : après toute modification de fstab, **`mount -a`** ou **`findmnt --verify`** avant de redémarrer. Pour un disque non vital, l'option **`nofail`** évite de bloquer le démarrage.
+
+    **Panne 2 · « No space left on device : apt et les journaux ne marchent plus »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        fallocate -l $(df --output=avail -B1 /var | tail -n 1) /var/tmp/.cache-x
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        df -h                                     # ② /var à 100 %
+        du -xh --max-depth=1 /var | sort -h       #    le dossier qui pèse : /var/tmp
+        find /var -xdev -size +1G                 #    le fichier : /var/tmp/.cache-x (caché : ls ne le montre pas)
+        rm /var/tmp/.cache-x                      # ④ après avoir vérifié qu'il ne sert à rien
+        df -h /var                                # ⑤ de la place à nouveau
+        ```
+        **③ La cause** : un gros fichier caché remplit `/var`. Dans la vraie vie, les coupables habituels sont **`/var/log`**, le journal (`journalctl --disk-usage`, puis `journalctl --vacuum-size=200M`) et le cache apt (`apt clean`).
+        Si la place ne revient pas après `rm` : un processus garde le fichier ouvert → **`lsof +L1`**, puis redémarrer ce service.
+
+    **Panne 3 · « Les journaux d'hier ont disparu, /var a rétréci »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        sed -i 's/^LABEL=VAR/#LABEL=VAR/' /etc/fstab
+        reboot
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        findmnt /var                              # ① rien : /var n'est plus un point de montage
+        df -h /var                                # ② c'est la partition racine qui répond
+        grep -n VAR /etc/fstab                    #    la ligne est commentée
+        nano /etc/fstab                           # ④ retirer le #
+        systemctl daemon-reload
+        mount -a && reboot
+        findmnt /var                              # ⑤ /dev/mapper/vgsystem-lvvar
+        ```
+        **③ La cause** : sans sa ligne fstab, `lvvar` n'est pas monté : le système utilise **l'ancien `/var`** resté sur la racine (la copie d'avant la migration). Les journaux écrits pendant la panne sont dans cet ancien `/var`, caché une fois `lvvar` remonté.
+
+    !!! tip "Le réflexe systèmes de fichiers"
+        **`df -h`** (place) · **`findmnt`** (qui est monté où) · **`blkid`** (étiquettes et UUID) · **`cat /etc/fstab`** · **`mount -a`** pour tester · **`systemctl --failed`** au moindre souci de démarrage.

@@ -42,8 +42,8 @@ window.TSSRStatuts = (function () {
 
     "cours-02-systeme-client-microsoft": "termine",
     "cours-03-utilisateur-d-une-distribution-gnu-linux": "termine",
-    "cours-04-administration-d-une-distribution-gnu-linux": "en-cours",
-    "cours-05-mise-en-situation-professionnelle-systeme-client": "verrouille",
+    "cours-04-administration-d-une-distribution-gnu-linux": "termine",
+    "cours-05-mise-en-situation-professionnelle-systeme-client": "en-cours",
     "cours-06-sensibilisation-itil-et-gestion-de-parc": "verrouille",
     "cours-07-les-infrastructures-reseau": "verrouille",
     "cours-08-les-services-reseau-en-environnement-microsoft": "verrouille",

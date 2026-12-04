@@ -138,3 +138,90 @@
     **Pourquoi tester avec plusieurs comptes ?**
 
     root **ignore** les droits : un test fait en root réussit toujours et ne prouve rien. On teste avec `su - <compte>` : un membre d'admin, un membre de documentation, un simple utilisateur. Attention, un compte ajouté à un groupe **pendant** qu'il est connecté doit **se reconnecter** pour que le nouveau groupe soit pris en compte (`id` pour vérifier).
+
+=== "🔧 Pannes à réparer"
+
+    !!! abstract "S'entraîner au dépannage, comme devant le jury"
+        À l'examen, le jury peut provoquer un **incident** sur ta VM : il note ta **méthode** autant que la réparation.
+
+        1. Fais un **snapshot** de la VM avant de commencer.
+        2. Ouvre « 💥 Provoquer la panne », tape les commandes (ou demande à quelqu'un de le faire), puis referme le bloc.
+        3. Lance un **chrono de 10 minutes** et répare **sans ouvrir la solution**.
+        4. Parle **à voix haute** : ① le symptôme · ② ce que je vérifie · ③ la cause · ④ la correction · ⑤ la preuve que c'est réparé.
+        5. Entre deux pannes, **restaure le snapshot**.
+
+    ---
+
+    **Panne 1 · « Le groupe documentation ne peut plus écrire dans /srv/documentation »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        chgrp root /srv/documentation
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        su - francois -c "touch /srv/documentation/test.txt"   # ① Permission non accordée
+        ls -ld /srv/documentation                 # ② drwxrwsr-x root root : le groupe n'est plus documentation
+        id francois                               #    francois est bien dans documentation
+        chgrp documentation /srv/documentation    # ④ (ou chown :documentation)
+        ls -ld /srv/documentation                 # ⑤ drwxrwsr-x root documentation (si le s a disparu : chmod g+s)
+        su - francois -c "touch /srv/documentation/test.txt"   #    OK
+        ```
+        **③ La cause** : les droits `rwx` du groupe s'appliquent au **groupe propriétaire** du répertoire. S'il est `root`, le groupe documentation tombe dans « les autres » (`r-x`) et ne peut plus écrire.
+
+    **Panne 2 · « Un utilisateur a supprimé les fichiers de ses collègues dans /srv/depot »** ⏱ 5 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        chmod -t /srv/depot
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        ls -ld /srv/depot                         # ② drwxrwxrwx : le t final a disparu
+        chmod +t /srv/depot                       # ④ (ou chmod 1777)
+        ls -ld /srv/depot                         # ⑤ drwxrwxrwt
+        su - francois -c "touch /srv/depot/f.txt"
+        su - test -c "rm -f /srv/depot/f.txt"     #    refusé : Opération non permise
+        ```
+        **③ La cause** : sans **sticky bit**, le droit `w` sur le répertoire permet de supprimer **n'importe quel** fichier dedans, même celui d'un autre.
+
+    **Panne 3 · « Le groupe admin voit les noms des fichiers de /srv/admin, mais ne peut ni entrer ni les ouvrir »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        chmod 760 /srv/admin
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        su - francois -c "cd /srv/admin"          # ① refusé
+        su - francois -c "ls -l /srv/admin"       #    des ? partout à la place des droits
+        ls -ld /srv/admin                         # ② drwxrw---- : le groupe a r et w, mais pas x
+        chmod g+x /srv/admin                      # ④ (ou chmod 770)
+        ls -ld /srv/admin                         # ⑤ drwxrwx---
+        ```
+        **③ La cause** : sur un **répertoire**, **`x`** = le droit d'**entrer** et d'accéder aux fichiers. Sans lui, `r` ne donne que la liste des noms, et `w` ne sert à rien.
+
+    **Panne 4 · « Les nouveaux fichiers de /srv/documentation appartiennent au groupe admin »** ⏱ 10 min
+
+    ??? danger "💥 Provoquer la panne"
+        ```bash
+        chmod g-s /srv/documentation
+        ```
+
+    ??? success "🛠️ Diagnostic et réparation"
+        ```bash
+        su - francois -c "touch /srv/documentation/nouveau.txt"
+        ls -l /srv/documentation/nouveau.txt      # ① groupe admin (le groupe principal de francois)
+        ls -ld /srv/documentation                 # ② drwxrwxr-x : x à la place du s
+        chmod g+s /srv/documentation              # ④ remettre le SetGID
+        chgrp documentation /srv/documentation/nouveau.txt   #    rattraper le fichier déjà créé
+        su - francois -c "touch /srv/documentation/autre.txt"
+        ls -l /srv/documentation/autre.txt        # ⑤ groupe documentation
+        ```
+        **③ La cause** : sans **SetGID**, un fichier prend le **groupe principal** de son créateur. Le SetGID n'agit que sur les fichiers créés **après** : ceux d'avant se corrigent avec `chgrp` (`chgrp -R` pour tout le dossier).
+
+    !!! tip "Le réflexe pour tout problème de droits"
+        **`ls -ld`** sur le répertoire · **`ls -l`** sur le fichier · **`id`** sur le compte · tester avec **`su - compte`**, **jamais en root** (root ignore les droits, le test réussit toujours).
