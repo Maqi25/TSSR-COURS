@@ -12,6 +12,12 @@
  *
  * POUR CHANGER UN STATUT : modifier la ligne du cours dans STATUTS ci-dessous.
  *
+ * AUTOMATIQUE : "auto" calcule le statut avec la date du jour et les dates
+ * d'OUVERTURE : avant la date → verrouillé ; à partir de la date → en cours,
+ * jusqu'à l'ouverture du cours suivant → terminé. Le dernier cours reste
+ * « en cours » jusqu'à FIN_FORMATION. Remplacer "auto" par une valeur
+ * ("verrouille", "en-cours-ferme"…) pour forcer un statut à la main.
+ *
  * PAR MODULE : une ligne "dossier-du-cours/dossier-du-module" donne au module
  * son propre statut, qui passe AVANT celui du cours. Ex. pour verrouiller le
  * module 6 du cours 1 :
@@ -41,21 +47,21 @@ window.TSSRStatuts = (function () {
     "cours-01-bases-des-reseaux/module-6-l-adressage-ipv6": "",
 
     "cours-02-systeme-client-microsoft": "termine",
-    "cours-03-utilisateur-d-une-distribution-gnu-linux": "termine",
-    "cours-04-administration-d-une-distribution-gnu-linux": "termine",
-    "cours-05-mise-en-situation-professionnelle-systeme-client": "en-cours",
-    "cours-06-sensibilisation-itil-et-gestion-de-parc": "verrouille",
-    "cours-07-les-infrastructures-reseau": "verrouille",
-    "cours-08-les-services-reseau-en-environnement-microsoft": "verrouille",
-    "cours-09-mise-en-situation-professionnelle-services-reseau": "verrouille",
-    "cours-10-initiation-au-scripting-bash": "verrouille",
-    "cours-11-initiation-a-powershell": "verrouille",
-    "cours-12-automatisation-et-ia-appliquees-au-support-et-au-mco": "verrouille",
-    "cours-13-virtualisation-de-serveurs": "verrouille",
-    "cours-14-services-cloud": "verrouille",
-    "cours-15-sauvegarde-et-restauration": "verrouille",
-    "cours-16-reseau-et-securite": "verrouille",
-    "cours-17-supervision": "verrouille",
+    "cours-03-utilisateur-d-une-distribution-gnu-linux": "auto",
+    "cours-04-administration-d-une-distribution-gnu-linux": "auto",
+    "cours-05-mise-en-situation-professionnelle-systeme-client": "auto",
+    "cours-06-sensibilisation-itil-et-gestion-de-parc": "auto",
+    "cours-07-les-infrastructures-reseau": "auto",
+    "cours-08-les-services-reseau-en-environnement-microsoft": "auto",
+    "cours-09-mise-en-situation-professionnelle-services-reseau": "auto",
+    "cours-10-initiation-au-scripting-bash": "auto",
+    "cours-11-initiation-a-powershell": "auto",
+    "cours-12-automatisation-et-ia-appliquees-au-support-et-au-mco": "auto",
+    "cours-13-virtualisation-de-serveurs": "auto",
+    "cours-14-services-cloud": "auto",
+    "cours-15-sauvegarde-et-restauration": "auto",
+    "cours-16-reseau-et-securite": "auto",
+    "cours-17-supervision": "auto",
     "bonus-microsoft-365": "verrouille",
   };
 
@@ -77,6 +83,37 @@ window.TSSRStatuts = (function () {
     "cours-16-reseau-et-securite": "15/03/2027",
     "cours-17-supervision": "29/03/2027",
   };
+
+  // Fin de la formation : le dernier cours reste « en cours » jusqu'à cette date
+  var FIN_FORMATION = "15/06/2027";
+
+  function versDate(jjmmaaaa) {
+    var p = jjmmaaaa.split("/");
+    return new Date(+p[2], +p[1] - 1, +p[0]);       // minuit, heure locale
+  }
+
+  // Les cours qui ont une date d'ouverture, du plus ancien au plus récent
+  var DEBUTS = Object.keys(OUVERTURE)
+    .filter(function (k) { return k.indexOf("/") < 0; })
+    .map(function (k) { return { cle: k, date: versDate(OUVERTURE[k]) }; })
+    .sort(function (a, b) { return a.date - b.date; });
+
+  function statutAuto(cle) {
+    var maintenant = new Date();
+    for (var i = 0; i < DEBUTS.length; i++) {
+      if (DEBUTS[i].cle !== cle) continue;
+      if (maintenant < DEBUTS[i].date) return "verrouille";
+      var fin = DEBUTS[i + 1] ? DEBUTS[i + 1].date : versDate(FIN_FORMATION);
+      return maintenant < fin ? "en-cours" : "termine";
+    }
+    return "";                                       // pas de date : aucun badge
+  }
+
+  // Statut lu dans STATUTS, "auto" remplacé par le calcul
+  function statutDe(cle) {
+    var s = STATUTS[cle];
+    return s === "auto" ? statutAuto(cle) : s;
+  }
 
   var OWNER_KEY = "tssr-mode-proprio";
   var root = "";
@@ -109,10 +146,10 @@ window.TSSRStatuts = (function () {
     if (!parts) return null;
     var course = parts[0];
     var moduleKey = parts[1] ? course + "/" + parts[1] : null;
-    if (moduleKey && STATUTS[moduleKey]) {
-      return { course: course, statut: STATUTS[moduleKey], date: OUVERTURE[moduleKey] || null, own: true, isModule: true };
+    if (moduleKey && statutDe(moduleKey)) {
+      return { course: course, statut: statutDe(moduleKey), date: OUVERTURE[moduleKey] || null, own: true, isModule: true };
     }
-    return { course: course, statut: STATUTS[course] || null, date: OUVERTURE[course] || null, own: !moduleKey, isModule: !!moduleKey };
+    return { course: course, statut: statutDe(course) || null, date: OUVERTURE[course] || null, own: !moduleKey, isModule: !!moduleKey };
   }
 
   function isLocked(href) {
