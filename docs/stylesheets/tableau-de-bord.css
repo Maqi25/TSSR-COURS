@@ -1038,3 +1038,324 @@ html.tdb-ouvert { overflow: hidden; }
   .md-typeset .tdb-jalon { animation: none; }
   .md-typeset .tdb-plan-jauge .tdb-jauge-rempli { transition: none; }
 }
+
+/* ==========================================================================
+   Graphiques lisibles (HTML) : semaines, où j'en suis, compétences, cours
+   ========================================================================== */
+.md-typeset .tdb-synthese {
+  margin: 0 0 0.7rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  background: var(--md-default-bg-color);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* ---------- 1. colonnes par semaine ---------- */
+.md-typeset .tdb-colonnes {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem;
+  margin: 0.3rem 0 0.2rem;
+}
+
+.md-typeset .tdb-colonnes-axe {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 12rem;
+  color: var(--tdb-encre2);
+  font-size: 0.62rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .tdb-colonnes-axe span { transform: translateY(-50%); }
+.md-typeset .tdb-colonnes-axe span:last-child { transform: translateY(50%); }
+
+.md-typeset .tdb-colonnes-plot {
+  position: relative;
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+  background:
+    linear-gradient(var(--tdb-grille), var(--tdb-grille)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--tdb-grille), var(--tdb-grille)) 0 6rem / 100% 1px no-repeat,
+    linear-gradient(var(--tdb-axe), var(--tdb-axe)) 0 12rem / 100% 1px no-repeat;
+}
+
+.md-typeset .tdb-colonnes-objectif {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 0;
+  border-top: 2px solid #22c55e;
+  opacity: 0.7;
+  pointer-events: none;
+  transform: translateY(-1px);
+}
+
+/* l'objectif est placé dans la zone de 12rem des barres */
+.md-typeset .tdb-colonnes-plot { --h: 12rem; }
+.md-typeset .tdb-colonnes-objectif { top: calc(var(--h) - var(--h) * var(--o, 0.7)); bottom: auto !important; }
+
+.md-typeset .tdb-colonnes-objectif em {
+  position: absolute;
+  right: 0;
+  top: -1.05rem;
+  color: #22c55e;
+  font-size: 0.6rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.md-typeset .tdb-groupe {
+  flex: 1 0 4.2rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  animation: tdb-monte 0.4s ease both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+.md-typeset .tdb-groupe-barres {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 12rem;
+}
+
+.md-typeset .tdb-col {
+  position: relative;
+  width: 1.3rem;
+  min-height: 2px;
+  border-radius: 6px 6px 0 0;
+  transform-origin: bottom;
+  animation: tdb-col 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.05) 0.2s both;
+}
+
+.md-typeset .tdb-col.s1 { background: var(--tdb-s1); }
+.md-typeset .tdb-col.s2 { background: var(--tdb-s2); }
+.md-typeset .tdb-col.is-vide { background: transparent; }
+
+.md-typeset .tdb-col-val {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 0.15rem;
+  color: var(--md-default-fg-color);
+  font-size: 0.62rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+@keyframes tdb-col { from { transform: scaleY(0); } }
+
+.md-typeset .tdb-groupe-nom {
+  color: var(--md-default-fg-color);
+  font-size: 0.62rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.md-typeset .tdb-groupe-nb {
+  color: var(--tdb-encre2);
+  font-size: 0.56rem;
+  white-space: nowrap;
+}
+
+/* ---------- 2. où j'en suis ---------- */
+.md-typeset .tdb-repere-piste {
+  position: relative;
+  height: 2.2rem;
+  margin: 0.6rem 0 0;
+  border-radius: 12px;
+  background: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .tdb-repere-plan {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 12px;
+  background: repeating-linear-gradient(135deg, rgba(34, 211, 238, 0.22) 0 8px, rgba(34, 211, 238, 0.1) 8px 16px);
+}
+
+.md-typeset .tdb-repere-rempli {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-width: 7.5rem;
+  padding: 0 0.7rem;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #2563eb, var(--tdb-s1));
+  color: #fff;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  animation: tdb-remplit 1.1s cubic-bezier(0.3, 0.8, 0.3, 1) 0.2s both;
+}
+
+.md-typeset .tdb-repere-trait {
+  position: absolute;
+  top: -0.35rem;
+  bottom: -0.35rem;
+  z-index: 2;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+}
+
+.md-typeset .tdb-repere-trait.is-attendu { background: var(--md-default-fg-color); }
+.md-typeset .tdb-repere-trait.is-plan { background: #22d3ee; }
+.md-typeset .tdb-repere-trait.is-objectif { background: #22c55e; }
+
+.md-typeset .tdb-repere-etiquettes {
+  position: relative;
+  height: 2.6rem;
+  margin: 0.4rem 0 0.4rem;
+  font-size: 0.64rem;
+}
+
+.md-typeset .tdb-repere-etiquette {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .tdb-repere-etiquette.rang1 { top: 1.25rem; }
+.md-typeset .tdb-repere-etiquette b { color: var(--md-default-fg-color); }
+.md-typeset .tdb-repere-etiquette.is-plan b { color: #22d3ee; }
+.md-typeset .tdb-repere-etiquette.is-objectif b { color: #22c55e; }
+
+/* ---------- 3 et 4. lignes à barre colorée (compétences, cours) ---------- */
+.md-typeset .tdb-ccp h4 {
+  margin: 0.9rem 0 0.3rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.md-typeset .tdb-lignes {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .tdb-lignes .tdb-ligne-barre { margin: 0; }
+
+.md-typeset .tdb-ligne-tete {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-size: 0.74rem;
+}
+
+.md-typeset .tdb-ligne-nom { color: var(--md-default-fg-color); font-weight: 600; }
+.md-typeset a.tdb-ligne-nom:hover { color: var(--md-accent-fg-color); }
+
+.md-typeset .tdb-ligne-valeur {
+  flex: none;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .is-vide .tdb-ligne-valeur { color: var(--md-default-fg-color--light); font-weight: 400; font-size: 0.66rem; }
+
+.md-typeset .tdb-piste {
+  position: relative;
+  height: 0.6rem;
+  margin-top: 0.2rem;
+  border-radius: 99px;
+  background: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .tdb-piste-rempli {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 99px;
+  animation: tdb-remplit 0.9s cubic-bezier(0.3, 0.8, 0.3, 1) 0.2s both;
+}
+
+.md-typeset .is-bon .tdb-piste-rempli { background: #22c55e; }
+.md-typeset .is-moyen .tdb-piste-rempli { background: #f59e0b; }
+.md-typeset .is-faible .tdb-piste-rempli { background: #ef4444; }
+
+.md-typeset .tdb-piste-seuil {
+  position: absolute;
+  top: -0.2rem;
+  bottom: -0.2rem;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--md-default-fg-color);
+  opacity: 0.55;
+}
+
+.md-typeset .tdb-ligne-detail {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .tdb-groupe,
+  .md-typeset .tdb-col,
+  .md-typeset .tdb-repere-rempli,
+  .md-typeset .tdb-piste-rempli { animation: none; }
+}
+
+/* détail des 4 composantes du plan et date d'objectif */
+.md-typeset .tdb-plan-composantes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.66rem;
+}
+
+.md-typeset .tdb-composante {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.5rem;
+  align-items: center;
+}
+
+.md-typeset .tdb-composante > span:first-child { color: var(--md-default-fg-color--light); }
+.md-typeset .tdb-composante b { font-variant-numeric: tabular-nums; }
+.md-typeset .tdb-composante.is-max b { color: #22c55e; }
+
+.md-typeset .tdb-composante-barre {
+  grid-column: 1 / -1;
+  height: 0.35rem;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--md-default-fg-color--lightest);
+}
+
+.md-typeset .tdb-composante-barre i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #22d3ee, #8b5cf6);
+  transition: width 0.3s ease;
+}
+
+.md-typeset .tdb-composante.is-max .tdb-composante-barre i { background: #22c55e; }
+
+.md-typeset .tdb-plan-date {
+  margin: 0 0 0.6rem;
+  font-size: 0.74rem;
+}
+
+.md-typeset .tdb-plan-date.is-ok b { color: #22c55e; }
+
+.md-typeset .tdb-composante-aide { grid-column: 1 / -1; color: #fbbf24; font-size: 0.6rem; }
+[data-md-color-scheme="default"] .md-typeset .tdb-composante-aide { color: #b45309; }

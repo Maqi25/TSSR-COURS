@@ -393,95 +393,6 @@
     noeud.addEventListener("blur", tip.cacher);
   }
 
-  // courbe(s) dans le temps : séries [{ nom, cls, points: [{ x: Date, y: 0-100, txt }] }]
-  function courbe(carte, series, opt) {
-    var W = 640, H = 220, g = { h: 14, d: 14, b: 26, gauche: 34 };
-    var xs = [];
-    series.forEach(function (s) { s.points.forEach(function (p) { xs.push(+p.x); }); });
-    var x0 = opt.x0 ? +opt.x0 : Math.min.apply(null, xs), x1 = opt.x1 ? +opt.x1 : Math.max.apply(null, xs);
-    if (x1 - x0 < JOUR) { x0 -= JOUR; x1 += JOUR; }
-    var X = function (v) { return g.gauche + (v - x0) / (x1 - x0) * (W - g.gauche - g.d); };
-    var Y = function (v) { return g.h + (100 - v) / 100 * (H - g.h - g.b); };
-    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "tdb-svg", role: "img", "aria-label": opt.label });
-    [0, 25, 50, 75, 100].forEach(function (v) {
-      svg.appendChild(svgEl("line", { x1: g.gauche, x2: W - g.d, y1: Y(v), y2: Y(v), class: v === 0 ? "tdb-axe" : "tdb-grille" }));
-      var t = svgEl("text", { x: g.gauche - 6, y: Y(v) + 4, class: "tdb-graduation", "text-anchor": "end" });
-      t.textContent = v;
-      svg.appendChild(t);
-    });
-    for (var i = 0; i <= 3; i++) {
-      var v = x0 + (x1 - x0) * i / 3;
-      var t = svgEl("text", { x: X(v), y: H - 6, class: "tdb-graduation", "text-anchor": i === 0 ? "start" : i === 3 ? "end" : "middle" });
-      t.textContent = fmtCourt(new Date(v));
-      svg.appendChild(t);
-    }
-    if (opt.seuil) {
-      svg.appendChild(svgEl("line", { x1: g.gauche, x2: W - g.d, y1: Y(opt.seuil), y2: Y(opt.seuil), class: "tdb-seuil" }));
-      var ts = svgEl("text", { x: W - g.d, y: Y(opt.seuil) - 5, class: "tdb-graduation", "text-anchor": "end" });
-      ts.textContent = "objectif " + opt.seuil + " %";
-      svg.appendChild(ts);
-    }
-    var tip = infobulle(carte);
-    series.forEach(function (s) {
-      var pts = s.points.slice().sort(function (a, b) { return a.x - b.x; });
-      if (s.ligne !== false && pts.length > 1) {
-        svg.appendChild(svgEl("polyline", { points: pts.map(function (p) { return X(+p.x) + "," + Y(p.y); }).join(" "), class: "tdb-ligne " + s.cls, pathLength: 1 }));   // pathLength : animation « tracé »
-      }
-      if (s.marqueurs !== false) pts.forEach(function (p) {
-        var grp = svgEl("g", { class: "tdb-point" });
-        grp.appendChild(svgEl("circle", { cx: X(+p.x), cy: Y(p.y), r: 12, class: "tdb-cible" }));
-        grp.appendChild(svgEl("circle", { cx: X(+p.x), cy: Y(p.y), r: 4.5, class: "tdb-marqueur " + s.cls }));
-        survolable(grp, s.nom + " · " + fmtDate(p.x) + " · " + p.y + " %" + (p.txt ? " · " + p.txt : ""), tip, carte);
-        svg.appendChild(grp);
-      });
-      // étiquette directe en bout de courbe
-      if (pts.length && s.etiquette !== false) {
-        var der = pts[pts.length - 1];
-        var et = svgEl("text", { x: Math.min(X(+der.x) + 8, W - g.d), y: Y(der.y) - 8, class: "tdb-etiquette", "text-anchor": X(+der.x) > W - 90 ? "end" : "start" });
-        et.textContent = s.nom + " " + der.y + " %";
-        svg.appendChild(et);
-      }
-    });
-    return svg;
-  }
-
-  // barres horizontales : [{ label, valeur (0-100) | null, sous, lien }]
-  function barres(carte, items, opt) {
-    var ligneH = 30, W = 640, gauche = 210, droite = 54, H = items.length * ligneH + 26;
-    var X = function (v) { return gauche + v / 100 * (W - gauche - droite); };
-    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, class: "tdb-svg", role: "img", "aria-label": opt.label });
-    [0, 50, 100].forEach(function (v) {
-      svg.appendChild(svgEl("line", { x1: X(v), x2: X(v), y1: 0, y2: H - 22, class: v === 0 ? "tdb-axe" : "tdb-grille" }));
-      var t = svgEl("text", { x: X(v), y: H - 6, class: "tdb-graduation", "text-anchor": "middle" });
-      t.textContent = v + " %";
-      svg.appendChild(t);
-    });
-    if (opt.seuil) svg.appendChild(svgEl("line", { x1: X(opt.seuil), x2: X(opt.seuil), y1: 0, y2: H - 22, class: "tdb-seuil" }));
-    var tip = infobulle(carte);
-    items.forEach(function (it, i) {
-      var y = i * ligneH + 6;
-      var lab = svgEl("text", { x: gauche - 10, y: y + 13, class: "tdb-libelle", "text-anchor": "end" });
-      lab.textContent = it.label.length > 30 ? it.label.slice(0, 29) + "…" : it.label;
-      svg.appendChild(lab);
-      var grp = svgEl("g", { class: "tdb-barre-groupe" });
-      grp.appendChild(svgEl("rect", { x: gauche, y: y - 2, width: W - gauche - droite, height: ligneH - 6, class: "tdb-cible" }));
-      if (it.valeur == null) {
-        var vide = svgEl("text", { x: gauche + 6, y: y + 13, class: "tdb-graduation" });
-        vide.textContent = "pas encore de données";
-        grp.appendChild(vide);
-      } else {
-        var w = Math.max(4, X(it.valeur) - gauche);
-        grp.appendChild(svgEl("rect", { x: gauche, y: y + 2, width: w, height: ligneH - 14, rx: 4, class: "tdb-barre" }));
-        var val = svgEl("text", { x: X(it.valeur) + 6, y: y + 13, class: "tdb-valeur" });
-        val.textContent = (it.valeur < opt.seuil ? "⚠ " : "") + it.valeur + " %";
-        grp.appendChild(val);
-      }
-      survolable(grp, it.label + " · " + (it.valeur == null ? "pas encore de données" : it.valeur + " %") + (it.sous ? " · " + it.sous : ""), tip, carte);
-      svg.appendChild(grp);
-    });
-    return svg;
-  }
-
   // calendrier d'activité : 26 semaines, une case par jour
   function calendrier(carte, c) {
     var semaines = 26, case_ = 13, pas = 15, gauche = 26, haut = 16;
@@ -543,7 +454,7 @@
   /* ------------------------------------------------------------------
    * Rendu de la page
    * ------------------------------------------------------------------ */
-  var periode = "30";
+  var periode = "4";        // en semaines : "4", "12" ou "tout"
 
   function rendre() {
     var c = calculer(), r = c.r, B = base();
@@ -602,10 +513,10 @@
     }));
     racine.appendChild(blocRecommandations(reco));
 
-    /* --- 3. filtres + évolution --- */
+    /* --- 3. filtres + scores semaine par semaine --- */
     var filtres = el("div", "tdb-filtres");
     filtres.appendChild(el("span", null, "Période :"));
-    [["7", "7 jours"], ["30", "30 jours"], ["tout", "Tout"]].forEach(function (f) {
+    [["4", "4 semaines"], ["12", "12 semaines"], ["tout", "Tout"]].forEach(function (f) {
       var b = el("button", "tdb-filtre", f[1]);
       b.type = "button";
       b.setAttribute("aria-pressed", String(periode === f[0]));
@@ -613,79 +524,14 @@
       filtres.appendChild(b);
     });
     racine.appendChild(filtres);
+    racine.appendChild(blocSemaines(c));
 
-    var grille = el("div", "tdb-grille2");
-    var depuis = periode === "tout" ? null : new Date(c.aujourd - (Number(periode) - 1) * JOUR);
-    var dans = function (d) { return !depuis || d >= depuis; };
-    var ptsQcm = c.a.qcm.map(function (t) { return { x: new Date(t.date), y: t.pct, txt: t.cle.replace("ccp", "CCP ").replace("comp", "compétence ") }; }).filter(function (p) { return dans(p.x); });
-    var ptsQuiz = [];
-    c.a.quiz.forEach(function (q) { q.essais.forEach(function (e) { var d = new Date(e.d); if (dans(d)) ptsQuiz.push({ x: d, y: pctEssai(e), txt: q.titre }); }); });
-    var cEvo = carte("📈 Évolution de mes scores", "Chaque point est une tentative. Survole ou parcours au clavier pour le détail.");
-    if (!ptsQcm.length && !ptsQuiz.length) cEvo.appendChild(vide("Aucune tentative sur cette période."));
-    else {
-      var leg = el("p", "tdb-legende");
-      leg.innerHTML = '<span class="tdb-pastille s1"></span>QCM examen <span class="tdb-pastille s2"></span>Quiz';
-      cEvo.appendChild(leg);
-      cEvo.appendChild(courbe(cEvo, [
-        { nom: "QCM", cls: "s1", points: ptsQcm },
-        { nom: "Quiz", cls: "s2", points: ptsQuiz, ligne: false, etiquette: false },
-      ], { label: "Évolution des scores QCM et quiz", seuil: r.seuil, x0: depuis, x1: c.aujourd }));
-      cEvo.appendChild(tableau(["Date", "Type", "Détail", "Score"],
-        ptsQcm.map(function (p) { return [fmtDate(p.x), "QCM", p.txt, p.y + " %"]; })
-          .concat(ptsQuiz.map(function (p) { return [fmtDate(p.x), "Quiz", p.txt, p.y + " %"]; }))
-          .sort(function (x, y) { return x[0] < y[0] ? -1 : 1; })));
-    }
-    grille.appendChild(cEvo);
+    /* --- 3 bis. où j'en suis (préparation, attendu, plan, objectif) --- */
+    racine.appendChild(blocOuJenSuis(c));
 
-    // trajectoire : score réel (historique) vs cible
-    var cTraj = carte("🧭 Trajectoire vers l'examen", "Ligne : progression attendue jusqu'à " + r.objectif + " % le jour de l'examen. Points : ton score de préparation.");
-    var histPts = Object.keys(c.hist).sort().map(function (j) { return { x: dateDe(j), y: c.hist[j] }; });
-    var cible = [{ x: c.debut, y: 0 }, { x: c.examen, y: r.objectif }];
-    var legT = el("p", "tdb-legende");
-    legT.innerHTML = '<span class="tdb-pastille s1"></span>Mon score <span class="tdb-pastille cible"></span>Trajectoire cible';
-    cTraj.appendChild(legT);
-    cTraj.appendChild(courbe(cTraj, [
-      { nom: "Cible", cls: "cible", points: cible, marqueurs: false, etiquette: false },
-      { nom: "Mon score", cls: "s1", points: histPts },
-    ], { label: "Score de préparation comparé à la trajectoire cible", x0: c.debut, x1: c.examen }));
-    cTraj.appendChild(tableau(["Date", "Mon score", "Attendu"], histPts.map(function (p) { return [fmtDate(p.x), p.y + " %", Math.round(c.attendu(p.x)) + " %"]; })));
-    grille.appendChild(cTraj);
-    racine.appendChild(grille);
-
-    /* --- 4. forces et faiblesses --- */
-    var grille2 = el("div", "tdb-grille2");
-    var cComp = carte("🧩 Compétences du référentiel (QCM examen)", "Taux de bonnes réponses cumulé par compétence. Ligne : seuil de " + r.seuil + " %.");
-    var itemsComp = Object.keys(COMPETENCES).map(function (n) {
-      var x = c.comps[n];
-      return { label: n + " · " + COMPETENCES[n], valeur: x && x.total ? Math.round(x.ok / x.total * 100) : null, sous: x ? x.total + " questions" : "" };
-    });
-    cComp.appendChild(barres(cComp, itemsComp, { label: "Taux de réussite par compétence", seuil: r.seuil }));
-    cComp.appendChild(tableau(["Compétence", "Score", "Questions"], itemsComp.map(function (x) { return [x.label, x.valeur == null ? "-" : x.valeur + " %", x.sous || "0"]; })));
-    grille2.appendChild(cComp);
-
-    var parCours = {};
-    c.modules.forEach(function (m) {
-      parCours[m.cours] = parCours[m.cours] || { total: 0, vus: 0, scores: [] };
-      parCours[m.cours].total++;
-      if (m.vu) parCours[m.cours].vus++;
-      if (m.scoreQuiz != null) parCours[m.cours].scores.push(m.scoreQuiz);
-    });
-    c.a.quiz.forEach(function (q) {
-      var cle = Object.keys(parCours).filter(function (k) { return q.page.indexOf("/cours/" + k + "/") >= 0 && !/module-/.test(q.page); })[0];
-      if (cle) parCours[cle].scores.push(pctEssai(q.essais[q.essais.length - 1]));
-    });
-    var cCours = carte("📚 Par cours (quiz)", "Moyenne des derniers essais de quiz, et modules ouverts.");
-    var itemsCours = Object.keys(parCours).sort().filter(function (k) { return parCours[k].vus || parCours[k].scores.length; }).map(function (k) {
-      var x = parCours[k], moy = moyenne(x.scores);
-      return { label: nomCours(k), valeur: moy == null ? null : Math.round(moy), sous: x.vus + "/" + x.total + " modules ouverts" };
-    });
-    if (!itemsCours.length) cCours.appendChild(vide("Ouvre un module ou fais un quiz pour voir tes résultats par cours."));
-    else {
-      cCours.appendChild(barres(cCours, itemsCours, { label: "Score moyen des quiz par cours", seuil: r.seuil }));
-      cCours.appendChild(tableau(["Cours", "Score quiz", "Modules"], itemsCours.map(function (x) { return [x.label, x.valeur == null ? "-" : x.valeur + " %", x.sous]; })));
-    }
-    grille2.appendChild(cCours);
-    racine.appendChild(grille2);
+    /* --- 4. compétences et cours --- */
+    racine.appendChild(blocCompetences(c));
+    racine.appendChild(blocCours(c));
 
     /* --- 5. calendrier d'activité --- */
     var cCal = carte("🗓️ Mon activité", "Temps d'étude mesuré par jour (page ouverte et active). " + c.serie + " jour" + (c.serie > 1 ? "s" : "") + " d'affilée en ce moment.");
@@ -765,10 +611,13 @@
     var nbModules = c.modules.length || 1, nbTp = c.prog.tps.length || 1;
     var couv = Math.min(100, (c.travailles + plan.modules * W) / nbModules * 100);
     var tp = Math.min(100, (c.tpMaitrises + plan.tp * W) / nbTp * 100);
-    // résultats : on se rapproche du score visé à mesure qu'on s'entraîne (environ 15 QCM pour s'y stabiliser)
+    // résultats : on se rapproche du score visé à mesure qu'on s'entraîne
     var R0 = c.composantes.resultats || 0;
-    var f = Math.min(1, plan.qcm * W / 15);
-    var res = R0 + (plan.score - R0) * f;
+    // progression vers le score visé : rapide au début, puis de plus en plus lente (0,5 QCM/sem ≈ moitié du chemin, 2/sem ≈ 94 %)
+    var f = 1 - Math.exp(-plan.qcm * W / 20);
+    // le score visé est un minimum : s'entraîner ne fait jamais baisser un niveau déjà plus haut
+    var cibleScore = Math.max(plan.score, R0);
+    var res = R0 + (cibleScore - R0) * f;
     var reg = Math.min(100, plan.jours / r.joursVises * 100);
     var comp = { resultats: res, tp: tp, couverture: couv, regularite: reg };
     return {
@@ -901,8 +750,38 @@
       var obj = el("span", "tdb-jauge-repere"); obj.style.left = r.objectif + "%"; obj.title = "Objectif " + r.objectif + " %"; jauge.appendChild(obj);
       resultat.appendChild(jauge);
 
+      // le détail des 4 composantes : on voit quel levier est déjà au maximum
+      var cp = proj.composantes, poids = r.poids;
+      var detail = el("div", "tdb-plan-composantes");
+      [["couverture", "📖 Couverture", poids.couverture], ["tp", "🛠️ TP maîtrisés", poids.tp], ["resultats", "📊 Résultats", poids.resultats], ["regularite", "📅 Régularité", poids.regularite]].forEach(function (k) {
+        var v = Math.round(cp[k[0]]);
+        var d = el("div", "tdb-composante" + (v >= 100 ? " is-max" : ""));
+        d.appendChild(el("span", null, k[1] + " · " + k[2] + " %"));
+        var b = el("span", "tdb-composante-barre"); var i = el("i"); i.style.width = v + "%"; b.appendChild(i);
+        d.appendChild(b);
+        d.appendChild(el("b", null, v + " %" + (v >= 100 ? " · max" : "")));
+        if (k[0] === "resultats" && p.score <= Math.round(c.composantes.resultats) && c.composantes.resultats > 0) {
+          d.appendChild(el("small", "tdb-composante-aide", "Ton niveau actuel dépasse déjà le score visé : monte le curseur « Score visé » pour que les QCM comptent."));
+        }
+        detail.appendChild(d);
+      });
+      resultat.appendChild(detail);
+
+      // la date où l'objectif est atteint : bouge toujours quand on étudie plus
+      var semaine = 7 * JOUR, dateObj = null;
+      for (var t = c.aujourd.getTime(); t <= c.examen.getTime(); t += semaine) {
+        if (projeter(c, p, new Date(t)).preparation >= r.objectif) { dateObj = new Date(t); break; }
+      }
+      var quand = el("p", "tdb-plan-date" + (dateObj ? " is-ok" : ""));
+      if (dateObj) {
+        var avance = Math.round((c.examen - dateObj) / semaine);
+        quand.innerHTML = "🎯 Objectif " + r.objectif + " % atteint dès le <b>" + fmtDate(dateObj) + "</b>" + (avance > 0 ? ", soit <b>" + avance + " semaine" + (avance > 1 ? "s" : "") + " d'avance</b> sur l'examen pour réviser sereinement." : ", juste à temps pour l'examen.");
+      } else {
+        quand.innerHTML = "🎯 À ce plan, l'objectif de " + r.objectif + " % n'est <b>pas atteint</b> avant l'examen.";
+      }
+      resultat.appendChild(quand);
+
       // verdict + conseil
-      var cp = proj.composantes;
       var verdict = el("p", "tdb-plan-verdict " + (ok ? "is-ok" : "is-ko"));
       if (ok) verdict.textContent = "✅ Avec ce plan, tu seras prêt à " + proj.preparation + " % le " + fmtDate(c.examen) + " : objectif " + r.objectif + " % atteint.";
       else {
@@ -950,6 +829,233 @@
     }
     majPlan();
     return cPlan;
+  }
+
+  /* ------------------------------------------------------------------
+   * Graphiques lisibles (HTML) : semaines, où j'en suis, compétences, cours
+   * ------------------------------------------------------------------ */
+  function niveau(v, seuil) { return v == null ? "vide" : v >= seuil ? "bon" : v >= 50 ? "moyen" : "faible"; }
+  var ICONE_NIVEAU = { bon: "✅", moyen: "⚠️", faible: "❌", vide: "" };
+
+  // une ligne « libellé · barre colorée · valeur » (compétences, cours)
+  function ligneBarre(label, valeur, seuil, detail, lien) {
+    var n = niveau(valeur, seuil);
+    var li = el("li", "tdb-ligne-barre is-" + n);
+    var tete = el("div", "tdb-ligne-tete");
+    if (lien) { var a = el("a", "tdb-ligne-nom", label); a.href = lien; tete.appendChild(a); }
+    else tete.appendChild(el("span", "tdb-ligne-nom", label));
+    tete.appendChild(el("span", "tdb-ligne-valeur", valeur == null ? "pas encore évalué" : ICONE_NIVEAU[n] + " " + valeur + " %"));
+    li.appendChild(tete);
+    var piste = el("div", "tdb-piste");
+    piste.setAttribute("role", "img");
+    piste.setAttribute("aria-label", label + " : " + (valeur == null ? "pas encore évalué" : valeur + " %, seuil " + seuil + " %"));
+    var rempli = el("span", "tdb-piste-rempli");
+    rempli.style.width = (valeur || 0) + "%";
+    piste.appendChild(rempli);
+    var trait = el("span", "tdb-piste-seuil");
+    trait.style.left = seuil + "%";
+    trait.title = "Seuil " + seuil + " %";
+    piste.appendChild(trait);
+    li.appendChild(piste);
+    if (detail) li.appendChild(el("small", "tdb-ligne-detail", detail));
+    return li;
+  }
+
+  function lundi(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+  function numSemaine(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var j = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - j);
+    return Math.ceil(((t - new Date(Date.UTC(t.getUTCFullYear(), 0, 1))) / JOUR + 1) / 7);
+  }
+
+  // 1. scores semaine par semaine : une barre QCM et une barre quiz par semaine, moyenne écrite au-dessus
+  function blocSemaines(c) {
+    var r = c.r;
+    var cS = carte("📈 Mes scores semaine par semaine", "Moyenne de tes QCM examen (bleu) et de tes quiz (orange) chaque semaine. La ligne marque ton objectif de " + r.seuil + " %.");
+    var essais = [];
+    c.a.qcm.forEach(function (t) { essais.push({ d: new Date(t.date), type: "qcm", pct: t.pct }); });
+    c.a.quiz.forEach(function (q) { q.essais.forEach(function (e) { essais.push({ d: new Date(e.d), type: "quiz", pct: pctEssai(e) }); }); });
+    if (!essais.length) { cS.appendChild(vide("Pas encore de QCM ni de quiz : ton premier résultat apparaîtra ici.")); return cS; }
+
+    var finSem = lundi(c.aujourd);
+    var premier = lundi(new Date(Math.min.apply(null, essais.map(function (e) { return +e.d; }))));
+    var nb = periode === "tout" ? Math.round((finSem - premier) / (7 * JOUR)) + 1 : Number(periode);
+    nb = Math.max(1, Math.min(nb, 26));
+    var semaines = [];
+    for (var i = nb - 1; i >= 0; i--) {
+      var deb = new Date(finSem.getTime() - i * 7 * JOUR), fin = new Date(deb.getTime() + 7 * JOUR);
+      var dedans = essais.filter(function (e) { return e.d >= deb && e.d < fin; });
+      var q = dedans.filter(function (e) { return e.type === "qcm"; }).map(function (e) { return e.pct; });
+      var z = dedans.filter(function (e) { return e.type === "quiz"; }).map(function (e) { return e.pct; });
+      semaines.push({ deb: deb, qcm: q.length ? Math.round(moyenne(q)) : null, nq: q.length, quiz: z.length ? Math.round(moyenne(z)) : null, nz: z.length });
+    }
+
+    // phrase de synthèse : dernière semaine active comparée à la précédente
+    var actives = semaines.filter(function (s) { return s.nq || s.nz; });
+    if (actives.length) {
+      var der = actives[actives.length - 1], prec = actives[actives.length - 2];
+      var evol = function (k) {
+        if (der[k] == null) return "";
+        var t = (k === "qcm" ? "QCM " : "Quiz ") + der[k] + " %";
+        if (prec && prec[k] != null) { var dlt = der[k] - prec[k]; t += dlt > 0 ? " (↗ +" + dlt + " pts)" : dlt < 0 ? " (↘ " + dlt + " pts)" : " (→ stable)"; }
+        return t;
+      };
+      var synth = el("p", "tdb-synthese");
+      synth.textContent = "Semaine du " + fmtCourt(der.deb) + " : " + [evol("qcm"), evol("quiz")].filter(Boolean).join(" · ");
+      cS.appendChild(synth);
+    }
+
+    var leg = el("p", "tdb-legende");
+    leg.innerHTML = '<span class="tdb-pastille s1"></span>QCM examen <span class="tdb-pastille s2"></span>Quiz (modules, fiches, cours)';
+    cS.appendChild(leg);
+
+    var zone = el("div", "tdb-colonnes");
+    zone.setAttribute("role", "img");
+    zone.setAttribute("aria-label", "Scores moyens par semaine : " + semaines.map(function (s) {
+      return "semaine du " + fmtCourt(s.deb) + " QCM " + (s.qcm == null ? "aucun" : s.qcm + " %") + ", quiz " + (s.quiz == null ? "aucun" : s.quiz + " %");
+    }).join(" ; "));
+    var axe = el("div", "tdb-colonnes-axe");
+    ["100 %", "50 %", "0"].forEach(function (t) { axe.appendChild(el("span", null, t)); });
+    zone.appendChild(axe);
+    var plot = el("div", "tdb-colonnes-plot");
+    var obj = el("span", "tdb-colonnes-objectif");
+    obj.style.setProperty("--o", r.seuil / 100);
+    obj.appendChild(el("em", null, "objectif " + r.seuil + " %"));
+    plot.appendChild(obj);
+    semaines.forEach(function (s, k) {
+      var g = el("div", "tdb-groupe");
+      g.style.setProperty("--i", k);
+      var barres = el("div", "tdb-groupe-barres");
+      [["qcm", "s1", s.qcm, s.nq, "QCM"], ["quiz", "s2", s.quiz, s.nz, "quiz"]].forEach(function (b) {
+        var col = el("div", "tdb-col " + b[1] + (b[2] == null ? " is-vide" : ""));
+        col.style.height = (b[2] || 0) + "%";
+        col.title = "Semaine du " + fmtCourt(s.deb) + " · " + (b[2] == null ? "aucun " + b[4] : b[4] + " " + b[2] + " % (" + b[3] + " essai" + (b[3] > 1 ? "s" : "") + ")");
+        if (b[2] != null) col.appendChild(el("span", "tdb-col-val", b[2] + "%"));
+        barres.appendChild(col);
+      });
+      g.appendChild(barres);
+      g.appendChild(el("span", "tdb-groupe-nom", "S" + numSemaine(s.deb) + " · " + fmtCourt(s.deb)));
+      g.appendChild(el("span", "tdb-groupe-nb", s.nq || s.nz ? s.nq + " QCM · " + s.nz + " quiz" : "—"));
+      plot.appendChild(g);
+    });
+    zone.appendChild(plot);
+    cS.appendChild(zone);
+    cS.appendChild(tableau(["Semaine du", "QCM (moyenne)", "Nb QCM", "Quiz (moyenne)", "Nb quiz"], semaines.map(function (s) {
+      return [fmtDate(s.deb), s.qcm == null ? "-" : s.qcm + " %", String(s.nq), s.quiz == null ? "-" : s.quiz + " %", String(s.nz)];
+    })));
+    return cS;
+  }
+
+  // 2. où j'en suis : une seule barre, avec « attendu aujourd'hui », « avec ton plan » et « objectif »
+  function blocOuJenSuis(c) {
+    var r = c.r;
+    var plan = Object.assign({}, planRecommande(c), r.plan || {});
+    var proj = projeter(c, plan, c.examen).preparation;
+    var cO = carte("🧭 Où j'en suis", "Ta préparation aujourd'hui, comparée à ce qui est attendu à cette date et à ce que donne ton plan le jour de l'examen.");
+    var ecart = c.preparation - c.attenduAuj;
+    var synth = el("p", "tdb-synthese");
+    var h = Object.keys(c.hist).sort(), il7 = iso(new Date(c.aujourd - 7 * JOUR));
+    var ancien = h.filter(function (j) { return j <= il7; }).pop();
+    synth.textContent = "Tu es à " + c.preparation + " % (attendu aujourd'hui : " + c.attenduAuj + " %) : " +
+      (ecart >= 0 ? "✅ en avance de " + ecart + " pts" : "⚠️ en retard de " + (-ecart) + " pts") +
+      (ancien ? " · " + (c.preparation - c.hist[ancien] >= 0 ? "+" : "") + (c.preparation - c.hist[ancien]) + " pts en 7 jours" : "") +
+      ". Avec ton plan : " + proj + " % le " + fmtDate(c.examen) + " (objectif " + r.objectif + " %).";
+    cO.appendChild(synth);
+
+    var piste = el("div", "tdb-repere-piste");
+    piste.setAttribute("role", "img");
+    piste.setAttribute("aria-label", synth.textContent);
+    var rempli = el("span", "tdb-repere-rempli");
+    rempli.style.width = c.preparation + "%";
+    rempli.appendChild(el("b", null, "Aujourd'hui " + c.preparation + " %"));
+    piste.appendChild(rempli);
+    var plan_ = el("span", "tdb-repere-plan");
+    plan_.style.width = Math.max(proj, c.preparation) + "%";
+    piste.appendChild(plan_);
+    // repères, étiquettes en dessous, sur deux rangs s'ils sont proches
+    var reperes = [
+      { v: c.attenduAuj, t: "Attendu aujourd'hui", cls: "attendu" },
+      { v: proj, t: "Avec ton plan", cls: "plan" },
+      { v: r.objectif, t: "Objectif examen", cls: "objectif" },
+    ].sort(function (a, b) { return a.v - b.v; });
+    var etiquettes = el("div", "tdb-repere-etiquettes");
+    var dernierRang0 = -100;
+    reperes.forEach(function (m) {
+      var tr = el("span", "tdb-repere-trait is-" + m.cls);
+      tr.style.left = m.v + "%";
+      piste.appendChild(tr);
+      var rang = m.v - dernierRang0 < 22 ? 1 : 0;
+      if (rang === 0) dernierRang0 = m.v;
+      var et = el("span", "tdb-repere-etiquette is-" + m.cls + " rang" + rang);
+      et.style.left = m.v + "%";
+      et.appendChild(el("b", null, m.v + " %"));
+      et.appendChild(document.createTextNode(" " + m.t));
+      etiquettes.appendChild(et);
+    });
+    cO.appendChild(piste);
+    cO.appendChild(etiquettes);
+    var hist = h.map(function (j) { return [fmtDate(dateDe(j)), c.hist[j] + " %", Math.round(c.attendu(dateDe(j))) + " %"]; });
+    cO.appendChild(tableau(["Date", "Ma préparation", "Attendu"], hist));
+    return cO;
+  }
+
+  // 3. compétences du référentiel, rangées par CCP
+  function blocCompetences(c) {
+    var r = c.r, B = base();
+    var cC = carte("🧩 Mes compétences (QCM examen)", "Taux de bonnes réponses par compétence, sur toutes tes épreuves. Le trait marque le seuil de " + r.seuil + " %.");
+    var CCP = { 1: [1, 2, 3], 2: [4, 5, 6, 7], 3: [8, 9, 10] };
+    var lignes = [];
+    Object.keys(CCP).forEach(function (n) {
+      var bloc = el("div", "tdb-ccp");
+      bloc.appendChild(el("h4", null, "CCP " + n));
+      var ul = el("ul", "tdb-lignes");
+      CCP[n].forEach(function (k) {
+        var x = c.comps[k], v = x && x.total ? Math.round(x.ok / x.total * 100) : null;
+        ul.appendChild(ligneBarre(k + " · " + COMPETENCES[k], v, r.seuil, x && x.total ? x.total + " question" + (x.total > 1 ? "s" : "") : "", B + "qcm-examen/"));
+        lignes.push(["CCP " + n, k + " · " + COMPETENCES[k], v == null ? "-" : v + " %", x ? String(x.total) : "0"]);
+      });
+      bloc.appendChild(ul);
+      cC.appendChild(bloc);
+    });
+    cC.appendChild(tableau(["CCP", "Compétence", "Score", "Questions"], lignes));
+    return cC;
+  }
+
+  // 4. par cours : score moyen des quiz et modules ouverts
+  function blocCours(c) {
+    var r = c.r;
+    var cR = carte("📚 Mes cours", "Score moyen des derniers essais de quiz de chaque cours, et modules déjà ouverts.");
+    var parCours = {};
+    c.modules.forEach(function (m) {
+      parCours[m.cours] = parCours[m.cours] || { total: 0, vus: 0, scores: [] };
+      parCours[m.cours].total++;
+      if (m.vu) parCours[m.cours].vus++;
+      if (m.scoreQuiz != null) parCours[m.cours].scores.push(m.scoreQuiz);
+    });
+    c.a.quiz.forEach(function (q) {
+      var cle = Object.keys(parCours).filter(function (k) { return q.page.indexOf("/cours/" + k + "/") >= 0 && !/module-/.test(q.page); })[0];
+      if (cle) parCours[cle].scores.push(pctEssai(q.essais[q.essais.length - 1]));
+    });
+    // nom complet du cours, lu dans le menu
+    function titreCours(slug) {
+      var a = Array.prototype.filter.call(document.querySelectorAll(".md-nav--primary a.md-nav__link[href]"), function (x) {
+        try { return decodeURI(x.pathname).slice(-("/cours/" + slug + "/").length) === "/cours/" + slug + "/"; } catch (e) { return false; }
+      })[0];
+      return a ? a.textContent.replace(/[✓🔒]/g, "").replace(/\s+/g, " ").trim() : nomCours(slug);
+    }
+    var cles = Object.keys(parCours).sort().filter(function (k) { return parCours[k].vus || parCours[k].scores.length; });
+    if (!cles.length) { cR.appendChild(vide("Ouvre un module ou fais un quiz pour voir tes résultats par cours.")); return cR; }
+    var ul = el("ul", "tdb-lignes");
+    var lignes = [];
+    cles.forEach(function (k) {
+      var x = parCours[k], moy = moyenne(x.scores), v = moy == null ? null : Math.round(moy);
+      ul.appendChild(ligneBarre(titreCours(k), v, r.seuil, x.vus + "/" + x.total + " modules ouverts" + (x.scores.length ? " · " + x.scores.length + " quiz" : " · pas encore de quiz"), base() + "cours/" + k + "/"));
+      lignes.push([titreCours(k), v == null ? "-" : v + " %", x.vus + "/" + x.total]);
+    });
+    cR.appendChild(ul);
+    cR.appendChild(tableau(["Cours", "Score des quiz", "Modules ouverts"], lignes));
+    return cR;
   }
 
   // les chiffres des tuiles « montent » jusqu'à leur valeur (38 %, J-200, 1 / 23, 11 h 33…)
