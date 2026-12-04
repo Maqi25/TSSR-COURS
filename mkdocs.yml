@@ -297,6 +297,7 @@ nav:
           - "TP - Informations sur le système": travaux-pratiques/cours-04-administration-d-une-distribution-gnu-linux/tp-informations-sur-le-systeme.md
   - Révisions:
       - revisions/index.md
+      - "🧙 Les conseils de Maestro": revisions/conseils-de-maestro.md
       - "Cours 1 · Bases des réseaux": revisions/fiche-bases-des-reseaux.md
       - "Cours 2 · Système client Microsoft": revisions/fiche-systeme-client-microsoft.md
       - "Cours 3 · Utilisation de GNU/Linux": revisions/fiche-utilisation-gnu-linux.md

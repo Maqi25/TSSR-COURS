@@ -109,3 +109,40 @@
         Le PDF écrit `Select DriveLetter, FileSystem,LabelSize` : il faut **`FileSystemLabel, Size`** (deux propriétés distinctes).
 
     **14.** **`Set-Volume -DriveLetter C -NewFileSystemLabel "System"`**.
+
+=== "🧠 À retenir"
+
+    **diskpart : toujours dans le même ordre, LISTER → SÉLECTIONNER → AGIR**
+
+    | Étape | Commande | Abréviation |
+    |---|---|---|
+    | lancer (cmd **en admin**) | `diskpart` | — |
+    | **lister** | `list disk` · `list volume` | `lis dis` · `lis vol` |
+    | **sélectionner** | `select disk 1` · `select volume 3` (ou la lettre : `select volume D`) | `sel dis 1` · `sel vol 3` |
+    | créer | `create volume simple` (dynamique) · `create partition primary` (de base) | — |
+    | formater | `format fs=ntfs label=DATA quick` | — |
+    | donner une lettre | `assign letter=D` | — |
+    | agrandir | `extend` (même disque) · `extend disk=2` (sur un autre disque) | — |
+    | supprimer | `delete volume` | — |
+    | quitter | `exit` | — |
+
+    **PowerShell : 3 commandes suffisent**
+
+    | Je veux… | Commande |
+    |---|---|
+    | les disques (numéro, taille, GPT/MBR) | `Get-Disk | Select-Object Number,Size,PartitionStyle` |
+    | les volumes | `Get-Volume` |
+    | renommer C: | `Set-Volume -DriveLetter C -NewFileSystemLabel "System"` |
+
+    **Le vocabulaire à savoir expliquer**
+
+    | Mot | En une phrase |
+    |---|---|
+    | **MBR / GPT** | la table des partitions : MBR = 4 principales max et 2 To ; **GPT** = 128 partitions, très gros disques |
+    | **Disque de base / dynamique** | de base = partitions classiques ; **dynamique** = volumes qui peuvent **s'étendre sur plusieurs disques** |
+    | **Volume fractionné** | un volume réparti sur **plusieurs disques** (DATA ici) ; si un disque meurt, tout est perdu |
+    | **NTFS / FAT32** | NTFS = droits, gros fichiers ; FAT32 = compatible partout mais **fichiers de 4 Go max** |
+    | **RAW** | partition **pas formatée** |
+
+    !!! tip "Pour retenir"
+        Une `*` devant une ligne de `list` = **l'élément sélectionné**. **Toujours relire** avec `list volume` avant `delete` : diskpart ne demande **pas** de confirmation.

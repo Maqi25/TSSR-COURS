@@ -57,3 +57,36 @@
     **8. Historique** — `Get-Help about_History` → variable **`$MaximumHistoryCount`**.
 
     **9. Valeur** — **4096** par défaut. Modifiable : **`$MaximumHistoryCount = 100`** (à mettre dans le profil pour que ce soit permanent).
+
+=== "🧠 À retenir"
+
+    **`Get-Help` et ses 4 options**, de la plus courte à la plus complète
+
+    | Je veux… | Commande | Pour retenir |
+    |---|---|---|
+    | l'aide résumée | `Get-Help Get-Alias` | le minimum |
+    | **les exemples** (le plus utile !) | `Get-Help Get-Alias -Examples` | je copie, j'adapte |
+    | l'aide complète | `Get-Help Get-Alias -Full` | **Full** = tout |
+    | l'aide dans une fenêtre | `Get-Help Get-Alias -ShowWindow` | **Show** a **Window** |
+    | mettre l'aide à jour | `Update-Help` | **en administrateur** + **Internet** |
+
+    **Les concepts : les pages `about_`**
+
+    | Je veux… | Commande |
+    |---|---|
+    | la liste des concepts | `Get-Help about_*` |
+    | comprendre les alias | `Get-Help about_Aliases` |
+    | comprendre l'historique | `Get-Help about_History` |
+
+    **L'historique**
+
+    | Je veux… | Commande |
+    |---|---|
+    | revoir mes commandes | `Get-History` (alias `h`) ou flèche ↑ |
+    | combien sont gardées | `$MaximumHistoryCount` → **4096** par défaut |
+    | en garder 100 | `$MaximumHistoryCount = 100` |
+
+    !!! tip "Pour retenir"
+        - Aide **vide** ou **sans exemples** = aide **pas téléchargée** → `Update-Help`.
+        - Un alias créé avec `Set-Alias` **disparaît** à la fermeture : pour le garder, il faut l'écrire dans le **profil** (`$PROFILE`) → section *SAVING ALIASES* de `about_Aliases`.
+        - Une **variable** commence toujours par **`$`**.

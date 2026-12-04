@@ -53,3 +53,30 @@
         Le corrigé PDF écrit `InternalList.txt` : le bon nom est **InternalCommands.txt**.
 
     **9. Lister trié** — **`dir /A /OS c:\users\<login>\Desktop`** : **`/A`** affiche aussi les fichiers cachés et système, **`/OS`** trie par taille (*Order Size*), du plus petit au plus grand (`/O-S` pour l'inverse).
+
+=== "🧠 À retenir"
+
+    **8 commandes cmd à connaître par cœur** (et leur équivalent Linux, pour ne retenir qu'une idée)
+
+    | Je veux… | cmd | Linux | Pour retenir |
+    |---|---|---|---|
+    | voir les commandes | `help` | `help` | le plus simple : demander de l'aide |
+    | l'aide d'une commande | `cd /?` | `man cd` | **`/?`** = « et toi, tu fais quoi ? » |
+    | changer de dossier | `cd c:\` | `cd /` | **c**hange **d**irectory |
+    | créer un dossier | `md Test` | `mkdir Test` | **m**ake **d**irectory |
+    | lister | `dir` | `ls` | **dir**ectory |
+    | afficher un fichier | `type f.txt` | `cat f.txt` | « tape » le contenu à l'écran |
+    | copier | `copy a.txt c:\dest` | `cp` | source **puis** destination |
+    | effacer l'écran | `cls` | `clear` | **cl**ear **s**creen |
+
+    **Les 2 symboles qui reviennent partout**
+
+    | Symbole | Effet | Exemple |
+    |---|---|---|
+    | **`>`** | écrit le résultat dans un fichier (**écrase**) | `help > liste.txt` |
+    | **`>>`** | **ajoute** à la fin du fichier | `dir >> liste.txt` |
+
+    **Les options de `dir`** : **`/A`** = **A**ll (même les cachés) · **`/O`** = **O**rder (trier) · **`/OS`** = trier par **S**ize · **`/O-S`** = du plus gros au plus petit.
+
+    !!! tip "Le réflexe"
+        Je ne connais pas une commande ? **`commande /?`** et je lis **la 1re ligne** : elle dit à quoi elle sert.

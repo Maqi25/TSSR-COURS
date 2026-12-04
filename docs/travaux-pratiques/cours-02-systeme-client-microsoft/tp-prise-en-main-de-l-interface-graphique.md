@@ -66,3 +66,23 @@
     **9. admConsole (Discovery)** — elle contient : **Gestion de l'ordinateur**, **Gestionnaire de périphériques**, **Services**.
 
     **10-11.** Mêmes manipulations que 5 et 3, sur Discovery.
+
+=== "🧠 À retenir"
+
+    **Les raccourcis du technicien** : ce qu'on fait à la souris dans le TP, en une commande (++win+r++ puis la commande).
+
+    | Je veux… | Je tape | Pour retenir |
+    |---|---|---|
+    | changer mon mot de passe | ++ctrl+alt+del++ | le « menu de sécurité » de Windows |
+    | voir le nom du PC | `hostname` | *host* = la machine, *name* = son nom |
+    | renommer le PC | `Rename-Computer -NewName Win10-XX -Restart` | Verbe-Nom PowerShell : **renommer**-l'**ordinateur** |
+    | créer ma console perso | `mmc` | *Microsoft Management Console* : une boîte vide où j'ajoute des outils |
+    | gestion des disques | `diskmgmt.msc` | **disk** **m**ana**g**e**m**en**t** |
+    | utilisateurs et groupes locaux | `lusrmgr.msc` | **l**ocal **us**e**r** **m**ana**g**e**r** |
+    | dossiers partagés | `fsmgmt.msc` | **f**ile **s**hare **m**ana**g**e**m**en**t** |
+    | gestion de l'ordinateur (tout-en-un) | `compmgmt.msc` | **comp**uter **m**ana**g**e**m**en**t** |
+    | les paramètres Windows | ++win+i++ | **I** comme « **I**nstallation / réglages » |
+    | désactiver la veille | `powercfg /change standby-timeout-ac 0` | **0** minute = jamais |
+
+    !!! tip "Le mot à retenir pour l'oral"
+        Un **composant logiciel enfichable** (*snap-in*) est un outil qu'on « branche » dans une console MMC. Une console enregistrée est un fichier **`.msc`** qu'on peut poser sur le bureau ou donner à un collègue.

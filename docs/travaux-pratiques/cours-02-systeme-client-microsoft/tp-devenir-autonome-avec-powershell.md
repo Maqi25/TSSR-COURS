@@ -79,3 +79,30 @@
     **12.** **`Get-LocalGroupMember -Name "Administrateurs"`** (ou `Get-LocalGroupMember Administrateurs`).
 
     **13.** On ajoute **`> C:\Users\AdminMembers.txt`** à la fin, puis on vérifie avec `Get-ChildItem C:\Users` (le fichier existe) et `Get-Content C:\Users\AdminMembers.txt` (son contenu).
+
+=== "🧠 À retenir"
+
+    **La méthode en 4 étapes** (elle marche pour n'importe quelle question d'examen)
+
+    | Étape | Commande | Exemple du TP |
+    |---|---|---|
+    | 1. **Trouver** la cmdlet | `Get-Command *mot-clé*` | `Get-Command *group*` → `Get-LocalGroup` |
+    | 2. **Lire** les exemples | `Get-Help <cmdlet> -Examples` | `Get-Help Get-Disk -Examples` |
+    | 3. **Tester** simplement | `<cmdlet>` | `Get-Disk` |
+    | 4. **Voir toutes** les propriétés, puis **choisir** | `| Select-Object *` puis `| Select-Object A,B` | `Get-Disk | Select-Object Number,Model` |
+
+    **Les commandes du TP**
+
+    | Je veux… | Commande |
+    |---|---|
+    | toutes les commandes | `Get-Command` |
+    | seulement les cmdlets « Get » | `Get-Command -CommandType Cmdlet -Name Get-*` |
+    | les groupes locaux | `Get-LocalGroup` |
+    | les membres d'un groupe | `Get-LocalGroupMember Administrateurs` |
+    | les disques | `Get-Disk` |
+    | un seul disque | `Get-Disk -Number 2` |
+    | les cartes réseau | `Get-NetAdapter` |
+    | enregistrer le résultat | `… > C:\Users\AdminMembers.txt` |
+
+    !!! tip "Pour retenir"
+        PowerShell affiche **quelques** propriétés par défaut (Name, Description…) mais l'objet en a **beaucoup plus** : **`Select-Object *`** (alias `select *`) les montre toutes. Le **`|`** (pipe) passe l'objet à la commande suivante.

@@ -1,0 +1,146 @@
+/* Maestro, le vieux sage de la page « Les conseils de Maestro ».
+   4 calques de même taille empilés : antennes, corps, main tendue, paupières.
+   Les positions (%) viennent de l'image d'origine (840 × 1381). */
+
+.tssr-maestro-scene {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1rem 0 2rem;
+  flex-wrap: wrap;
+}
+
+.tssr-maestro {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(260px, 60vw);
+  aspect-ratio: 420 / 690;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tssr-maestro:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: 6px; border-radius: 12px; }
+
+.tssr-maestro .m-saut,
+.tssr-maestro .m-souffle { position: absolute; inset: 0; display: block; }
+.tssr-maestro .m-souffle { transform-origin: 50% 100%; }
+
+.tssr-maestro .m-calque {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+.tssr-maestro .m-antennes { transform-origin: 42.3% 14.5%; }
+.tssr-maestro .m-main { transform-origin: 76.8% 53.2%; }
+
+/* paupières blanches posées sur les yeux, fermées = étirées vers le bas */
+.tssr-maestro .m-paupiere {
+  position: absolute;
+  top: 24.9%;
+  width: 3.6%;
+  height: 3.4%;
+  background: #fff;
+  border-bottom: 2px solid #222;
+  border-radius: 50% 50% 45% 45%;
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 70ms ease-in;
+}
+.tssr-maestro .m-paupiere.is-g { left: 42.1%; }
+.tssr-maestro .m-paupiere.is-d { left: 46.5%; }
+.tssr-maestro.is-cligne .m-paupiere { transform: scaleY(1); }
+
+/* la bulle */
+.tssr-maestro-bulle {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 460px;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  background: var(--md-default-bg-color);
+  border: 2px solid var(--md-primary-fg-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+.tssr-maestro-bulle::before {          /* la pointe, vers la main de Maestro */
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: inherit;
+  border-left: 2px solid var(--md-primary-fg-color);
+  border-bottom: 2px solid var(--md-primary-fg-color);
+  transform: translateY(-50%) rotate(45deg);
+}
+.tssr-maestro-bulle .m-theme { margin: 0 0 .3rem; font-weight: 700; color: var(--md-primary-fg-color); }
+.tssr-maestro-bulle .m-texte { margin: 0 0 .8rem; font-size: 1.05em; line-height: 1.5; }
+.tssr-maestro-bulle .m-suivant {
+  padding: .35rem .9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tssr-maestro-bulle .m-suivant:hover { filter: brightness(1.1); }
+.tssr-maestro-bulle.is-change .m-theme,
+.tssr-maestro-bulle.is-change .m-texte { animation: m-texte .45s ease-out; }
+
+@media (max-width: 600px) {
+  .tssr-maestro-scene { flex-direction: column; }
+  .tssr-maestro-bulle::before { left: 50%; top: -12px; transform: translateX(-50%) rotate(135deg); }
+}
+
+/* ------------------------- animations ------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .tssr-maestro .m-souffle { animation: m-souffle 4.2s ease-in-out infinite; }
+  .tssr-maestro .m-antennes { animation: m-antennes 2.8s ease-in-out infinite; }
+  .tssr-maestro.is-arrive .m-saut { animation: m-arrive .9s cubic-bezier(.3, 1.5, .5, 1) both; }
+  .tssr-maestro.is-hop .m-saut { animation: m-hop .6s ease-out; }
+  .tssr-maestro.is-salue .m-main { animation: m-salue 1.3s ease-in-out; }
+  .tssr-maestro:hover .m-main { animation: m-salue 1.3s ease-in-out; }
+  .tssr-maestro.is-hop .m-antennes { animation: m-antennes-vite .6s ease-in-out; }
+}
+
+@keyframes m-souffle {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, .99); }
+}
+@keyframes m-antennes {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.5deg); }
+}
+@keyframes m-antennes-vite {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-7deg); }
+  60% { transform: rotate(6deg); }
+}
+@keyframes m-arrive {
+  0% { transform: translateY(60px) scale(.9); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes m-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(4px) scale(1.04, .95); }
+  50% { transform: translateY(-22px) scale(.98, 1.03); }
+  80% { transform: translateY(2px) scale(1.02, .98); }
+}
+@keyframes m-salue {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(5deg); }
+  60% { transform: rotate(-10deg); }
+  80% { transform: rotate(3deg); }
+}
+@keyframes m-texte {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}

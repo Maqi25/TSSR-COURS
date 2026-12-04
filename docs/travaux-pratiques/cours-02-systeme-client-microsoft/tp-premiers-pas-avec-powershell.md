@@ -54,3 +54,29 @@
 
     !!! tip "Retenir la logique Verbe-Nom"
         Toutes les cmdlets s'écrivent **Verbe-Nom** : `Get-` lit, `Set-` modifie, `New-` crée, `Remove-` supprime. Avec ça, on devine souvent le nom d'une commande.
+
+=== "🧠 À retenir"
+
+    **La règle d'or : une cmdlet = `Verbe-Nom`** (au singulier)
+
+    | Verbe | Sens | Exemple |
+    |---|---|---|
+    | **Get** | lire, afficher | `Get-ChildItem` |
+    | **Set** | modifier | `Set-Location` |
+    | **New** | créer | `New-Item` |
+    | **Remove** | supprimer | `Remove-Item` |
+
+    **Les commandes du TP, avec les alias que tu connais déjà**
+
+    | Je veux… | Cmdlet | Alias (cmd / Linux) |
+    |---|---|---|
+    | la version de PowerShell | `$PSVersionTable` | — |
+    | où suis-je ? | `Get-Location` | `pwd` |
+    | lister un dossier | `Get-ChildItem C:\Users` | `dir`, `ls`, `gci` |
+    | changer de dossier | `Set-Location C:\` | `cd`, `sl` |
+    | lire un fichier | `Get-Content C:\PowerShell\Intro.txt` | `type`, `cat`, `gc` |
+    | voir tous les alias | `Get-Alias` | `alias` |
+    | les alias d'une cmdlet | `Get-Alias -Definition Get-ChildItem` | → dir, gci, ls |
+
+    !!! tip "Pour retenir"
+        Les alias (`dir`, `ls`, `cd`, `cat`) sont des **raccourcis** vers les vraies cmdlets : tes réflexes cmd et Linux marchent dans PowerShell. **ChildItem** = les « **enfants** » d'un dossier (ce qu'il contient).
