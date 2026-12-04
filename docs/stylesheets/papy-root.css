@@ -1,0 +1,147 @@
+/* Papy Root, le vieux technicien de la page « Les conseils de Papy Root ».
+   Personnage original dessiné en SVG directement dans la page : chaque
+   partie (bras, tête, paupières, bouche, vapeur du café) est un groupe
+   que les animations ci-dessous font bouger. */
+
+.tssr-papy-scene {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 1rem 0 2rem;
+  flex-wrap: wrap;
+}
+
+.tssr-papy {
+  flex: 0 0 auto;
+  width: min(270px, 62vw);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tssr-papy:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: 6px; border-radius: 12px; }
+.tssr-papy .papy-svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* points de rotation, en coordonnées du dessin (viewBox 320 × 500) */
+.tssr-papy .papy-svg g { transform-box: view-box; }
+.tssr-papy .p-souffle { transform-origin: 160px 490px; }
+.tssr-papy .p-tete { transform-origin: 160px 215px; }
+.tssr-papy .p-bras-d { transform-origin: 218px 280px; }
+.tssr-papy .p-bras-g { transform-origin: 104px 276px; }
+
+/* paupières : cachées, elles descendent sur les yeux pour cligner */
+.tssr-papy .p-paupieres {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  transition: transform 70ms ease-in;
+}
+.tssr-papy.is-cligne .p-paupieres { transform: scaleY(1); }
+
+/* bouche : sourire fermé, ouverte quand il parle */
+.tssr-papy .p-bouche { display: none; }
+.tssr-papy.is-parle .p-bouche { display: inline; }
+.tssr-papy.is-parle .p-sourire { display: none; }
+
+/* la bulle */
+.tssr-papy-bulle {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 460px;
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  background: var(--md-default-bg-color);
+  border: 2px solid var(--md-primary-fg-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+.tssr-papy-bulle::before {            /* la pointe, vers la main tendue */
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: inherit;
+  border-left: 2px solid var(--md-primary-fg-color);
+  border-bottom: 2px solid var(--md-primary-fg-color);
+  transform: translateY(-50%) rotate(45deg);
+}
+.tssr-papy-bulle .p-theme { margin: 0 0 .3rem; font-weight: 700; color: var(--md-primary-fg-color); }
+.tssr-papy-bulle .p-texte { margin: 0 0 .8rem; font-size: 1.05em; line-height: 1.5; }
+.tssr-papy-bulle .p-suivant {
+  padding: .35rem .9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tssr-papy-bulle .p-suivant:hover { filter: brightness(1.1); }
+.tssr-papy-bulle.is-change .p-theme,
+.tssr-papy-bulle.is-change .p-texte { animation: p-texte .45s ease-out; }
+
+@media (max-width: 600px) {
+  .tssr-papy-scene { flex-direction: column; }
+  .tssr-papy-bulle::before { left: 50%; top: -12px; transform: translateX(-50%) rotate(135deg); }
+}
+
+/* ------------------------- animations ------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .tssr-papy .p-souffle { animation: p-souffle 4.2s ease-in-out infinite; }
+  .tssr-papy .p-vapeur path { animation: p-vapeur 2.6s ease-in-out infinite; }
+  .tssr-papy .p-vapeur path + path { animation-delay: 1.3s; }
+  .tssr-papy .p-led { animation: p-led 1.8s steps(1) infinite; }
+  .tssr-papy.is-arrive { animation: p-arrive .9s cubic-bezier(.3, 1.5, .5, 1) both; }
+  .tssr-papy.is-hop .p-souffle { animation: p-hop .6s ease-out; }
+  .tssr-papy.is-salue .p-bras-d,
+  .tssr-papy:hover .p-bras-d { animation: p-salue 1.3s ease-in-out; }
+  .tssr-papy.is-hoche .p-tete { animation: p-hoche 1.4s ease-in-out; }
+  .tssr-papy.is-sirote .p-bras-g { animation: p-sirote 1.8s ease-in-out; }
+}
+
+@keyframes p-souffle {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, .99); }
+}
+@keyframes p-vapeur {
+  0% { opacity: 0; transform: translateY(6px); }
+  40% { opacity: .9; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+@keyframes p-led {
+  0%, 70% { opacity: 1; }
+  71%, 100% { opacity: .25; }
+}
+@keyframes p-arrive {
+  0% { transform: translateY(60px) scale(.9); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes p-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(4px) scale(1.04, .95); }
+  50% { transform: translateY(-20px) scale(.98, 1.03); }
+  80% { transform: translateY(2px) scale(1.02, .98); }
+}
+@keyframes p-salue {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-14deg); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(-11deg); }
+  80% { transform: rotate(2deg); }
+}
+@keyframes p-hoche {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-5deg); }
+  65% { transform: rotate(4deg); }
+}
+@keyframes p-sirote {
+  0%, 100% { transform: rotate(0); }
+  35%, 65% { transform: rotate(16deg) translate(6px, -24px); }
+}
+@keyframes p-texte {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
