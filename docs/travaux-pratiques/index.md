@@ -294,6 +294,62 @@ Tous tes TP, rangés par **cours** puis par **module**. Utilise la recherche ou 
       "héritage"
     ],
     "href": "cours-02-systeme-client-microsoft/tp-les-acl/"
+  },
+  {
+    "title": "TP - Stratégie des services",
+    "description": "Accueil d'un commercial itinérant : lister tous les prérequis (mobilier, prises, réseau, matériel, comptes AD/O365/GLPI, badge) et la méthode vérifier → commander → installer.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 3 : Les publications centrales - Stratégie et conception des services",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-3-les-publications-centrales-strategie-et-conception-des-services/",
+    "tags": [
+      "itil",
+      "stratégie",
+      "prérequis"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-strategie-des-services/"
+  },
+  {
+    "title": "TP - Conception des services",
+    "description": "Ordonner les 13 étapes de mise en place du poste, préparation à l'atelier (WDS, PXE, logiciels) et livraison sur site (téléphone IP, dock, GPO, imprimantes).",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 3 : Les publications centrales - Stratégie et conception des services",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-3-les-publications-centrales-strategie-et-conception-des-services/",
+    "tags": [
+      "itil",
+      "conception",
+      "wds"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-conception-des-services/"
+  },
+  {
+    "title": "TP - Transition des services",
+    "description": "Répartir les tâches entre technicien parc, administrateur AD et entreprise externe, estimer les durées et trouver le chemin critique.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 4 : La transition des services",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-4-la-transition-des-services/",
+    "tags": [
+      "itil",
+      "transition",
+      "planification"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-transition-des-services/"
+  },
+  {
+    "title": "TP - Exploitation des services avec GLPI",
+    "description": "Jouer toute la vie d'un ticket GLPI : demande, escalade fonctionnelle, stock, renommage, statuts du matériel, comptes, logiciels, ports réseau, solution et clôture.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 9 : Assistance avec GLPI",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-9-assistance-avec-glpi/",
+    "tags": [
+      "glpi",
+      "ticket",
+      "gestion de parc"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-exploitation-des-services-glpi/"
   }
 ]
 </script>

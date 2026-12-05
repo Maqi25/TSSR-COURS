@@ -295,6 +295,11 @@ nav:
           - "TP - Gestion de la journalisation": travaux-pratiques/cours-04-administration-d-une-distribution-gnu-linux/tp-gestion-de-la-journalisation.md
           - "TP - Gestion de la planification des tâches (cron)": travaux-pratiques/cours-04-administration-d-une-distribution-gnu-linux/tp-gestion-de-la-planification-des-taches.md
           - "TP - Informations sur le système": travaux-pratiques/cours-04-administration-d-une-distribution-gnu-linux/tp-informations-sur-le-systeme.md
+      - "Cours 6 · Sensibilisation ITIL et gestion de parc":
+          - "TP - Stratégie des services": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-strategie-des-services.md
+          - "TP - Conception des services": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-conception-des-services.md
+          - "TP - Transition des services": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-transition-des-services.md
+          - "TP - Exploitation des services avec GLPI": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-exploitation-des-services-glpi.md
   - Révisions:
       - revisions/index.md
       - "🧙 Les conseils de Papy Root": revisions/conseils-de-papy-root.md
