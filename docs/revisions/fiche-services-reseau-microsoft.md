@@ -1,3 +1,10 @@
+---
+tags:
+  - windows server
+  - active directory
+  - réseau
+---
+
 # Fiche · Services réseau en environnement Microsoft
 
 *Cours lié : [Cours 8 - Les services réseau en environnement Microsoft](../cours/cours-08-les-services-reseau-en-environnement-microsoft/index.md) · 11/01 → 22/01/2027 · 70 h*

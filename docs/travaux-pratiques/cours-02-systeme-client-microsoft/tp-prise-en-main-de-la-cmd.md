@@ -1,3 +1,9 @@
+---
+tags:
+  - windows
+  - commandes
+---
+
 # TP - Prise en main de la cmd
 
 *Rattaché au cours [Cours 2 - Système client Microsoft, Module 3 : Interagir avec Windows 10](../../cours/cours-02-systeme-client-microsoft/module-3-interagir-avec-windows-10/index.md).*

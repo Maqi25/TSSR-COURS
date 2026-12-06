@@ -1,3 +1,9 @@
+---
+tags:
+  - réseau
+  - adressage ip
+---
+
 # TP - Calcul des sous-réseaux
 
 *Rattaché au cours [Cours 1 - Bases des réseaux, Module 3 : L'adressage IPv4](../../cours/cours-01-bases-des-reseaux/module-3-l-adressage-ipv4/index.md).*

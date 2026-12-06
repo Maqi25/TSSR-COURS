@@ -1,3 +1,9 @@
+---
+tags:
+  - réseau
+  - adressage ip
+---
+
 # TP - Adressage IPv6
 
 *Rattaché au cours [Cours 1 - Bases des réseaux, Module 6 : L'adressage IPv6](../../cours/cours-01-bases-des-reseaux/module-6-l-adressage-ipv6/index.md).*

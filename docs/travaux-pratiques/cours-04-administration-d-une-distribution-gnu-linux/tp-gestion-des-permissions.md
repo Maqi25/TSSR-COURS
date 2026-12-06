@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - utilisateurs et droits
+---
+
 # TP - Gestion des permissions
 
 *Rattaché au cours [Cours 4 - Administration d'une distribution GNU/Linux, Module 11 : Droits sur les fichiers et répertoires](../../cours/cours-04-administration-d-une-distribution-gnu-linux/module-11-droits-sur-les-fichiers-et-repertoires/index.md).*

@@ -1,3 +1,10 @@
+---
+tags:
+  - windows
+  - powershell
+  - commandes
+---
+
 # Mémo · Commandes Windows essentielles
 
 *CMD + PowerShell, du diagnostic aux bons réflexes · cours liés : [Cours 2 - Système client Microsoft](../cours/cours-02-systeme-client-microsoft/index.md) · [Cours 11 - Initiation à PowerShell](../cours/cours-11-initiation-a-powershell/index.md)*

@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - stockage
+---
+
 # TP - Préparation des systèmes de fichiers
 
 *Rattaché au cours [Cours 4 - Administration d'une distribution GNU/Linux, Module 9 : Gestion des espaces de stockage - Systèmes de fichiers](../../cours/cours-04-administration-d-une-distribution-gnu-linux/module-9-gestion-des-espaces-de-stockage-systemes-de-fichiers/index.md).*

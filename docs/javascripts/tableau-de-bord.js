@@ -11,6 +11,7 @@
  *   - TP refaits : tssr-suivi-tp ;
  *   - pages ouvertes : tssr-visited-pages ;
  *   - temps d'étude : tssr-activite (activite.js) ;
+ *   - cartes de révision : tssr-cartes (cartes.js) + la liste assets/cartes.json ;
  *   - réglages et historique du score : tssr-tableau-reglages, tssr-tableau-historique.
  * Le programme (cours, modules, TP) est lu dans le menu du site : rien à
  * maintenir à la main quand on ajoute un module ou un TP.
@@ -43,7 +44,7 @@
   };
   var CLES_DONNEES = ["tssr-qcm-examen-profils", "tssr-qcm-examen-meilleurs", "tssr-qcm-examen-vues", "tssr-quiz-suivi",
     "tssr-suivi-tp", "tssr-visited-pages", "tssr-recent-pages", "tssr-activite", "tssr-planning-revision",
-    "tssr-tableau-reglages", "tssr-tableau-historique", "tssr-tableau-reco", "tssr-avatar", "tssr-theme"];
+    "tssr-tableau-reglages", "tssr-tableau-historique", "tssr-tableau-reco", "tssr-avatar", "tssr-theme", "tssr-cartes"];
 
   /* ------------------------------------------------------------------
    * Outils
@@ -111,7 +112,56 @@
       tp: lire("tssr-suivi-tp", {}),
       vues: lire("tssr-visited-pages", []).map(function (u) { try { return decodeURI(u); } catch (e) { return u; } }),
       activite: lire("tssr-activite", {}),
+      cartes: lire("tssr-cartes", {}),
     };
+  }
+
+  /* ------------------------------------------------------------------
+   * Cartes de révision (page Révisions > Cartes, cartes.js)
+   * La liste des cartes (pour les paquets et le total) est chargée une
+   * fois depuis assets/cartes.json ; en attendant, on compte ce qui est
+   * déjà enregistré.
+   * ------------------------------------------------------------------ */
+  var LISTE_CARTES = null, chargementCartes = false;
+  function chargerCartes() {
+    if (LISTE_CARTES || chargementCartes || !window.fetch) return;
+    chargementCartes = true;
+    fetch(base() + "assets/cartes.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (l) { if (l) { LISTE_CARTES = l; if (modal && modal.open) rendre(); } })
+      .catch(function () { /* hors ligne : on garde les chiffres enregistrés */ });
+  }
+  function statsCartes(etat, aujourd) {
+    var c = (etat && etat.c) || {}, j = (etat && etat.j) || {};
+    var d = new Date(), jourNum = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / JOUR);
+    var ids = Object.keys(c);
+    var st = {
+      total: LISTE_CARTES ? LISTE_CARTES.length : (etat && etat.total) || null,
+      vues: ids.length, dues: 0, maitrisees: 0, ratees: 0, semaine: 0, jours: j, paquets: [],
+    };
+    ids.forEach(function (id) {
+      var s = c[id];
+      if (s[1] <= jourNum) st.dues++;
+      if (s[0] >= 4) st.maitrisees++;
+      if (s[0] === 0) st.ratees++;
+    });
+    for (var k = 0; k < 7; k++) st.semaine += j[iso(new Date(aujourd - k * JOUR))] || 0;
+    if (LISTE_CARTES) {
+      var parPaquet = {};
+      LISTE_CARTES.forEach(function (x) {
+        var p = parPaquet[x.p] || (parPaquet[x.p] = { nom: x.p, groupe: x.g, page: x.u, total: 0, vues: 0, maitrisees: 0, dues: 0, ratees: 0 });
+        p.total++;
+        var s = c[x.id];
+        if (s) {
+          p.vues++;
+          if (s[0] >= 4) p.maitrisees++;
+          if (s[0] === 0) p.ratees++;
+          if (s[1] <= jourNum) p.dues++;
+        }
+      });
+      st.paquets = Object.keys(parPaquet).map(function (k) { return parPaquet[k]; });
+    }
+    return st;
   }
 
   /* ------------------------------------------------------------------
@@ -128,6 +178,7 @@
     a.qcm.forEach(function (t) { actifs[iso(new Date(t.date))] = true; });
     a.quiz.forEach(function (q) { q.essais.forEach(function (e) { actifs[iso(new Date(e.d))] = true; }); });
     Object.keys(a.tp).forEach(function (id) { (a.tp[id] || []).forEach(function (h) { actifs[iso(new Date(h.d))] = true; }); });
+    Object.keys((a.cartes && a.cartes.j) || {}).forEach(function (j) { if (a.cartes.j[j] > 0) actifs[j] = true; });   // une séance de cartes
 
     var serie = 0, d = new Date(aujourd);
     if (!actifs[iso(d)]) d = new Date(d - JOUR);           // la série tient encore si on a étudié hier
@@ -203,6 +254,7 @@
       moyQcm: moyQcm, moyQuiz: moyQuiz, tpEtat: tpEtat, tpFaits: tpFaits, tpMaitrises: tpMaitrises,
       modules: modules, travailles: travailles, couverture: couverture, attendusModules: attendusModules,
       comps: comps, composantes: composantes, preparation: preparation, attenduAuj: attenduAuj, attendu: attendu, hist: hist,
+      cartes: statsCartes(a.cartes, aujourd),
     };
   }
 
@@ -231,6 +283,9 @@
         var j = Math.round((c.aujourd - m.revuLe) / JOUR);
         liste.push({ score: 75, icone: "⏳", titre: nomCours(m.cours) + " · " + m.titre, raison: "pas révisé depuis " + j + " jours", lien: m.page });
       }
+    });
+    (c.cartes.paquets || []).forEach(function (p) {
+      if (p.ratees >= 3) liste.push({ score: 40, icone: "🃏", titre: "Cartes · " + p.nom, raison: p.ratees + " carte" + (p.ratees > 1 ? "s" : "") + " ratée" + (p.ratees > 1 ? "s" : "") + " à la dernière révision", lien: B + "revisions/cartes/?paquet=" + encodeURIComponent(p.nom) });
     });
     return liste.sort(function (x, y) { return x.score - y.score; });
   }
@@ -336,6 +391,10 @@
     // 6. examen blanc récent ?
     var dernierQcm = c.a.qcm.map(function (t) { return t.date; }).sort().pop();
     if (!dernierQcm || (c.aujourd - new Date(dernierQcm)) / JOUR > 14) reco.push({ id: "examen-blanc", icone: "🎯", texte: dernierQcm ? "Pas d'examen blanc depuis plus de 2 semaines : passe une épreuve CCP chronométrée." : "Passe un premier examen blanc pour mesurer ton niveau par compétence.", lien: B + "qcm-examen/" });
+    // 7. cartes de révision : celles du jour, ou les découvrir
+    var K = c.cartes;
+    if (K.dues > 0) reco.splice(1, 0, { id: "cartes-jour", icone: "🃏", texte: K.dues + " carte" + (K.dues > 1 ? "s" : "") + " de révision à revoir aujourd'hui (environ " + Math.max(2, Math.ceil(K.dues / 4)) + " min) : c'est le meilleur moment pour les fixer dans ta mémoire.", lien: B + "revisions/cartes/" });
+    else if (!K.vues) reco.push({ id: "cartes-decouvrir", icone: "🃏", texte: "Essaie les cartes de révision : 10 minutes par jour, et le site te repropose chaque notion juste avant que tu l'oublies.", lien: B + "revisions/cartes/" });
     // compléments pour en avoir au moins 3
     if (reco.length < 3) reco.push({ id: "quiz-cours", icone: "🧠", texte: "Fais le quiz du cours en niveau Intermédiaire pour le cours en cours.", lien: B + "cours/" });
     if (reco.length < 3) reco.push({ id: "fiche", icone: "📝", texte: "Relis la fiche de révision d'un cours terminé (révision espacée J+7 / J+30).", lien: B + "revisions/" });
@@ -457,6 +516,7 @@
   var periode = "4";        // en semaines : "4", "12" ou "tout"
 
   function rendre() {
+    chargerCartes();
     var c = calculer(), r = c.r, B = base();
     var points = pointsARevoir(c), reco = recommandations(c, points);
     racine.innerHTML = "";
@@ -492,6 +552,8 @@
     tuile("QCM examen", c.moyQcm == null ? "-" : Math.round(c.moyQcm) + " %", c.a.qcm.length + " épreuve" + (c.a.qcm.length > 1 ? "s" : "") + " · moyenne des 5 dernières");
     tuile("Quiz", c.moyQuiz == null ? "-" : Math.round(c.moyQuiz) + " %", c.a.quiz.length + " quiz fait" + (c.a.quiz.length > 1 ? "s" : "") + " (modules, fiches, cours)");
     tuile("TP maîtrisés", c.tpMaitrises + " / " + c.prog.tps.length, c.tpFaits + " refait" + (c.tpFaits > 1 ? "s" : "") + " au moins une fois");
+    tuile("Cartes maîtrisées", c.cartes.maitrisees + (c.cartes.total ? " / " + c.cartes.total : ""),
+      c.cartes.dues + " à revoir aujourd'hui · " + c.cartes.semaine + " révisée" + (c.cartes.semaine > 1 ? "s" : "") + " en 7 jours");
     tuile("Couverture", Math.round(c.couverture) + " %", c.travailles + " module" + (c.travailles > 1 ? "s" : "") + " sur " + c.modules.length + " ouvert" + (c.travailles > 1 ? "s" : "") + " ou testé" + (c.travailles > 1 ? "s" : ""));
     tuile("Temps d'étude", fmtDuree(c.tempsTotal), fmtDuree(c.temps7) + " ces 7 derniers jours");
     tuile("Régularité", c.serie + " j", "jours d'affilée · " + c.joursParSemaine.toFixed(1).replace(".", ",") + " j/semaine (objectif " + r.joursVises + ")");
@@ -560,6 +622,9 @@
     }
     racine.appendChild(cPts);
 
+    /* --- 6 bis. cartes de révision --- */
+    racine.appendChild(blocCartes(c));
+
     /* --- 7. planning suggéré --- */
     var cPlan = carte("📅 Planning suggéré (4 prochaines semaines)", "Avec " + r.heures + " h par semaine. Le planning détaillé jour par jour est dans la page Méthodologie.");
     var grillePlan = el("div", "tdb-planning");
@@ -578,6 +643,40 @@
     racine.appendChild(blocReglages(r));
     racine.appendChild(blocDonnees());
     animerNombres(racine);
+  }
+
+  function blocCartes(c) {
+    var K = c.cartes, B = base();
+    var cK = carte("🃏 Mes cartes de révision", "Révision espacée : une carte maîtrisée est sue plusieurs fois de suite (elle revient dans 30 jours ou plus). " +
+      K.vues + " carte" + (K.vues > 1 ? "s" : "") + " déjà vue" + (K.vues > 1 ? "s" : "") + (K.total ? " sur " + K.total : "") + ", " + K.semaine + " révisée" + (K.semaine > 1 ? "s" : "") + " ces 7 derniers jours.");
+    var lien = el("p");
+    var a = el("a", "md-button md-button--primary", K.dues ? "▶ Réviser mes " + K.dues + " carte" + (K.dues > 1 ? "s" : "") + " du jour" : "🃏 Ouvrir les cartes");
+    a.href = B + "revisions/cartes/";
+    lien.appendChild(a);
+    cK.appendChild(lien);
+    if (!K.paquets.length) {
+      cK.appendChild(vide(K.vues ? "Chargement du détail par paquet…" : "Aucune carte révisée pour l'instant : commence par un paquet du cours en cours."));
+      chargerCartes();
+      return cK;
+    }
+    var commences = K.paquets.filter(function (p) { return p.vues; })
+      .sort(function (x, y) { return y.dues - x.dues || y.ratees - x.ratees || x.maitrisees / x.total - y.maitrisees / y.total; });
+    if (!commences.length) { cK.appendChild(vide("Aucun paquet commencé : choisis-en un sur la page des cartes.")); return cK; }
+    var ul = el("ul", "tdb-points");
+    commences.slice(0, 10).forEach(function (p) {
+      var li = el("li");
+      var pct = Math.round(p.maitrisees * 100 / p.total);
+      li.appendChild(el("span", "tdb-reco-icone", pct >= 80 ? "🏆" : p.dues ? "📅" : "🃏"));
+      var x = el("a", null, p.nom); x.href = B + "revisions/cartes/?paquet=" + encodeURIComponent(p.nom);
+      li.appendChild(x);
+      li.appendChild(el("span", "tdb-point-raison", " · " + pct + " % maîtrisées · " + p.vues + "/" + p.total + " vues" +
+        (p.dues ? " · " + p.dues + " à revoir" : "") + (p.ratees ? " · " + p.ratees + " ratée" + (p.ratees > 1 ? "s" : "") : "")));
+      ul.appendChild(li);
+    });
+    cK.appendChild(ul);
+    cK.appendChild(tableau(["Paquet", "Thème", "Vues", "Maîtrisées", "À revoir", "Ratées"],
+      K.paquets.map(function (p) { return [p.nom, p.groupe, p.vues + " / " + p.total, String(p.maitrisees), String(p.dues), String(p.ratees)]; })));
+    return cK;
   }
 
   /* ------------------------------------------------------------------
@@ -1326,7 +1425,8 @@
       "<li><b>Résultats</b> : moyenne de tes 5 derniers QCM examen et du dernier essai de chaque quiz (modules, fiches, cours).</li>" +
       "<li><b>TP maîtrisés</b> : TP notés « ✅ refait sans aide » dans leur bloc de suivi.</li>" +
       "<li><b>Couverture</b> : modules ouverts sur ce site ou dont tu as fait le quiz.</li>" +
-      "<li><b>Régularité</b> : jours d'étude par semaine sur les 4 dernières semaines (un jour compte dès 5 minutes d'activité, ou un QCM, quiz ou TP).</li>" +
+      "<li><b>Régularité</b> : jours d'étude par semaine sur les 4 dernières semaines (un jour compte dès 5 minutes d'activité, ou un QCM, quiz, TP ou une séance de cartes).</li>" +
+      "<li><b>Cartes de révision</b> : ta progression sur la page Révisions › Cartes (une carte est maîtrisée quand elle revient dans 30 jours ou plus).</li>" +
       "<li><b>Temps d'étude</b> : mesuré quand une page du site est affichée et que tu es actif.</li>" +
       "<li>Les données restent dans ce navigateur et sur ton compte (visibles par toi seul) : connecte-toi pour retrouver le même tableau de bord partout.</li>" +
       "</ul></details></div>";

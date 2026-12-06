@@ -1,3 +1,10 @@
+---
+tags:
+  - linux
+  - stockage
+  - utilisateurs et droits
+---
+
 # Fiche · Administration d'une distribution GNU/Linux
 
 *Cours lié : [Cours 4 - Administration d'une distribution GNU/Linux](../cours/cours-04-administration-d-une-distribution-gnu-linux/index.md) · 16/11 → 27/11/2026 · 70 h*

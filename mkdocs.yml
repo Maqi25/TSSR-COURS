@@ -65,7 +65,7 @@ extra_css:
 extra_javascript:
   # compte en premier : il doit voir toutes les écritures des autres scripts
   - javascripts/compte-config.js?v=20261125-2
-  - javascripts/compte.js?v=20261129-1
+  - javascripts/compte.js?v=20261206-1
   - javascripts/activite.js?v=20261127-1
   - javascripts/mermaid-survol.js?v=20261121-1
   - javascripts/theme.js?v=20261123-2
@@ -83,7 +83,7 @@ extra_javascript:
   - javascripts/menu-anime.js?v=20261123-1
   - javascripts/methodologie.js?v=20261123-2
   - javascripts/suivi-tp.js?v=20261125-1
-  - javascripts/tableau-de-bord.js?v=20261204-4
+  - javascripts/tableau-de-bord.js?v=20261206-1
   - javascripts/postit.js?v=20261127-1
 
 markdown_extensions:
@@ -119,6 +119,52 @@ markdown_extensions:
 plugins:
   - search:
       lang: fr
+  # Étiquettes (#glpi, #lvm…) en haut des pages + page qui les regroupe
+  - tags
+  # Clic sur une image = agrandissement (désactivé sur l'accueil)
+  - glightbox:
+      auto_caption: false
+  # « Dernière mise à jour le … » en bas des pages (dates lues dans Git)
+  - git-revision-date-localized:
+      type: date
+      locale: fr
+      fallback_to_build_date: true
+      strict: false
+      exclude:
+        - print_page.md
+  # Page « Imprimer les fiches » : toutes les fiches et mémos sur une page
+  # (à garder en DERNIER dans la liste des plugins)
+  - print-site:
+      add_to_navigation: false
+      print_page_title: "Imprimer les fiches de révision"
+      add_print_site_banner: true
+      print_site_banner_template: "overrides/print_banner.tpl"
+      add_table_of_contents: true
+      toc_title: "Sommaire"
+      toc_depth: 1
+      enumerate_headings: false
+      add_full_urls: false
+      add_cover_page: false
+      exclude:
+        - index.md
+        - programme/*
+        - referentiel/*
+        - methodologie/*
+        - qcm-examen/*
+        - cours/*
+        - travaux-pratiques/*
+        - commandes/*
+        - memo/*
+        - glossaire/*
+        - ajouter-du-contenu.md
+        - revisions/index.md
+        - revisions/conseils-*
+        - revisions/cartes.md
+        - revisions/etiquettes.md
+
+# Fabrique les cartes de révision (assets/cartes.json) à chaque construction
+hooks:
+  - hooks/cartes.py
 
 
 nav:
@@ -303,6 +349,9 @@ nav:
   - Révisions:
       - revisions/index.md
       - "🧙 Les conseils de Papy Root": revisions/conseils-de-papy-root.md
+      - "🃏 Cartes de révision": revisions/cartes.md
+      - "🏷️ Réviser par thème": revisions/etiquettes.md
+      - "🖨️ Imprimer les fiches": print_page.md
       - "Cours 1 · Bases des réseaux": revisions/fiche-bases-des-reseaux.md
       - "Cours 2 · Système client Microsoft": revisions/fiche-systeme-client-microsoft.md
       - "Cours 3 · Utilisation de GNU/Linux": revisions/fiche-utilisation-gnu-linux.md

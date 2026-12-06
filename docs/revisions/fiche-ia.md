@@ -1,3 +1,8 @@
+---
+tags:
+  - ia
+---
+
 # Fiche · L'IA au service du technicien
 
 *Référentiel : [REAC TSSR 2026](../referentiel/index.md), compétences 1 (« Exploiter l'intelligence artificielle et encadrer son usage ») et 8 (« Optimiser des scripts à l'aide de l'intelligence artificielle »).*

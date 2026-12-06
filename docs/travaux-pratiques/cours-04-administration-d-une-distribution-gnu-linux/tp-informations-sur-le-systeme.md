@@ -1,3 +1,8 @@
+---
+tags:
+  - linux
+---
+
 # TP - Informations sur le système
 
 *Rattaché au cours [Cours 4 - Administration d'une distribution GNU/Linux, Module 12 : Maintenance d'un système en production](../../cours/cours-04-administration-d-une-distribution-gnu-linux/module-12-maintenance-d-un-systeme-en-production/index.md).*

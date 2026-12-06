@@ -1,3 +1,9 @@
+---
+tags:
+  - windows
+  - utilisateurs et droits
+---
+
 # TP - Gestion des utilisateurs et des groupes
 
 *Rattaché au cours [Cours 2 - Système client Microsoft, Module 5 : Les utilisateurs et les groupes](../../cours/cours-02-systeme-client-microsoft/module-5-les-utilisateurs-et-les-groupes/index.md).*

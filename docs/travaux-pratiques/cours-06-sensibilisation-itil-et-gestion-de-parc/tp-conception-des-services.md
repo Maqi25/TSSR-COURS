@@ -1,3 +1,8 @@
+---
+tags:
+  - itil
+---
+
 # TP - Conception des services
 
 *Rattaché au cours [Cours 6 - Sensibilisation ITIL et gestion de parc, Module 3 : Les publications centrales - Stratégie et conception des services](../../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-3-les-publications-centrales-strategie-et-conception-des-services/index.md).*

@@ -1,3 +1,8 @@
+---
+tags:
+  - linux
+---
+
 # TP - Gestion des paquets
 
 *Rattaché au cours [Cours 4 - Administration d'une distribution GNU/Linux, Module 6 : Gestion des paquets logiciels](../../cours/cours-04-administration-d-une-distribution-gnu-linux/module-6-gestion-des-paquets-logiciels/index.md).*

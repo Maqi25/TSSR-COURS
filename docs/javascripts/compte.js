@@ -43,6 +43,7 @@
     "tssr-recent-pages",
     "tssr-theme",
     "tssr-avatar",
+    "tssr-cartes",
   ];
   var AVATAR_KEY = "tssr-avatar";
   var NB_AVATARS = 5;            // images docs/assets/avatars/avatar-1.webp … avatar-5.webp

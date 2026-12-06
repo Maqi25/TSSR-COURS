@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - scripting
+---
+
 # Fiche · Scripting Bash
 
 *Cours lié : [Cours 10 - Initiation au scripting Bash](../cours/cours-10-initiation-au-scripting-bash/index.md) · 01/02 → 05/02/2027 · 35 h*

@@ -1,3 +1,9 @@
+---
+tags:
+  - réseau
+  - adressage ip
+---
+
 # Fiche · Bases des réseaux
 
 *Cours lié : [Cours 1 - Bases des réseaux](../cours/cours-01-bases-des-reseaux/index.md) · 19/10 → 23/10/2026 · 35 h*

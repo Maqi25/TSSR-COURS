@@ -1,3 +1,8 @@
+---
+tags:
+  - linux
+---
+
 # Fiche · Utilisation d'une distribution GNU/Linux
 
 *Cours lié : [Cours 3 - Utilisateur d'une distribution GNU/Linux](../cours/cours-03-utilisateur-d-une-distribution-gnu-linux/index.md) · 09/11 → 13/11/2026 · 28 h*

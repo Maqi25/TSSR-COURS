@@ -1,3 +1,8 @@
+---
+tags:
+  - réseau
+---
+
 # TP - La communication
 
 *Rattaché au cours [Cours 1 - Bases des réseaux, Module 4 : La communication](../../cours/cours-01-bases-des-reseaux/module-4-la-communication/index.md).*

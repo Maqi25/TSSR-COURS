@@ -1,3 +1,9 @@
+---
+tags:
+  - windows
+  - stockage
+---
+
 # TP - Gérer le stockage
 
 *Rattaché au cours [Cours 2 - Système client Microsoft, Module 4 : La gestion du stockage](../../cours/cours-02-systeme-client-microsoft/module-4-la-gestion-du-stockage/index.md).*

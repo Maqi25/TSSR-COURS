@@ -1,5 +1,6 @@
 ---
 title: Accueil
+glightbox: false
 hide:
   - toc
 ---

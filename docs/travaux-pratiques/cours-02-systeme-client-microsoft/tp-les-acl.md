@@ -1,3 +1,9 @@
+---
+tags:
+  - windows
+  - utilisateurs et droits
+---
+
 # TP - Les ACL
 
 *Rattaché au cours [Cours 2 - Système client Microsoft, Module 6 : La sécurité NTFS et les ACL](../../cours/cours-02-systeme-client-microsoft/module-6-la-securite-ntfs-et-les-acl/index.md).*

@@ -1,3 +1,8 @@
+---
+tags:
+  - microsoft 365
+---
+
 # Fiche · Microsoft 365
 
 *Cours lié : [Bonus - Microsoft 365](../cours/bonus-microsoft-365/index.md)*

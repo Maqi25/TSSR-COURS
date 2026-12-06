@@ -1,0 +1,82 @@
+/* cartes.css : page « Révisions > Cartes de révision » (javascripts/cartes.js) */
+
+#tssr-cartes { margin: 1rem 0 2rem; scroll-margin-top: 4rem; }
+
+/* réglages */
+.tc-reglages { display: flex; flex-wrap: wrap; gap: .6rem 1rem; margin-bottom: 1rem; }
+.tc-reglages label { display: flex; flex-direction: column; gap: .2rem; font-size: .75rem; font-weight: 600; opacity: .9; }
+.tc-reglages select {
+  min-width: 11rem; max-width: 22rem; padding: .35rem .5rem; border-radius: 8px;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color); font: inherit; font-size: .8rem;
+}
+.is-seance .tc-reglages, .is-seance .tc-tuiles, .is-seance .tc-actions { display: none; }
+
+/* tuiles de statistiques */
+.tc-tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+.tc-tuile {
+  display: flex; flex-direction: column; align-items: flex-start; padding: .7rem .8rem; border-radius: 12px;
+  background: var(--md-code-bg-color); border-left: 4px solid var(--md-default-fg-color--lighter);
+}
+.tc-tuile span { font-size: 1.1rem; }
+.tc-tuile b { font-size: 1.5rem; line-height: 1.2; }
+.tc-tuile small { opacity: .8; }
+.tc-tuile.is-due { border-color: #f59e0b; }
+.tc-tuile.is-new { border-color: var(--md-primary-fg-color); }
+.tc-tuile.is-vue { border-color: #8b5cf6; }
+.tc-tuile.is-ok  { border-color: #22c55e; }
+.tc-barre { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: var(--md-code-bg-color); overflow: hidden; }
+.tc-barre i { display: block; height: 100%; background: linear-gradient(90deg, var(--md-primary-fg-color), #22c55e); transition: width .4s; }
+.tc-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tc-actions .md-button[disabled] { opacity: .55; pointer-events: none; }
+
+/* séance */
+.tc-progression { display: flex; align-items: center; gap: .8rem; margin-bottom: .8rem; font-size: .8rem; }
+.tc-progression .tc-barre { flex: 1; }
+.tc-lien { border: 0; background: none; color: var(--md-typeset-a-color); cursor: pointer; font: inherit; }
+
+.tc-carte {
+  min-height: 12rem; padding: 1.2rem 1.4rem; border-radius: 16px; outline: none;
+  background: var(--md-default-bg-color);
+  border: 2px solid var(--md-primary-fg-color);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+.tc-source { margin: 0 0 .6rem; font-size: .72rem; opacity: .75; text-transform: uppercase; letter-spacing: .03em; }
+.tc-badge { padding: .05rem .45rem; border-radius: 99px; background: var(--md-primary-fg-color); color: var(--md-primary-bg-color); text-transform: none; }
+.tc-question { font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
+.tc-reponse { font-size: 1rem; line-height: 1.7; }
+.tc-reponse hr { margin: .9rem 0; }
+.tc-voir { margin: .8rem 0 0; font-size: .75rem; }
+
+.tc-boutons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.tc-note {
+  flex: 1 1 8rem; display: flex; flex-direction: column; align-items: center; gap: .15rem;
+  padding: .6rem .5rem; border-radius: 12px; border: 2px solid; cursor: pointer;
+  background: var(--md-default-bg-color); color: var(--md-default-fg-color); font: inherit; font-weight: 700;
+  transition: transform .1s, filter .1s;
+}
+.tc-note:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.tc-note small { font-weight: 400; opacity: .75; }
+.tc-note.is-echec { border-color: #ef4444; }
+.tc-note.is-aide  { border-color: #f59e0b; }
+.tc-note.is-ok    { border-color: #22c55e; }
+.tc-boutons kbd, .tc-note kbd { font-size: .65rem; }
+
+.tc-fin { padding: 1.5rem; text-align: center; border-radius: 16px; background: var(--md-code-bg-color); }
+.tc-fin-titre { font-size: 1.3rem; font-weight: 700; margin-top: 0; }
+.tc-erreur { color: #ef4444; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tc-carte { animation: tc-arrive .3s ease-out; }
+  .tc-carte.is-retournee { animation: tc-retourne .35s ease-out; }
+}
+@keyframes tc-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes tc-retourne { 0% { transform: rotateX(0); } 50% { transform: rotateX(12deg) scale(.98); } 100% { transform: rotateX(0); } }
+
+/* téléphone : les 3 boutons sur une ligne, sans les touches du clavier */
+@media (max-width: 600px) {
+  .tc-note { flex: 1 1 0; min-width: 0; padding: .55rem .2rem; font-size: .8rem; }
+  .tc-note kbd, .tc-boutons .md-button kbd { display: none; }
+  .tc-reglages label, .tc-reglages select { width: 100%; max-width: none; }
+  .tc-carte { padding: 1rem; }
+}

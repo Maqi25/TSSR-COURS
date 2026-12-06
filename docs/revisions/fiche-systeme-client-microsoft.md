@@ -1,3 +1,10 @@
+---
+tags:
+  - windows
+  - stockage
+  - utilisateurs et droits
+---
+
 # Fiche · Système client Microsoft
 
 *Cours lié : [Cours 2 - Système client Microsoft](../cours/cours-02-systeme-client-microsoft/index.md) · 26/10 → 06/11/2026 · 70 h*

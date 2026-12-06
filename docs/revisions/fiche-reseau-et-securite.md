@@ -1,3 +1,9 @@
+---
+tags:
+  - sécurité
+  - réseau
+---
+
 # Fiche · Réseau et sécurité
 
 *Cours lié : [Cours 16 - Réseau et sécurité](../cours/cours-16-reseau-et-securite/index.md) · 15/03 → 26/03/2027 · 70 h*

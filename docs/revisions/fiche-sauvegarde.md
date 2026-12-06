@@ -1,3 +1,8 @@
+---
+tags:
+  - sauvegarde
+---
+
 # Fiche · Sauvegarde et restauration
 
 *Cours lié : [Cours 15 - Sauvegarde et restauration](../cours/cours-15-sauvegarde-et-restauration/index.md) · 08/03 → 12/03/2027 · 35 h*

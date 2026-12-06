@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - commandes
+---
+
 # Mémo · Commandes Linux / Unix
 
 *Administration, diagnostic, dépannage · cours liés : [Cours 3 - Utilisateur d'une distribution GNU/Linux](../cours/cours-03-utilisateur-d-une-distribution-gnu-linux/index.md) · [Cours 4 - Administration d'une distribution GNU/Linux](../cours/cours-04-administration-d-une-distribution-gnu-linux/index.md)*

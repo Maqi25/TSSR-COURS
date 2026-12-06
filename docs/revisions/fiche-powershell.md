@@ -1,3 +1,9 @@
+---
+tags:
+  - powershell
+  - scripting
+---
+
 # Fiche · PowerShell
 
 *Cours lié : [Cours 11 - Initiation à PowerShell](../cours/cours-11-initiation-a-powershell/index.md) · 08/02 → 12/02/2027 · 35 h*

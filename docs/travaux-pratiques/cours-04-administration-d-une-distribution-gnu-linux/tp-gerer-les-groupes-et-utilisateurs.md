@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - utilisateurs et droits
+---
+
 # TP - Gérer les groupes et utilisateurs
 
 *Rattaché au cours [Cours 4 - Administration d'une distribution GNU/Linux, Module 10 : Gestion des utilisateurs et des groupes](../../cours/cours-04-administration-d-une-distribution-gnu-linux/module-10-gestion-des-utilisateurs-et-des-groupes/index.md).*

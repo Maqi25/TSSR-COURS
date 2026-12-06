@@ -1,3 +1,8 @@
+---
+tags:
+  - itil
+---
+
 # TP - Transition des services
 
 *Rattaché au cours [Cours 6 - Sensibilisation ITIL et gestion de parc, Module 4 : La transition des services](../../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-4-la-transition-des-services/index.md).*

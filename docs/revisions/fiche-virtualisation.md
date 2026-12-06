@@ -1,3 +1,8 @@
+---
+tags:
+  - virtualisation
+---
+
 # Fiche · Virtualisation de serveurs
 
 *Cours lié : [Cours 13 - Virtualisation de serveurs](../cours/cours-13-virtualisation-de-serveurs/index.md) · 22/02 → 26/02/2027 · 35 h*

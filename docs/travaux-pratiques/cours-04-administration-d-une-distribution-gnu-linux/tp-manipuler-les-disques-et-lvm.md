@@ -1,3 +1,9 @@
+---
+tags:
+  - linux
+  - stockage
+---
+
 # TP - Manipuler les disques et LVM
 
 *Rattaché au cours [Cours 4 - Administration d'une distribution GNU/Linux, Module 8 : Gestion avancée des espaces de stockage - LVM](../../cours/cours-04-administration-d-une-distribution-gnu-linux/module-8-gestion-avancee-des-espaces-de-stockage-lvm/index.md).*

@@ -5,6 +5,12 @@
 
 Sommaire de toutes tes fiches de révision, dans l'ordre des cours. Clique sur un titre pour aller directement à la fiche correspondante.
 
+**Pour réviser autrement**
+
+- 🃏 [Cartes de révision](cartes.md) — 10 min par jour, chaque notion revient juste avant que tu l'oublies
+- 🏷️ [Réviser par thème](etiquettes.md) — toutes les fiches et TP d'un même thème (glpi, linux, powershell…)
+- 🖨️ [Imprimer les fiches](../print_page.md) — toutes les fiches et mémos sur une page, à imprimer ou enregistrer en PDF
+
 **Une fiche par cours**
 
 - **Cours 1** · [Bases des réseaux](fiche-bases-des-reseaux.md) — CIDR, ports, plages privées, diagnostic

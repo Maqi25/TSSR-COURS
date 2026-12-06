@@ -1,3 +1,9 @@
+---
+tags:
+  - itil
+  - glpi
+---
+
 # Fiche · ITIL et gestion de parc
 
 *Cours lié : [Cours 6 - Sensibilisation ITIL et gestion de parc](../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/index.md) · 07/12 → 18/12/2026 · 70 h*

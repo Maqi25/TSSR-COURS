@@ -1,3 +1,9 @@
+---
+tags:
+  - réseau
+  - cisco
+---
+
 # Fiche · Les infrastructures réseau
 
 *Cours lié : [Cours 7 - Les infrastructures réseau](../cours/cours-07-les-infrastructures-reseau/index.md) · 21/12/2026 → 08/01/2027 · 63 h*
