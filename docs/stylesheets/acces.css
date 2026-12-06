@@ -1,0 +1,22 @@
+/* acces.css : encart « réservé aux inscrits » (javascripts/acces.js) */
+
+/* les outils réservés sont masqués pour un visiteur non connecté */
+html.tssr-invite #qcm-examen,
+html.tssr-invite #qcm-tableau-de-bord,
+html.tssr-invite #tssr-cartes,
+html.tssr-invite .tssr-quiz-cours,
+html.tssr-invite .tssr-quiz,
+html.tssr-invite .tssr-suivi-tp,
+html.tssr-invite #tssr-planning,
+html.tssr-invite .tssr-verrouille { display: none !important; }
+
+.md-typeset .tssr-verrou {
+  margin: 1.2em 0;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  border: 2px dashed var(--md-primary-fg-color);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent), transparent 70%);
+}
+.md-typeset .tssr-verrou p { margin: 0.3em 0; }
+.md-typeset .tssr-verrou-titre { font-weight: 700; font-size: 1.05em; }
+.md-typeset .tssr-verrou-actions { margin-top: 0.7em !important; }

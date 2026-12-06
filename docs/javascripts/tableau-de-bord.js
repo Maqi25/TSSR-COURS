@@ -1441,6 +1441,8 @@
   }
 
   function ouvrir() {
+    // réservé aux inscrits (acces.js) : un visiteur est invité à créer un compte
+    if (window.TSSRAcces && !window.TSSRAcces.autorise()) { window.TSSRAcces.demander(); return; }
     if (!modal) creerPanneau();
     rendre();
     if (!modal.open) modal.showModal();

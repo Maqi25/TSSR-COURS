@@ -334,6 +334,14 @@
     supprimerDonnees: supprimerDonnees,
     utilisateur: function () { var s = session(); return s ? s.user : null; },
     estAdmin: estAdmin,
+    // ouvre le panneau 👤 (encarts « réservé aux inscrits » d'acces.js)
+    ouvrirPanneau: function () {
+      if (!ui.menu) return;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      ouvrir(true);
+      var champ = ui.menu.querySelector('input[type="email"]');
+      if (champ) setTimeout(function () { champ.focus(); }, 300);
+    },
     // appel à l'API Supabase avec le jeton du compte connecté (page admin)
     requete: function (chemin, options) {
       return jeton().then(function (j) { return api(chemin, Object.assign({}, options || {}, { jeton: j })); });

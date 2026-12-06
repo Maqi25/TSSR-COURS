@@ -56,3 +56,16 @@ Sécurité :
 - les autres comptes ne voient toujours **que leurs propres données**, même s'ils ouvrent l'adresse de la page admin ;
 - on ne peut ni s'ajouter ni se retirer des admins depuis le site : seulement dans le *SQL Editor* ;
 - tant qu'il est dans la table `admins`, le compte ne peut pas être supprimé, même depuis *Authentication → Users* (Supabase affiche une erreur). Pour le supprimer un jour, le retirer d'abord : `delete from public.admins where user_id = (select id from auth.users where email = '…');`
+
+## Outils réservés aux inscrits
+
+Tout le monde peut **lire** le site. Les **QCM examen, quiz, cartes de révision, suivi des TP, planning et tableau de bord** demandent d'être connecté : un visiteur voit à la place un encart « 🔒 réservé aux inscrits » avec un bouton qui ouvre la création de compte (`docs/javascripts/acces.js`).
+
+Pour que d'autres personnes puissent s'inscrire, dans Supabase → *Authentication* → *Sign In / Providers* :
+
+- **Allow new users to sign up** : **coché** (sinon personne ne peut créer de compte) ;
+- **Confirm email** : **coché** (conseillé, évite les faux comptes).
+
+Les nouveaux comptes apparaissent dans la page **🛡️ Espace admin**.
+
+À savoir : le site et le dépôt GitHub étant publics, ce verrou est une **porte d'entrée**, pas un coffre-fort. Une personne qui lit le code source peut retrouver les questions. Ce qui est vraiment protégé, ce sont les **données de chacun** (résultats, progression), grâce aux règles RLS.
