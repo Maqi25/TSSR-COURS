@@ -454,6 +454,8 @@
 
   function vueConnexion() {
     ui.menu.classList.remove("is-admin");
+    var chrome = ui.menu.querySelector(".tssr-chrome");
+    if (chrome) chrome.remove();
     ui.corps.innerHTML =
       '<p class="tssr-compte-titre">Mon compte</p>' +
       '<p class="tssr-compte-intro">Connecte-toi pour sauvegarder tes TP, tes QCM et ton planning, et les retrouver sur tous tes appareils.</p>' +
@@ -539,6 +541,60 @@
       }).join("") + "</div>";
   }
 
+  // ---------- carte « chrome liquide » de l'administrateur (unique) ----------
+  // Le métal est dessiné par un filtre SVG : bruit → bandes claires/sombres →
+  // éclairage spéculaire. Effet 3D : la carte s'incline et un reflet suit la souris.
+  var CHROME_SVG =
+    '<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<filter id="tssr-chrome-f" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+    '<feTurbulence type="fractalNoise" baseFrequency="0.0038 0.009" numOctaves="2" seed="12" result="n"/>' +
+    '<feColorMatrix in="n" type="saturate" values="0" result="g"/>' +
+    '<feComponentTransfer in="g" result="bandes">' +
+    '<feFuncR type="table" tableValues="0.04 0.92 0.12 1 0.08 0.78 0.18 1 0.06 0.9"/>' +
+    '<feFuncG type="table" tableValues="0.04 0.92 0.12 1 0.08 0.78 0.18 1 0.06 0.9"/>' +
+    '<feFuncB type="table" tableValues="0.06 0.96 0.15 1 0.1 0.84 0.22 1 0.08 0.94"/>' +
+    "</feComponentTransfer>" +
+    '<feGaussianBlur in="bandes" stdDeviation="3.2" result="lisse"/>' +
+    '<feColorMatrix in="lisse" type="luminanceToAlpha" result="relief"/>' +
+    '<feSpecularLighting in="relief" surfaceScale="11" specularConstant="1.25" specularExponent="34" lighting-color="#ffffff" result="brillance">' +
+    '<feDistantLight azimuth="225" elevation="38"/></feSpecularLighting>' +
+    '<feComposite in="brillance" in2="lisse" operator="arithmetic" k1="0" k2="0.9" k3="0.8" k4="0" result="metal"/>' +
+    // contraste final : noirs profonds, blancs éclatants
+    '<feComponentTransfer in="metal">' +
+    '<feFuncR type="gamma" amplitude="1.12" exponent="1.7" offset="0"/>' +
+    '<feFuncG type="gamma" amplitude="1.12" exponent="1.7" offset="0"/>' +
+    '<feFuncB type="gamma" amplitude="1.15" exponent="1.62" offset="0.01"/>' +
+    "</feComponentTransfer>" +
+    "</filter>" +
+    '<rect width="400" height="800" filter="url(#tssr-chrome-f)"/></svg>';
+  var chromePret = false;
+  function carteChrome() {
+    if (!ui.menu.querySelector(".tssr-chrome")) {
+      var c = document.createElement("div");
+      c.className = "tssr-chrome";
+      c.innerHTML = CHROME_SVG;
+      ui.menu.insertBefore(c, ui.menu.firstChild);
+    }
+    if (chromePret) return;
+    chromePret = true;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !matchMedia("(pointer: fine)").matches) return;
+    ui.menu.addEventListener("pointermove", function (e) {
+      if (!ui.menu.classList.contains("is-admin")) return;
+      var r = ui.menu.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      ui.menu.style.setProperty("--ry", ((x - 0.5) * 8).toFixed(2) + "deg");
+      ui.menu.style.setProperty("--rx", ((0.5 - y) * 6).toFixed(2) + "deg");
+      ui.menu.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
+      ui.menu.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+    });
+    ui.menu.addEventListener("pointerleave", function () {
+      ui.menu.style.setProperty("--rx", "0deg");
+      ui.menu.style.setProperty("--ry", "0deg");
+      ui.menu.style.setProperty("--mx", "50%");
+      ui.menu.style.setProperty("--my", "30%");
+    });
+  }
+
   function vueConnecte() {
     var s = session();
     var h = new Date().getHours();
@@ -610,7 +666,11 @@
     var lienAdmin = ui.corps.querySelector('[data-action="admin"]');
     lienAdmin.href = urlSite("admin/");
     // l'administrateur a en plus une carte argentée
-    estAdmin().then(function (oui) { lienAdmin.hidden = !oui; ui.menu.classList.toggle("is-admin", oui); });
+    estAdmin().then(function (oui) {
+      lienAdmin.hidden = !oui;
+      ui.menu.classList.toggle("is-admin", oui);
+      if (oui) carteChrome();
+    });
 
     // le tableau de bord s'ouvre en grand panneau, depuis le compte
     ui.corps.querySelector('[data-action="tdb"]').addEventListener("click", function () {

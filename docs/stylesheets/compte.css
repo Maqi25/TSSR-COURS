@@ -899,59 +899,103 @@
 .tssr-compte-admin { margin-top: .5rem; text-decoration: none; }
 .tssr-compte-admin[hidden] { display: none !important; }
 
-/* ---------- Carte noir argenté du compte administrateur (classe posée par compte.js) ---------- */
+/* ---------- Carte « chrome liquide » du compte administrateur (unique : compte.js
+   ne pose la classe is-admin et le calque .tssr-chrome que pour l'admin) ---------- */
 .tssr-compte-menu.is-admin {
-  /* les couleurs du thème sont redéfinies dans la carte : tout le contenu reste lisible */
-  --md-default-fg-color: #f1f3f5;
-  --md-default-fg-color--light: rgba(241, 243, 245, 0.75);
-  --md-default-fg-color--lighter: rgba(241, 243, 245, 0.5);
-  --md-default-fg-color--lightest: rgba(241, 243, 245, 0.16);
-  --md-default-bg-color: #16181c;
-  color: #f1f3f5;
-  border: 1px solid #c0c4cc;
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
-    linear-gradient(135deg, #0b0c0f 0%, #2b2e34 24%, #121418 46%, #3a3e46 68%, #15171b 86%, #2a2d33 100%);
+  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 30%;
+  /* couleurs du thème redéfinies dans la carte : texte clair sur métal sombre */
+  --md-default-fg-color: #f4f6f8;
+  --md-default-fg-color--light: rgba(244, 246, 248, 0.8);
+  --md-default-fg-color--lighter: rgba(244, 246, 248, 0.55);
+  --md-default-fg-color--lightest: rgba(244, 246, 248, 0.18);
+  --md-default-bg-color: #101215;
+  color: #f4f6f8;
+  background: #2a2d32;
+  border: 1px solid rgba(235, 238, 242, 0.85);
   box-shadow:
-    0 24px 50px -18px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(230, 233, 238, 0.55),
-    inset 0 0 0 1px rgba(192, 196, 204, 0.18);
+    0 30px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6);
 }
-/* reflet argenté qui traverse la carte de temps en temps */
+.tssr-compte-menu.is-admin.is-open {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: opacity 0.18s ease, transform 0.25s ease-out, visibility 0.18s;
+}
+/* le métal : un SVG généré (filtre) plus grand que la carte, qui dérive lentement */
+.tssr-chrome {
+  position: absolute;
+  inset: -40%;
+  z-index: 0;
+  pointer-events: none;
+}
+.tssr-chrome svg { width: 100%; height: 100%; display: block; }
+/* voile sombre pour la lisibilité, plus léger en haut pour laisser briller le chrome */
+.tssr-compte-menu.is-admin .tssr-compte-corps::before {
+  content: "";
+  position: absolute;
+  inset: -0.9rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 9, 12, 0.1) 0%, rgba(8, 9, 12, 0.3) 30%, rgba(8, 9, 12, 0.42) 100%);
+}
+/* reflet qui suit la souris + balayage lumineux de temps en temps */
+.tssr-compte-menu.is-admin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.28), transparent 45%);
+  mix-blend-mode: overlay;
+}
 .tssr-compte-menu.is-admin::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 2;
   pointer-events: none;
-  background: linear-gradient(115deg, transparent 38%, rgba(220, 224, 230, 0.28) 50%, transparent 62%);
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.35) 50%, transparent 60%);
   background-size: 250% 100%;
   background-position: 150% 0;
+  mix-blend-mode: soft-light;
 }
-.tssr-compte-menu.is-admin > * { position: relative; z-index: 1; }
-.tssr-compte-menu.is-admin.is-open::before { animation: tssr-argent 6s ease-in-out 0.4s infinite; }
+.tssr-compte-menu.is-admin > .tssr-compte-corps { position: relative; z-index: 1; }
+/* bannière : chrome poli, texte gravé */
+.tssr-compte-menu.is-admin .tssr-compte-banniere {
+  background: linear-gradient(120deg, #6f747c, #f4f6f8, #9aa0a8, #ffffff, #7c818a, #e6e9ed);
+  background-size: 300% 100%;
+  color: #0d0f12;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+}
+.tssr-compte-menu.is-admin .tssr-compte-banniere .tssr-compte-titre { color: #0d0f12; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7); }
+.tssr-compte-menu.is-admin .tssr-compte-salut { color: #0d0f12; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7); }
+.tssr-compte-menu.is-admin .tssr-compte-qui,
+.tssr-compte-menu.is-admin .tssr-compte-statut { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+/* tuiles et post-its : verre fumé en relief */
+.tssr-compte-menu.is-admin .tssr-tuile-c,
+.tssr-compte-menu.is-admin .tssr-compte-postits {
+  background-color: rgba(12, 14, 18, 0.55);
+  border-color: rgba(230, 233, 238, 0.45);
+  color: #f4f6f8;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 14px -6px rgba(0, 0, 0, 0.7);
+}
+.tssr-compte-menu.is-admin .tssr-compte-case { color: rgba(244, 246, 248, 0.85); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+.tssr-compte-menu.is-admin .md-button:not(.md-button--primary) {
+  color: #f4f6f8; border-color: rgba(230, 233, 238, 0.7); background: rgba(12, 14, 18, 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tssr-compte-menu.is-admin.is-open .tssr-chrome { animation: tssr-chrome 38s ease-in-out infinite alternate; }
+  .tssr-compte-menu.is-admin.is-open::before { animation: tssr-argent 6s ease-in-out 0.4s infinite; }
+}
+@keyframes tssr-chrome {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate(-6%, 4%) rotate(4deg) scale(1.06); }
+  100% { transform: translate(5%, -5%) rotate(-3deg) scale(1.02); }
+}
 @keyframes tssr-argent {
   0% { background-position: 150% 0; }
   35%, 100% { background-position: -50% 0; }
-}
-/* bannière en argent poli, texte noir */
-.tssr-compte-menu.is-admin .tssr-compte-banniere {
-  background: linear-gradient(120deg, #8e939b, #e9ecef, #b4b9c1, #f8f9fa, #8e939b);
-  background-size: 300% 100%;
-  color: #111317;
-}
-.tssr-compte-menu.is-admin .tssr-compte-banniere .tssr-compte-titre { color: #111317; }
-.tssr-compte-menu.is-admin .tssr-compte-salut { color: #111317; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
-/* tuiles et post-its : verre fumé à liseré argent */
-.tssr-compte-menu.is-admin .tssr-tuile-c,
-.tssr-compte-menu.is-admin .tssr-compte-postits {
-  background-color: rgba(255, 255, 255, 0.06);
-  border-color: rgba(192, 196, 204, 0.35);
-  color: #f1f3f5;
-}
-.tssr-compte-menu.is-admin .tssr-compte-statut,
-.tssr-compte-menu.is-admin .tssr-compte-case { color: rgba(241, 243, 245, 0.75); }
-.tssr-compte-menu.is-admin .md-button:not(.md-button--primary) { color: #e5e7eb; border-color: #9ca3af; }
-@media (prefers-reduced-motion: reduce) {
-  .tssr-compte-menu.is-admin.is-open::before { animation: none; }
 }
