@@ -58,14 +58,14 @@ extra_css:
   - stylesheets/qcm-examen.css?v=20261121-1
   - stylesheets/menu-anime.css?v=20261126-1
   - stylesheets/methodologie.css?v=20261123-1
-  - stylesheets/compte.css?v=20261127-1
+  - stylesheets/compte.css?v=20261206-2
   - stylesheets/tableau-de-bord.css?v=20261204-4
   - stylesheets/postit.css?v=20261127-1
 
 extra_javascript:
   # compte en premier : il doit voir toutes les écritures des autres scripts
   - javascripts/compte-config.js?v=20261125-2
-  - javascripts/compte.js?v=20261206-1
+  - javascripts/compte.js?v=20261206-3
   - javascripts/activite.js?v=20261127-1
   - javascripts/mermaid-survol.js?v=20261121-1
   - javascripts/theme.js?v=20261123-2

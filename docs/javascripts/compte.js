@@ -222,7 +222,9 @@
     if (!s) return Promise.resolve(false);
     statut("🔄 Synchronisation…");
     return jeton().then(function (j) {
-      return api("/rest/v1/user_data?select=key,value,updated_at", { jeton: j });
+      // toujours filtrer sur SON compte : l'admin a le droit de lire les autres (page admin),
+      // mais ses données ne doivent jamais se mélanger aux leurs
+      return api("/rest/v1/user_data?select=key,value,updated_at&user_id=eq." + encodeURIComponent(s.user.id), { jeton: j });
     }).then(function (lignes) {
       var serveur = {};
       (lignes || []).forEach(function (l) { serveur[l.key] = l; });
@@ -315,9 +317,27 @@
       statut("🗑️ Données supprimées à " + heure());
     });
   }
+  // Administrateur : le compte inscrit dans la table public.admins (supabase/admin.sql).
+  // La vraie protection est côté Supabase (règles RLS) ; ceci sert seulement à l'affichage.
+  var promesseAdmin = null;
+  function estAdmin() {
+    if (!session()) return Promise.resolve(false);
+    if (!promesseAdmin) {
+      promesseAdmin = jeton().then(function (j) {
+        return api("/rest/v1/rpc/est_admin", { method: "POST", jeton: j, body: {} });
+      }).then(function (r) { return r === true; }, function () { promesseAdmin = null; return false; });
+    }
+    return promesseAdmin;
+  }
   window.TSSRCompte = {
     connecte: function () { return !!session(); },
     supprimerDonnees: supprimerDonnees,
+    utilisateur: function () { var s = session(); return s ? s.user : null; },
+    estAdmin: estAdmin,
+    // appel à l'API Supabase avec le jeton du compte connecté (page admin)
+    requete: function (chemin, options) {
+      return jeton().then(function (j) { return api(chemin, Object.assign({}, options || {}, { jeton: j })); });
+    },
   };
 
   function motDePasseOublie(email) {
@@ -433,6 +453,7 @@
   }
 
   function vueConnexion() {
+    ui.menu.classList.remove("is-admin");
     ui.corps.innerHTML =
       '<p class="tssr-compte-titre">Mon compte</p>' +
       '<p class="tssr-compte-intro">Connecte-toi pour sauvegarder tes TP, tes QCM et ton planning, et les retrouver sur tous tes appareils.</p>' +
@@ -541,6 +562,7 @@
       resumeHTML() +
       postitsHTML() +
       '<button type="button" class="tssr-compte-tdb" data-action="tdb"><span aria-hidden="true">📊</span> Mon tableau de bord <span class="tssr-compte-fleche" aria-hidden="true">→</span></button>' +
+      '<a class="tssr-compte-tdb tssr-compte-admin" data-action="admin" hidden><span aria-hidden="true">🛡️</span> Espace admin <span class="tssr-compte-fleche" aria-hidden="true">→</span></a>' +
       '<div class="tssr-compte-actions">' +
       '<button type="button" class="md-button md-button--primary" data-action="sync">🔄 Synchroniser</button>' +
       '<button type="button" class="md-button" data-action="mdp">🔑 Mot de passe</button>' +
@@ -583,6 +605,12 @@
         })(t0);
       });
     }
+
+    // lien vers la page admin, seulement pour l'administrateur
+    var lienAdmin = ui.corps.querySelector('[data-action="admin"]');
+    lienAdmin.href = urlSite("admin/");
+    // l'administrateur a en plus une carte argentée
+    estAdmin().then(function (oui) { lienAdmin.hidden = !oui; ui.menu.classList.toggle("is-admin", oui); });
 
     // le tableau de bord s'ouvre en grand panneau, depuis le compte
     ui.corps.querySelector('[data-action="tdb"]').addEventListener("click", function () {

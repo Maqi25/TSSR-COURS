@@ -1,0 +1,13 @@
+/* admin.css : page « Espace admin » (javascripts/admin.js) */
+.adm-msg { padding: 1rem; border-radius: 12px; background: var(--md-code-bg-color); }
+.adm-tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+.adm-tuile { display: flex; flex-direction: column; padding: .7rem .8rem; border-radius: 12px; background: var(--md-code-bg-color); border-left: 4px solid var(--md-primary-fg-color); }
+.adm-tuile b { font-size: 1.5rem; line-height: 1.2; }
+.adm-tuile small { opacity: .8; }
+.adm-table { overflow-x: auto; }
+.adm-table table { width: 100%; border-collapse: collapse; font-size: .75rem; }
+.adm-table th, .adm-table td { padding: .5rem .6rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); text-align: left; white-space: nowrap; }
+.adm-table th { font-weight: 700; background: var(--md-code-bg-color); }
+.adm-badge { display: inline-block; padding: 0 .45rem; border-radius: 99px; font-size: .65rem; font-weight: 700; background: var(--md-primary-fg-color); color: var(--md-primary-bg-color); }
+.adm-badge.is-gris { background: var(--md-default-fg-color--lighter); }
+.adm-note { font-size: .72rem; opacity: .8; }

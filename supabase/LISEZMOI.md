@@ -40,3 +40,19 @@ Ce qui est sauvegardé sur le compte : le **suivi des TP**, les **profils du QCM
 ## Désactiver les comptes
 
 Vider les deux valeurs de `compte-config.js` : le bouton 👤 disparaît et le site garde les données dans le navigateur, comme avant.
+
+## Compte administrateur (facultatif)
+
+Pour avoir une page **🛡️ Espace admin** (liste des comptes et de leur progression, en lecture seule) et un compte **impossible à supprimer** :
+
+1. Créer son compte sur le site (bouton 👤), s'il n'existe pas déjà.
+2. Supabase → *SQL Editor* → *New query* → coller tout le contenu de [`admin.sql`](admin.sql).
+3. **Tout en bas du script**, remplacer `TON-ADRESSE@exemple.fr` par l'adresse de son compte → *Run*.
+4. La dernière requête affiche une ligne avec son adresse : c'est bon. Sur le site, le panneau 👤 montre maintenant **🛡️ Espace admin**.
+
+Sécurité :
+
+- l'admin peut seulement **lire** : rien ne peut être modifié ou effacé depuis cette page ;
+- les autres comptes ne voient toujours **que leurs propres données**, même s'ils ouvrent l'adresse de la page admin ;
+- on ne peut ni s'ajouter ni se retirer des admins depuis le site : seulement dans le *SQL Editor* ;
+- tant qu'il est dans la table `admins`, le compte ne peut pas être supprimé, même depuis *Authentication → Users* (Supabase affiche une erreur). Pour le supprimer un jour, le retirer d'abord : `delete from public.admins where user_id = (select id from auth.users where email = '…');`

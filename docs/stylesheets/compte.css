@@ -894,3 +894,51 @@
   .tssr-compte-menu.is-open .tssr-tuile-c,
   .tssr-compte-menu.is-open .tssr-tuile-barre::after { animation: none; }
 }
+
+/* ---------- Lien « Espace admin » (visible seulement pour l'administrateur) ---------- */
+.tssr-compte-admin { margin-top: .5rem; text-decoration: none; }
+.tssr-compte-admin[hidden] { display: none !important; }
+
+/* ---------- Carte argentée du compte administrateur (classe posée par compte.js) ---------- */
+.tssr-compte-menu.is-admin {
+  /* les couleurs du thème sont redéfinies dans la carte : tout le contenu reste lisible */
+  --md-default-fg-color: #1f2430;
+  --md-default-fg-color--light: rgba(31, 36, 48, 0.72);
+  --md-default-fg-color--lighter: rgba(31, 36, 48, 0.45);
+  --md-default-fg-color--lightest: rgba(31, 36, 48, 0.14);
+  --md-default-bg-color: #e9ebee;
+  color: #1f2430;
+  border: 1px solid #9ca3af;
+  background:
+    linear-gradient(135deg, #f8f9fa 0%, #d1d5db 22%, #f3f4f6 45%, #b8bcc4 68%, #eceef1 85%, #c7cbd1 100%);
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+/* reflet qui traverse la carte de temps en temps */
+.tssr-compte-menu.is-admin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
+  background-size: 250% 100%;
+  background-position: 150% 0;
+}
+.tssr-compte-menu.is-admin > * { position: relative; z-index: 1; }
+.tssr-compte-menu.is-admin.is-open::before { animation: tssr-argent 6s ease-in-out 0.4s infinite; }
+@keyframes tssr-argent {
+  0% { background-position: 150% 0; }
+  35%, 100% { background-position: -50% 0; }
+}
+/* tuiles, post-its et cases : un voile clair pour ressortir sur l'argent */
+.tssr-compte-menu.is-admin .tssr-tuile-c,
+.tssr-compte-menu.is-admin .tssr-compte-postits {
+  background-color: rgba(255, 255, 255, 0.55);
+  color: #1f2430;
+}
+.tssr-compte-menu.is-admin .tssr-compte-statut,
+.tssr-compte-menu.is-admin .tssr-compte-case { color: rgba(31, 36, 48, 0.75); }
+.tssr-compte-menu.is-admin .md-button:not(.md-button--primary) { color: #374151; border-color: #6b7280; }
+@media (prefers-reduced-motion: reduce) {
+  .tssr-compte-menu.is-admin.is-open::before { animation: none; }
+}
