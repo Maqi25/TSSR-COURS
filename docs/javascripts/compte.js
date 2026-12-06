@@ -543,7 +543,7 @@
 
   // ---------- carte « chrome liquide » de l'administrateur (unique) ----------
   // Le métal est dessiné par un filtre SVG : bruit → bandes claires/sombres →
-  // éclairage spéculaire. Effet 3D : la carte s'incline et un reflet suit la souris.
+  // éclairage spéculaire. Un reflet de lumière suit la souris (la carte ne bouge pas).
   var CHROME_SVG =
     '<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
     '<filter id="tssr-chrome-f" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
@@ -582,14 +582,10 @@
       if (!ui.menu.classList.contains("is-admin")) return;
       var r = ui.menu.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      ui.menu.style.setProperty("--ry", ((x - 0.5) * 8).toFixed(2) + "deg");
-      ui.menu.style.setProperty("--rx", ((0.5 - y) * 6).toFixed(2) + "deg");
       ui.menu.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
       ui.menu.style.setProperty("--my", (y * 100).toFixed(1) + "%");
     });
     ui.menu.addEventListener("pointerleave", function () {
-      ui.menu.style.setProperty("--rx", "0deg");
-      ui.menu.style.setProperty("--ry", "0deg");
       ui.menu.style.setProperty("--mx", "50%");
       ui.menu.style.setProperty("--my", "30%");
     });

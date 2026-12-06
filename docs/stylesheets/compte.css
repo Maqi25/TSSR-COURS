@@ -902,7 +902,7 @@
 /* ---------- Carte « chrome liquide » du compte administrateur (unique : compte.js
    ne pose la classe is-admin et le calque .tssr-chrome que pour l'admin) ---------- */
 .tssr-compte-menu.is-admin {
-  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 30%;
+  --mx: 50%; --my: 30%;
   /* couleurs du thème redéfinies dans la carte : texte clair sur métal sombre */
   --md-default-fg-color: #f4f6f8;
   --md-default-fg-color--light: rgba(244, 246, 248, 0.8);
@@ -917,10 +917,6 @@
     0 0 0 1px rgba(0, 0, 0, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     inset 0 -1px 0 rgba(0, 0, 0, 0.6);
-}
-.tssr-compte-menu.is-admin.is-open {
-  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition: opacity 0.18s ease, transform 0.25s ease-out, visibility 0.18s;
 }
 /* le métal : un SVG généré (filtre) plus grand que la carte, qui dérive lentement */
 .tssr-chrome {
