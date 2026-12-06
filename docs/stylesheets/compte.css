@@ -899,28 +899,32 @@
 .tssr-compte-admin { margin-top: .5rem; text-decoration: none; }
 .tssr-compte-admin[hidden] { display: none !important; }
 
-/* ---------- Carte argentée du compte administrateur (classe posée par compte.js) ---------- */
+/* ---------- Carte noir argenté du compte administrateur (classe posée par compte.js) ---------- */
 .tssr-compte-menu.is-admin {
   /* les couleurs du thème sont redéfinies dans la carte : tout le contenu reste lisible */
-  --md-default-fg-color: #1f2430;
-  --md-default-fg-color--light: rgba(31, 36, 48, 0.72);
-  --md-default-fg-color--lighter: rgba(31, 36, 48, 0.45);
-  --md-default-fg-color--lightest: rgba(31, 36, 48, 0.14);
-  --md-default-bg-color: #e9ebee;
-  color: #1f2430;
-  border: 1px solid #9ca3af;
+  --md-default-fg-color: #f1f3f5;
+  --md-default-fg-color--light: rgba(241, 243, 245, 0.75);
+  --md-default-fg-color--lighter: rgba(241, 243, 245, 0.5);
+  --md-default-fg-color--lightest: rgba(241, 243, 245, 0.16);
+  --md-default-bg-color: #16181c;
+  color: #f1f3f5;
+  border: 1px solid #c0c4cc;
   background:
-    linear-gradient(135deg, #f8f9fa 0%, #d1d5db 22%, #f3f4f6 45%, #b8bcc4 68%, #eceef1 85%, #c7cbd1 100%);
-  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, #0b0c0f 0%, #2b2e34 24%, #121418 46%, #3a3e46 68%, #15171b 86%, #2a2d33 100%);
+  box-shadow:
+    0 24px 50px -18px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(230, 233, 238, 0.55),
+    inset 0 0 0 1px rgba(192, 196, 204, 0.18);
 }
-/* reflet qui traverse la carte de temps en temps */
+/* reflet argenté qui traverse la carte de temps en temps */
 .tssr-compte-menu.is-admin::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
+  background: linear-gradient(115deg, transparent 38%, rgba(220, 224, 230, 0.28) 50%, transparent 62%);
   background-size: 250% 100%;
   background-position: 150% 0;
 }
@@ -930,15 +934,24 @@
   0% { background-position: 150% 0; }
   35%, 100% { background-position: -50% 0; }
 }
-/* tuiles, post-its et cases : un voile clair pour ressortir sur l'argent */
+/* bannière en argent poli, texte noir */
+.tssr-compte-menu.is-admin .tssr-compte-banniere {
+  background: linear-gradient(120deg, #8e939b, #e9ecef, #b4b9c1, #f8f9fa, #8e939b);
+  background-size: 300% 100%;
+  color: #111317;
+}
+.tssr-compte-menu.is-admin .tssr-compte-banniere .tssr-compte-titre { color: #111317; }
+.tssr-compte-menu.is-admin .tssr-compte-salut { color: #111317; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6); }
+/* tuiles et post-its : verre fumé à liseré argent */
 .tssr-compte-menu.is-admin .tssr-tuile-c,
 .tssr-compte-menu.is-admin .tssr-compte-postits {
-  background-color: rgba(255, 255, 255, 0.55);
-  color: #1f2430;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(192, 196, 204, 0.35);
+  color: #f1f3f5;
 }
 .tssr-compte-menu.is-admin .tssr-compte-statut,
-.tssr-compte-menu.is-admin .tssr-compte-case { color: rgba(31, 36, 48, 0.75); }
-.tssr-compte-menu.is-admin .md-button:not(.md-button--primary) { color: #374151; border-color: #6b7280; }
+.tssr-compte-menu.is-admin .tssr-compte-case { color: rgba(241, 243, 245, 0.75); }
+.tssr-compte-menu.is-admin .md-button:not(.md-button--primary) { color: #e5e7eb; border-color: #9ca3af; }
 @media (prefers-reduced-motion: reduce) {
   .tssr-compte-menu.is-admin.is-open::before { animation: none; }
 }

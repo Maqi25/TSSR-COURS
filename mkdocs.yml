@@ -58,7 +58,7 @@ extra_css:
   - stylesheets/qcm-examen.css?v=20261121-1
   - stylesheets/menu-anime.css?v=20261126-1
   - stylesheets/methodologie.css?v=20261123-1
-  - stylesheets/compte.css?v=20261206-2
+  - stylesheets/compte.css?v=20261206-3
   - stylesheets/tableau-de-bord.css?v=20261204-4
   - stylesheets/postit.css?v=20261127-1
 
