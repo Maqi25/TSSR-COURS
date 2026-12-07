@@ -103,6 +103,209 @@ But : donner **la bonne information**, au **bon niveau de détail**, à la **bon
 
 📌 Une base de connaissances **utilisée** vaut mieux qu'une base énorme que personne ne lit.
 
+### 6. 📚 Le détail du support ENI
+
+#### La transition : objectif et rôle
+
+**Objectif** : la **mise en production** des services **nouveaux ou améliorés**.
+
+**Son rôle :**
+
+- mettre en production **en respectant les livrables de la conception** et **les coûts** : réalisation, construction, **test**, **validation** et **déploiement** ;
+- **prévoir et gérer les ressources** nécessaires ;
+- **produire la documentation** ;
+- **surveiller et améliorer** les services ;
+- respecter les critères de **qualité**, de **sécurité** et les **délais** ;
+- prendre en compte et améliorer la **perception client**.
+
+#### La gestion des changements
+
+**Ses objectifs :**
+
+- s'assurer que les procédures de traitement des changements sont **efficaces, voire efficientes** ;
+- s'assurer que les modifications des **CI** sont bien **enregistrées dans le CMS** ;
+- répondre aux évolutions demandées par les clients **en minimisant les risques d'interruption** et **en maximisant la valeur** fournie.
+
+**Définition complète** : l'ajout, la modification ou le retrait d'**un ou plusieurs CI** du SI, **ou d'un ou plusieurs services** fournis par ce SI.
+
+**D'où vient un changement ?**
+
+- des **correctifs** (après un évènement, un incident, un problème…) ;
+- la **législation** ;
+- l'**organisation** ;
+- des **directives** ou des **standards** ;
+- des **évolutions** de services existants ;
+- de **nouveaux services** ;
+- un **nouveau modèle de sourcing** (externalisation…) ;
+- une **innovation technologique**…
+
+**La demande de changement :**
+
+- **Tous les clients** peuvent émettre une demande de changement, mais elle **ne sera pas forcément acceptée**.
+- **Toute** demande de changement doit être **formalisée par une RFC**.
+- Une RFC formalise la modification d'**un ou plusieurs CI**.
+
+**La priorité d'un changement** (priorité = impact × urgence) :
+
+| Impact ↓ / Urgence → | **Élevée** | **Moyenne** | **Faible** |
+|---|---|---|---|
+| **Élevé** | 1 | 2 | 3 |
+| **Moyen** | 2 | 3 | 4 |
+| **Faible** | 3 | 4 | 5 |
+
+| Code | Description | Dans GLPI | Priorité du changement |
+|---|---|---|---|
+| **1** | Critique | Très haute | **Urgent / critique** |
+| **2** | Élevée | Haute | **Urgent** |
+| **3** | Moyenne | Moyenne | **Normal** |
+| **4** | Faible | Basse | **Normal** |
+| **5** | Très faible | Très basse | **Standard / planifié** |
+
+👉 Astuce : sur la grille, la priorité se lit en **additionnant** : impact élevé (1) + urgence moyenne (2) − 1 = **2**. Chaque case = ligne + colonne − 1.
+
+**Les types de changement, précisions :**
+
+- **Standard** : actions connues, documentées, **déjà réalisées et testées** · risques faibles et maîtrisés · **pré-approuvé** · référencé dans un **mini-catalogue de changements pré-autorisés**.
+- **Normal** : **évaluation complète** et **autorisation du CAB** avant la réalisation.
+- **Urgent** : urgence **exceptionnelle**, validée par l'**ECAB** · on **court-circuite les procédures** (réalisation, mise en œuvre, documentation, tests).
+
+**Le cycle de vie d'un changement** (schéma du support, avec ses 4 colonnes : demandeur, gestion des changements, gestion de la mise en production, gestion des actifs et configurations) :
+
+```mermaid
+flowchart TD
+    RFC["📝 Demandeur : RFC"] --> FI["Filtrage"]
+    FI --> CL["Classification"]
+    CL --> PR["Priorisation"]
+    PR --> PE["Préparation<br/>(script de procédure)"]
+    PE --> BP["Bilan de préparation"]
+    BP --> TE["Test<br/>exploitabilité, utilisabilité"]
+    TE --> BT["Bilan de test"]
+    BT --> CAB{"CAB"}
+    CAB -->|"abandon"| AB["Retour au demandeur"]
+    CAB -->|"report"| FI
+    CAB -->|"accepté"| MEP["Mise en production"]
+    MEP --> PIR{"PIR"}
+    PIR -->|"abandon"| AB
+    PIR --> MAJ["MAJ de la CMDB"]
+    MAJ --> CLO["Clôture"]
+```
+
+| Sigle | Définition du support |
+|---|---|
+| **CI** | Composant du SI qui contribue à la fourniture d'un ou plusieurs services |
+| **CMS** | Logiciel de gestion des CI, de la base de connaissances… (voir l'encadré ci-dessous) |
+| **CAB** | Comité **consultatif** qui **évalue** et **donne un avis** sur les changements **normaux** |
+| **ECAB** | Comité qui **autorise** le traitement d'un changement **en urgence** |
+| **PIR** | Comité qui **analyse les résultats** des mises en production |
+
+!!! warning "CMS : deux développements dans le support"
+    Le support écrit d'abord **CMS = *Content Management System*** (page sur la gestion des changements), puis **CMS = *Configuration Management System*** (page sur les configurations). En ITIL, le bon sens est ***Configuration Management System*** : l'ensemble d'outils qui gère les données de configuration. *Content Management System* désigne d'habitude un outil de création de sites web (WordPress…). Retiens les deux, et sache dire lequel est le sens ITIL.
+
+#### La gestion des actifs de services et des configurations
+
+**Son objectif :**
+
+- **identifier, contrôler et enregistrer** les actifs et les CI (et leurs **« baselines »**, les versions de référence) ;
+- éditer des **rapports** sur leur état ;
+- les **auditer et vérifier** ;
+- **protéger leur intégrité** ;
+- gérer un **CMS** (*Configuration Management System*).
+
+**Un CI** est identifiable par un **type** et un **ensemble d'attributs**, et il peut avoir des **relations** avec d'autres CI : de **situation**, **physiques** et **fonctionnelles**.
+
+**Les 10 exemples de CI du support :**
+
+| | |
+|---|---|
+| Composants **matériels** | Composants **d'infrastructure** |
+| Composants **logiciels** | **Ressources utilisateurs** |
+| Équipements **réseau** | Éléments **environnementaux** (climatisation, onduleur…) |
+| Équipements **téléphoniques** | **Documentations** |
+| **Contrats** de service | **Procédures** d'exploitation |
+
+**Les activités :**
+
+| Phase | Ce qu'on fait |
+|---|---|
+| **Planification initiale** | Définir le **périmètre**, la stratégie, la **politique** · analyser l'**existant** (outils et données : sont-elles vraies et à jour ?) · choisir, configurer et **modéliser le CMS/CMDB** (types de CI, attributs, relations) · **chargement initial** · nommer le **propriétaire** et les acteurs clés · **former** les collaborateurs |
+| **Planification itérative** | **Charger** les CMDB · **ajuster** les procédures, rôles et responsabilités |
+| **Identification** | Sélectionner, identifier et définir les CI · fixer le **niveau de granularité** et les baselines · **étiqueter** les composants physiques |
+| **Contrôle des CI** | Seuls les CI **autorisés et identifiables** sont enregistrés, **avec leur documentation** (relations, attributs, liens) |
+| **Gestion des états** | **Rapports** sur l'état des CI |
+| **Vérifications et audits** | Les activités suivent-elles le processus ? Les informations sont-elles **fraîches** ? Les données sont-elles **disponibles** ? |
+
+**Les 3 outils :**
+
+| Outil | Ce que c'est |
+|---|---|
+| **CMDB** (*Configuration Management DataBase*) | La **base de données** de l'outil de gestion, qui contient les **enregistrements des CI** |
+| **CMS** (*Configuration Management System*) | **Ensemble d'outils** pour gérer les données de configuration · prend les données de **plusieurs CMDB** pour former une **CMDB fédérée** |
+| **DML** (*Definitive Media Library*) | **Lieu de stockage sécurisé** des **CI logiciels** · référence pour tous les logiciels : **médias**, **documentations** et **clés de licence** |
+
+#### Les mises en production et les déploiements
+
+- Valide, organise et planifie le déploiement des services (nouveaux ou mis à jour) **de façon « industrielle »**, en garantissant la valeur, **dans le respect des SLA**.
+- **Crée et fournit le document** destiné à l'exploitation des services.
+- S'assure que les utilisateurs ont reçu **les informations** et sont **formés**.
+- Gère les **versions**, la **convention de nommage**, la **RACI**, les **délais**…
+
+**La RACI d'exemple du support :**
+
+| | Fonction 1 | Fonction 2 | Fonction 3 |
+|---|---|---|---|
+| **Activité 1** | A | R, C | C |
+| **Activité 2** | A, I | R | C |
+| **Activité 3** | A | R | C |
+| **Activité 4** | A | R | C, I |
+| **Activité 5** | A | R | C, I |
+
+Les définitions de ce support : **R** = qui **réalise** la tâche · **A** = **le responsable, celui qui valide** · **C** = consulté **comme expert** · **I** = qui doit **forcément** être informé. Une même fonction peut cumuler deux lettres (« R, C »).
+
+**Les modes de déploiement, mot pour mot :**
+
+- **Push** : à l'initiative **d'un centre** vers les sites utilisateurs cibles : la mise à jour part vers **tous les utilisateurs concernés**.
+- **Pull** : mis à disposition **sur un serveur** ; les utilisateurs lancent le déploiement **à leur convenance**.
+- **Big bang** : **en une seule opération** vers tous les utilisateurs.
+- **Par phase** : selon un plan, en tenant compte des **périmètres définis par le client**.
+- **Manuel** : avec le personnel de la DSI, **avec contrôles et surveillance**.
+- **Automatique** : **fortement conseillé**, sans l'aide du personnel de la DSI.
+
+**Les 3 autres processus :**
+
+| Processus | Précisions du support |
+|---|---|
+| **Évaluation des changements** | Mesure l'**impact** (effets et risques) · crée la **PIR** · **indépendante** de la gestion des changements |
+| **Validation et tests** | Garant du bon fonctionnement et de la gestion des erreurs trouvées en **intégration**, **préproduction** et **post-mise en production** · produit les **procès-verbaux de recette** : fonctionnelle, performance, exploitabilité, service régulier |
+| **Planification et support à la transition** | **Organise** les changements de services et gère les **ressources** (humaines et matérielles) |
+
+#### La gestion de la connaissance
+
+**Ses objectifs :**
+
+- donner l'information à un collaborateur **avec la granularité dont il a besoin** ;
+- fournir une information **compréhensible et fiable** ;
+- permettre une **prise de décision** à tout moment du cycle de vie, de façon **optimisée et fiable** (efficience) ;
+- **enregistrer les situations déjà connues** ;
+- mettre en place et faire vivre le **SKMS** (*Service Knowledge Management System*) ;
+- gérer l'information ;
+- s'assurer de la **bonne utilisation** de la base.
+
+**Gérer l'information :**
+
+1. identifier les **exigences**, contraintes et spécifications des données ;
+2. définir une **architecture** pour les supporter ;
+3. choisir les **outils** adaptés ;
+4. écrire les **procédures** qui font vivre ces données ;
+5. faire un **état des lieux** précis de la gestion de la connaissance, et en comprendre les spécificités pour bâtir une solution adaptée ;
+6. **évaluer la performance** des bases et proposer des améliorations.
+
+**Bien utiliser la base :**
+
+- vérifier que ce qu'on a mis en place **sert vraiment** et que les collaborateurs **l'utilisent** ;
+- comprendre **qui partage** et **qui capitalise** la connaissance de l'entreprise ;
+- 📌 **l'important n'est pas une base qui contient beaucoup d'informations, mais une base qui est utilisée** ;
+- gérer la **promotion**, l'**information** et la **formation** sur les bases.
+
 ## 📝 Fiche de révision
 
 | Notion | À retenir |
@@ -122,6 +325,10 @@ But : donner **la bonne information**, au **bon niveau de détail**, à la **bon
 - Le **CAB** évalue les changements **normaux** ; l'**ECAB** autorise les **urgents** ; les **standards** sont **pré-approuvés**.
 - Un **contrat** ou une **documentation** peuvent être des **CI**.
 - Après un changement, on **met à jour la CMDB**, sinon l'inventaire devient faux.
+- Le **CAB** est **consultatif** : il **évalue et donne un avis** · l'**ECAB** **autorise** l'urgence.
+- **CMDB** = la base · **CMS** = les outils qui **fédèrent plusieurs CMDB** · **DML** = le coffre des **logiciels et licences**.
+- L'**évaluation des changements** est **indépendante** de la gestion des changements.
+- Priorité **5** (très faible) = changement **standard / planifié** ; priorités **1-2** = **urgent**.
 
 ### ✏️ Entraîne-toi (clique pour voir la correction)
 
@@ -130,6 +337,12 @@ But : donner **la bonne information**, au **bon niveau de détail**, à la **bon
 
 ??? question "2. Une faille critique est exploitée sur le pare-feu ce matin. Le correctif doit passer avant ce soir. Qui autorise ?"
     C'est un changement **urgent** : il est autorisé par l'**ECAB**. On fera ensuite une **PIR** et on mettra à jour la **CMDB**.
+
+??? question "3. Une RFC demande de remplacer le serveur de fichiers. Impact moyen, urgence faible. Quelle priorité, et quelle priorité de changement ?"
+    Impact **moyen** + urgence **faible** → code **4** (faible, « Basse » dans GLPI) → changement **normal** : il passe par le **CAB**.
+
+??? question "4. Rédige les 7 R de la RFC « installer un antivirus sur les 50 postes de la compta »."
+    **Raised** : le responsable sécurité · **Reason** : postes non protégés · **Return** : moins d'infections, conformité · **Risks** : ralentissements, conflit avec un logiciel métier · **Resources** : licences, 1 technicien, 2 jours · **Responsible** : le chef de projet DSI · **Relationship** : lien avec la migration Windows prévue le mois suivant.
 
 ## 🧠 Quiz — entraîne-toi
 
@@ -224,6 +437,94 @@ But : donner **la bonne information**, au **bon niveau de détail**, à la **bon
     ],
     "correctIndex": 1,
     "explanation": "Post Implementation Review : le bilan après la mise en production d'un changement."
+  },
+  {
+    "question": "Impact élevé et urgence faible : quel code de priorité ?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sur la grille du support : impact élevé (ligne 1) + urgence faible (colonne 3) − 1 = 3, priorité moyenne, changement normal."
+  },
+  {
+    "question": "Qui peut émettre une demande de changement ?",
+    "options": [
+      "Seulement le DSI",
+      "Tous les clients, sans garantie qu'elle soit acceptée",
+      "Seulement le CAB",
+      "Seulement les techniciens de niveau 3"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tous les clients sont habilités à émettre une demande, qui doit être formalisée par une RFC, mais elle peut être refusée."
+  },
+  {
+    "question": "Quel outil fédère les données de plusieurs CMDB ?",
+    "options": [
+      "La DML",
+      "Le CMS (Configuration Management System)",
+      "La KEDB",
+      "Le CAB"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le CMS est un ensemble d'outils qui prend les données de plusieurs CMDB pour former une CMDB fédérée."
+  },
+  {
+    "question": "Où sont stockés les médias, documentations et clés de licence des logiciels de référence ?",
+    "options": [
+      "Dans la DML (Definitive Media Library)",
+      "Dans la KEDB",
+      "Dans le SLA",
+      "Dans la PIR"
+    ],
+    "correctIndex": 0,
+    "explanation": "La DML est le lieu de stockage sécurisé des CI logiciels."
+  },
+  {
+    "question": "Quel mode de déploiement le support conseille-t-il fortement ?",
+    "options": [
+      "Manuel",
+      "Automatique",
+      "Big bang",
+      "Aucun"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le déploiement automatique (sans l'aide du personnel de la DSI) est fortement conseillé."
+  },
+  {
+    "question": "Quels procès-verbaux produit le processus « validation et tests » ?",
+    "options": [
+      "Des PV de recette : fonctionnelle, performance, exploitabilité, service régulier",
+      "Des factures",
+      "Des SLA",
+      "Des tickets d'incident"
+    ],
+    "correctIndex": 0,
+    "explanation": "La validation et les tests garantissent le bon fonctionnement et produisent les procès-verbaux de recette."
+  },
+  {
+    "question": "Selon le support, qu'est-ce qui compte le plus pour une base de connaissances ?",
+    "options": [
+      "Qu'elle contienne beaucoup d'articles",
+      "Qu'elle soit utilisée",
+      "Qu'elle soit en anglais",
+      "Qu'elle soit réservée aux N3"
+    ],
+    "correctIndex": 1,
+    "explanation": "L'important n'est pas une base qui contient beaucoup d'informations, mais une base qui est utilisée."
+  },
+  {
+    "question": "Lequel de ces éléments peut être un CI ?",
+    "options": [
+      "Une procédure d'exploitation",
+      "Un utilisateur en colère",
+      "Un appel téléphonique",
+      "Une réunion"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le support cite matériels, logiciels, réseau, téléphonie, contrats, infrastructure, ressources utilisateurs, éléments environnementaux, documentations et procédures d'exploitation."
   },
   {
     "question": "Which board approves emergency changes?",

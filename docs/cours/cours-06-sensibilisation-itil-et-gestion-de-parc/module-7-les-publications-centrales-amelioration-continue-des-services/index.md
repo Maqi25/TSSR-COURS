@@ -69,6 +69,23 @@ Analyser les **tendances**, mener des **enquêtes de satisfaction** et des **aud
 | **Check** | Mesurer | Taux de résolution en N1 le mois suivant |
 | **Act** | Corriger, généraliser | Ajouter les articles manquants, former l'équipe |
 
+### 5. 📚 Le détail du support ENI : la cale sous la roue
+
+Dans le schéma du support, la roue de Deming **monte une pente** : chaque tour fait progresser la qualité. Sous la roue, il y a une **cale**.
+
+```mermaid
+flowchart LR
+    R["🔄 Roue PDCA<br/>(un tour = une amélioration)"] -->|"monte la pente"| Q["📈 Qualité plus élevée"]
+    CALE["🧱 Cale = système qualité<br/>procédures, standards,<br/>documentation, base de connaissances"] -.->|"empêche de redescendre"| R
+```
+
+- La **cale** représente le **système qualité** : ce que l'on a **standardisé** à l'étape **Act** (procédures écrites, modèles, articles de la base de connaissances, formations).
+- Son rôle : **empêcher la roue de reculer**. Sans elle, l'amélioration se perd dès que la personne qui l'a portée change de poste.
+- 👉 Au support, c'est concret : une solution trouvée une fois et **non documentée** sera recherchée de nouveau la prochaine fois. Écrire l'article dans GLPI, c'est **poser la cale**.
+
+!!! tip "À retenir"
+    **Roue** = l'amélioration qui avance · **pente** = la qualité qui monte · **cale** = le système qualité qui **garde l'acquis**.
+
 ## 📝 Fiche de révision
 
 | Notion | À retenir |
@@ -84,6 +101,8 @@ Analyser les **tendances**, mener des **enquêtes de satisfaction** et des **aud
 
 - **KPI** = un **chiffre** · **CSF** = un **objectif qualitatif** à atteindre.
 - On ne montre **pas** les métriques **techniques** au client : il veut savoir si **son service** marche.
+- La **cale** sous la roue n'est pas un frein à l'amélioration : c'est le **système qualité** qui empêche de **revenir en arrière**.
+- Le PDCA **ne s'arrête jamais** : après **Act**, on repart sur un nouveau **Plan**.
 
 ### ✏️ Entraîne-toi (clique pour voir la correction)
 
@@ -150,6 +169,28 @@ Analyser les **tendances**, mener des **enquêtes de satisfaction** et des **aud
     ],
     "correctIndex": 0,
     "explanation": "Elle compare les résultats aux engagements pris avec le client (SLA), en interne (OLA) et avec les prestataires (UC)."
+  },
+  {
+    "question": "Sur le schéma de la roue de Deming, que représente la cale placée sous la roue ?",
+    "options": [
+      "Le budget de la DSI",
+      "Le système qualité, qui empêche la roue de reculer",
+      "Le CAB, qui bloque les changements",
+      "Les incidents qui freinent l'amélioration"
+    ],
+    "correctIndex": 1,
+    "explanation": "La cale = procédures, standards, documentation : ce qui a été standardisé à l'étape Act garde l'acquis."
+  },
+  {
+    "question": "Un technicien trouve la solution d'une panne récurrente et rédige un article dans la base de connaissances. Dans l'image de la roue, que fait-il ?",
+    "options": [
+      "Il fait tourner la roue à l'envers",
+      "Il pose la cale : l'amélioration ne sera pas perdue",
+      "Il saute l'étape Check",
+      "Il ouvre un changement d'urgence"
+    ],
+    "correctIndex": 1,
+    "explanation": "Documenter, c'est standardiser (Act) : la solution reste disponible même si le technicien part."
   },
   {
     "question": "In the Deming cycle, what comes after Check?",

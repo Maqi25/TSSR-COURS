@@ -84,6 +84,76 @@ Inventaire **matériel** (vue détaillée, connexions), **composants** internes,
 - **Modification massive** : on cherche, on coche les résultats, on applique **la même action** à tous (changer le lieu, le statut, l'utilisateur…).
 - **Fiche d'un élément** : tous ses onglets (composants, logiciels, réseau, historique, tickets liés…).
 
+### 6. 📚 Le détail du support ENI
+
+**Les 10 fonctionnalités de gestion de parc** citées par le support :
+
+| | |
+|---|---|
+| Inventaire **matériel** | **Composants internes** |
+| **Vue détaillée**, connexions… | Composants et **cartographie réseau** |
+| **Historique** sur les éléments | **Cycle de vie** des matériels |
+| **Systèmes d'exploitation** | **Réservation** de matériel |
+| Informations **administratives et financières** | **Logiciels et licences** |
+
+**Les interfaces, précisions :**
+
+- **Simplifiée** : l'interface **la plus restrictive**, pour les **utilisateurs finaux** (créer un ticket, suivre ses tickets, réservations, FAQ).
+- **Standard** : l'**interface principale**. Tous les modules selon **les droits de chacun**. Elle sert aux tâches des **techniciens**, à l'**administration** et à la **configuration**. Elle a **3 vues de travail** : **personnelle**, **groupe** et **globale**.
+
+**La recherche rapide** (champ « Rechercher » en haut à droite) :
+
+- ne cherche **que sur les champs affichés** ;
+- s'étend aux **champs affichés par défaut de tous les éléments d'inventaire** (ordinateurs, imprimantes, logiciels… en même temps) ;
+- accepte `^`, `$`, `NULL` et `^…$`, comme la recherche avancée.
+
+**Le menu Parc :**
+
+- affiche **les ordinateurs par défaut** ;
+- **🔧 clé** : choisir les **colonnes affichées** ;
+- **💾 disquette** : **exporter** (ex. « page courante en PDF paysage », CSV…) ;
+- choisir le **nombre d'éléments par page** (20 par défaut), **naviguer** entre les pages ;
+- **🗑️ interrupteur** : afficher la **corbeille**.
+
+**La recherche multicritère : l'exemple du support**
+
+```
+        Fabricant  est   Dell
+ET      Lieu       sous  … > RENNES > BAT1 > SERVICE-INFO
+ET      Statut     est   Déployé
+ET  ┌─ Téléphone : Modèle  est  7811     ← critère global (sur un autre type d'objet)
+```
+
+👉 « Les ordinateurs **Dell**, **déployés**, situés **dans** le service informatique du bâtiment 1 de Rennes (ou un de ses sous-lieux, grâce à **sous**), **et** qui ont un **téléphone** de modèle 7811. »
+
+- Opérateurs logiques : **ET / OU / ET PAS / OU PAS**.
+- Critères selon le champ : *contient, est, n'est pas, **sous**, **pas sous**, avant, après…*
+- **Critères globaux** : on peut ajouter un critère sur **un autre type d'élément** lié (ici, le téléphone).
+
+**La recherche sauvegardée :**
+
+- se crée avec l'**étoile ☆** à côté de « Rechercher » ;
+- on lui donne : un **nom**, une **visibilité** (privée ou publique), une **entité** de rattachement **avec ou sans récursivité** (sous-entités), un **comptage** (auto…) ;
+- on la retrouve avec l'**étoile ★** du menu (« Recherches sauvegardées »).
+
+**La modification massive** s'utilise **avec la recherche avancée**, en général sur **tous les éléments retournés**. Les actions du support :
+
+- **Modifier** ;
+- **activer les informations financières et administratives** ;
+- **mettre à la corbeille** ;
+- ajouter ou supprimer **un document** ;
+- ajouter ou supprimer **un contrat** ;
+- **déverrouiller** les objets ;
+- ajouter à la **liste de transfert** (vers une autre entité).
+
+**La fiche d'un élément :**
+
+- s'ouvre **en cliquant** sur l'élément et contient **toutes ses informations** ;
+- a un **menu de navigation vertical à gauche** (Systèmes d'exploitation, Composants, Volumes, Logiciels, Connexions, Ports réseau, Gestion, Contrat, Documents, Virtualisation…) ;
+- certains onglets sont **communs à tous les éléments** (Historique, Documents…) ;
+- l'onglet **« Tous »** affiche **tous les onglets sur la même page** ;
+- les flèches **« 1/20 > »** permettent de passer **d'une fiche à la suivante** dans les résultats de la page.
+
 ## 📝 Fiche de révision
 
 | Notion | À retenir |
@@ -101,6 +171,9 @@ Inventaire **matériel** (vue détaillée, connexions), **composants** internes,
 - La recherche **rapide** ne porte que sur les champs **affichés**.
 - `^PC$` cherche **exactement** « PC », pas « PC-01 ».
 - Une modification massive s'applique à **tous** les résultats : vérifie la recherche avant.
+- **Est** = exactement ce lieu · **sous** = ce lieu **et tous ses sous-lieux**.
+- `<6` sur une date compte en **mois**, pas en jours.
+- La vue **globale** de l'interface standard n'est visible que si tes **droits** le permettent.
 
 ### ✏️ Entraîne-toi (clique pour voir la correction)
 
@@ -181,6 +254,61 @@ Inventaire **matériel** (vue détaillée, connexions), **composants** internes,
     ],
     "correctIndex": 1,
     "explanation": "GLPI est un logiciel 100 % libre, sous licence GPL."
+  },
+  {
+    "question": "Quelles sont les 3 vues de travail de l'interface standard ?",
+    "options": [
+      "Personnelle, groupe et globale",
+      "Utilisateur, technicien et admin",
+      "Jour, semaine et mois",
+      "Parc, assistance et outils"
+    ],
+    "correctIndex": 0,
+    "explanation": "L'interface standard propose une vue personnelle, une vue groupe et une vue globale."
+  },
+  {
+    "question": "Dans une recherche, quelle différence entre « Lieu est Rennes » et « Lieu sous Rennes » ?",
+    "options": [
+      "Aucune",
+      "« sous » inclut aussi tous les sous-lieux de Rennes",
+      "« sous » exclut Rennes",
+      "« est » inclut les sous-lieux"
+    ],
+    "correctIndex": 1,
+    "explanation": "« sous » parcourt l'arborescence : Rennes, ses bâtiments, ses services…"
+  },
+  {
+    "question": "Quel menu GLPI affiche par défaut la liste des ordinateurs ?",
+    "options": [
+      "Assistance",
+      "Parc",
+      "Outils",
+      "Configuration"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le menu Parc affiche par défaut les ordinateurs, avec colonnes personnalisables, export et corbeille."
+  },
+  {
+    "question": "Lors de la création d'une recherche sauvegardée, que précise-t-on ?",
+    "options": [
+      "Un nom, une visibilité, une entité (avec ou sans récursivité) et un comptage",
+      "Seulement un mot de passe",
+      "Le SLA du ticket",
+      "La couleur de l'étoile"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ce sont les 4 réglages d'une recherche sauvegardée dans le support."
+  },
+  {
+    "question": "Quelle action de modification massive permet d'envoyer des éléments vers une autre entité ?",
+    "options": [
+      "Mettre à la corbeille",
+      "Ajouter à la liste de transfert",
+      "Déverrouiller les objets",
+      "Ajouter un document"
+    ],
+    "correctIndex": 1,
+    "explanation": "La liste de transfert sert à déplacer des éléments d'une entité à une autre."
   },
   {
     "question": "In GLPI's advanced search, which character matches the end of a field?",
