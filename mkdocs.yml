@@ -49,7 +49,7 @@ theme:
     - toc.follow
 
 extra_css:
-  - stylesheets/extra.css
+  - stylesheets/extra.css?v=20261207-1
   - stylesheets/animations.css?v=20261108-1
   - stylesheets/home.css?v=20261124-1
   - stylesheets/theme.css
@@ -78,7 +78,7 @@ extra_javascript:
   - javascripts/quiz-cours.js?v=20261126-1
   - javascripts/animations.js
   - javascripts/home.js?v=20261127-1
-  - javascripts/calculatrice-ip.js
+  - javascripts/calculatrice-ip.js?v=20261207-1
   - javascripts/bonhomme.js
   - javascripts/retro.js?v=20261105-4
   - javascripts/tableaux-mobile.js?v=20261108-1

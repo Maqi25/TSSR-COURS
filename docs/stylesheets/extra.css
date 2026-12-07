@@ -604,6 +604,23 @@
 .md-typeset .tssr-calc dd { margin: 0; font-family: var(--md-code-font-family); }
 .md-typeset .tssr-calc-error { color: #c62828; margin: 0.6rem 0 0; }
 
+/* Explication pas à pas du broadcast (sous les résultats) */
+.md-typeset .tssr-calc-steps {
+  margin: 0.9rem 0 0;
+  padding: 0.5rem 0.8rem;
+  border-radius: 10px;
+  border: 1px dashed var(--md-default-fg-color--lighter);
+  background: var(--md-default-bg-color);
+}
+.md-typeset .tssr-calc-steps summary { cursor: pointer; font-weight: 700; }
+.md-typeset .tssr-calc-steps ol { margin: 0.5rem 0 0.4rem 1.2rem; }
+.md-typeset .tssr-calc-steps li { margin: 0.25rem 0; }
+.md-typeset .tssr-calc-steps p { margin: 0.4rem 0; }
+.md-typeset .tssr-calc-verif code { white-space: nowrap; }
+.md-typeset .tssr-calc-steps .is-net  { color: var(--ip-net); font-weight: 700; }
+.md-typeset .tssr-calc-steps .is-host { color: var(--ip-host); }
+.md-typeset .tssr-calc-sep { opacity: 0.5; padding: 0 1px; }
+
 /* Barre "emprunt de bits" (.tssr-borrow) : réseau | sous-réseau | hôte,
    largeur proportionnelle au nombre de bits (--bits). */
 .md-typeset .tssr-borrow {

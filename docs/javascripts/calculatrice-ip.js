@@ -136,6 +136,85 @@ window.TSSRCalcIP = (function () {
     ];
   }
 
+  // Les bits d'un octet, séparés en réseau | hôte (nNet = nb de bits réseau)
+  function octetBits(v, nNet) {
+    var b = v.toString(2).padStart(8, "0");
+    return '<span class="is-net">' + b.slice(0, nNet) + '</span><span class="tssr-calc-sep">|</span>' +
+      '<span class="is-host">' + b.slice(nNet) + "</span>";
+  }
+
+  // Explication pas à pas : comment on trouve le broadcast pour CETTE adresse
+  function broadcastSteps(parsed) {
+    var cidr = parsed.cidr;
+    var mask = cidrToMask(cidr);
+    var network = (parsed.ip & mask) >>> 0;
+    var broadcast = (network | ~mask) >>> 0;
+
+    if (cidr === 32) {
+      return "<p>/32 : aucun bit d'hôte, l'adresse désigne une seule machine. " +
+        "Il n'y a pas de broadcast à calculer.</p>";
+    }
+    if (cidr === 0) {
+      return "<p>/0 : les 32 bits sont des bits d'hôte, tous passés à 1 : <code>255.255.255.255</code>.</p>";
+    }
+
+    var ipO = intToIp(parsed.ip).split(".").map(Number);
+    var maskO = intToIp(mask).split(".").map(Number);
+    var netO = intToIp(network).split(".").map(Number);
+    var bcO = intToIp(broadcast).split(".").map(Number);
+    var k = Math.floor((cidr - 1) / 8);        // octet où se trouve la coupure (0 à 3)
+    var rang = (k + 1) + (k === 0 ? "ᵉʳ" : "ᵉ");
+    var pas = 256 - maskO[k];
+    var nNet = cidr - 8 * k;                    // bits réseau dans cet octet (1 à 8)
+
+    // Les octets écrits en clair, celui de la coupure en gras
+    function ecrire(o, fin) {
+      return o.map(function (v, i) {
+        if (i === k) return "<b>" + v + "</b>";
+        if (i > k && fin !== undefined) return "<b>" + fin + "</b>";
+        return v;
+      }).join(".");
+    }
+
+    var avant = k === 0 ? "" :
+      "<li><b>Octets avant la coupure</b> (" + ipO.slice(0, k).join(".") +
+      ") : masque à 255, on les recopie tels quels.</li>";
+    var apres = k === 3 ? "" :
+      "<li><b>Octets après la coupure</b> : ce sont des bits d'hôte, au broadcast ils passent tous à 1 → <b>255</b>.</li>";
+
+    var etape2;
+    if (pas === 1) {
+      etape2 = "<li><b>" + rang + " octet</b> : masque 255, le pas vaut 1. La coupure tombe pile à la fin de l'octet : " +
+        "on le recopie (" + ipO[k] + ").</li>";
+    } else {
+      var q = Math.floor(ipO[k] / pas);
+      etape2 =
+        "<li><b>Pas</b> : 256 − " + maskO[k] + " = <b>" + pas + "</b> (sur le " + rang + " octet). " +
+        "Les réseaux vont de " + pas + " en " + pas + " : 0, " + pas + ", " + (2 * pas) +
+        (3 * pas < 256 ? ", " + (3 * pas) : "") + "…</li>" +
+        "<li><b>Réseau</b> : on cherche le multiple de " + pas + " juste en dessous de " + ipO[k] + " → " +
+        ipO[k] + " ÷ " + pas + " = " + q + " (on garde la partie entière) → " + q + " × " + pas +
+        " = <b>" + netO[k] + "</b>.</li>" +
+        "<li><b>Broadcast</b> = réseau suivant − 1 → " + netO[k] + " + " + pas + " − 1 = <b>" + bcO[k] + "</b>." +
+        (netO[k] + pas === 256 ? " (C'est le dernier bloc de l'octet, il finit à 255.)" : "") + "</li>";
+    }
+
+    // Coupure pile en fin d'octet (/8, /16, /24) : on vérifie sur l'octet suivant,
+    // qui est entièrement en bits d'hôte
+    var kv = k, nv = nNet;
+    if (nNet === 8 && k < 3) { kv = k + 1; nv = 0; }
+    var rangV = (kv + 1) + (kv === 0 ? "ᵉʳ" : "ᵉ");
+    var verif =
+      '<p class="tssr-calc-verif"><b>Vérif en binaire</b> (' + rangV + " octet, " + nv + " bit" + (nv > 1 ? "s" : "") +
+      " réseau | " + (8 - nv) + " bit" + (8 - nv > 1 ? "s" : "") + " hôte) : on garde la partie réseau et on met " +
+      "<b>tous les bits d'hôte à 1</b>.<br><code>" +
+      octetBits(ipO[kv], nv) + " (" + ipO[kv] + ") → " + octetBits(bcO[kv], nv) + " (" + bcO[kv] + ")</code></p>";
+
+    return "<ol>" + avant + etape2 + apres + "</ol>" +
+      "<p><b>Résultat</b> : réseau " + ecrire(netO, 0) + " → broadcast <code>" + intToIp(broadcast) + "</code>" +
+      " (le réseau suivant commence juste après).</p>" + verif;
+  }
+
   function toSup(n) {
     var sup = "⁰¹²³⁴⁵⁶⁷⁸⁹";
     return String(n).split("").map(function (d) { return sup[d]; }).join("");
@@ -153,10 +232,17 @@ window.TSSRCalcIP = (function () {
       return "<dt>" + row[0] + "</dt><dd>" + row[1] + "</dd>";
     }).join("");
 
+    // On garde l'explication ouverte ou fermée d'une frappe à l'autre
+    var old = out.querySelector(".tssr-calc-steps");
+    var ouvert = old ? old.open : true;
+
     out.innerHTML =
       '<div class="tssr-calc-bin"><small>En binaire (réseau | hôte)</small><code>' +
       binaryHtml(parsed.ip, parsed.cidr) + "</code></div>" +
-      "<dl>" + rows + "</dl>";
+      "<dl>" + rows + "</dl>" +
+      '<details class="tssr-calc-steps"' + (ouvert ? " open" : "") + ">" +
+      "<summary>🔎 Comment on trouve le broadcast, étape par étape</summary>" +
+      broadcastSteps(parsed) + "</details>";
   }
 
   function init(root) {
