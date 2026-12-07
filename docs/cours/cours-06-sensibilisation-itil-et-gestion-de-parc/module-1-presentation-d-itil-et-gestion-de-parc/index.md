@@ -21,7 +21,7 @@ flowchart TD
     A["Fin des années 80<br/>Le gouvernement britannique recense<br/>les meilleures pratiques → 42 livres"] --> B["1991<br/>Forum d'utilisateurs<br/>→ l'itSMF"]
     B --> C["2004 · ITIL v2<br/>9 livres · sécurité, SLA<br/>la DSI fournit des SERVICES"]
     C --> D["2007 · ITIL v3<br/>5 livres · cycle de vie des services"]
-    D --> E["ITIL 4<br/>dépoussiérage de la v3<br/>Agile, Lean, Cloud"]
+    D --> E["Janvier 2020 · ITIL 4<br/>dépoussiérage de la v3<br/>Agile, Lean, Cloud"]
 ```
 
 **② ITIL et les normes**
@@ -38,7 +38,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     O["OGC<br/>propriétaire du référentiel"] --> AX["Axelos (2014)<br/>gère ITIL"]
-    AX --> CE["Organismes de certification<br/>EXIN, APMG…"]
+    AX --> CE["Organismes de certification<br/>APM Group, EXIN, ISEB…"]
     U["itSMF<br/>association d'utilisateurs"]
     F["Formateurs et consultants<br/>certifiés"]
 ```
@@ -51,16 +51,17 @@ flowchart LR
 - Des **bonnes pratiques** pour un système d'information **efficace** (il atteint ses objectifs) et **efficient** (sans gaspiller de ressources).
 - Il apporte : les **bonnes pratiques** de gestion des services, un **langage commun** et un **cadre de travail**.
 - L'idée clé de la v3 : passer d'une informatique gérée **en projets** à une informatique gérée **en services**, tournée vers le client.
+- Aujourd'hui, ITIL est **le référentiel international** de gestion des services informatiques.
 
 ### 2. L'historique
 
 | Date | Étape | Ce qui change |
 |---|---|---|
-| Fin des années 80 | Étude du gouvernement britannique | 42 livres : l'informatique **fournit des moyens** |
-| 1991 | Création du forum d'utilisateurs | Devient l'**itSMF** |
+| Fin des années 80 | Étude nationale du gouvernement britannique sur les pratiques de son administration | On garde les meilleures pour **homogénéiser** le traitement des informations → 42 livres baptisés « ITIL » · l'informatique **fournit des moyens** |
+| 1991 | Création d'un forum où les utilisateurs d'ITIL échangent idées et expériences | Devient l'**itSMF** |
 | 2004 | **ITIL v2** (9 livres) | Processus de **sécurité**, **SLA** · l'informatique **fournit des services** |
-| 2007 | **ITIL v3** (5 livres) | Le **cycle de vie des services** (module 2) |
-| ITIL 4 | 4ᵉ génération | Pas une nouvelle version : un **dépoussiérage** de la v3 avec l'**Agile**, le **Lean** et le **Cloud** |
+| 2007 | **ITIL v3** (5 livres) | Le **cycle de vie des services** (module 2) : *Service Strategy*, *Service Design*, *Service Transition*, *Service Operation*, *Continual Service Improvement* |
+| Janvier 2020 · **ITIL 4** | 4ᵉ génération industrielle | Pas une nouvelle version : un **dépoussiérage** de la v3 avec l'**Agile**, le **Lean** et le **Cloud** |
 
 💡 ITIL appartient aujourd'hui à **PeopleCert**, qui a racheté Axelos en 2021 : c'est elle qui délivre les certifications ITIL 4.
 
@@ -69,7 +70,7 @@ flowchart LR
 | Norme | Pour qui ? | Lien avec ITIL |
 |---|---|---|
 | **ISO 9001** | Tous les secteurs | Système de gestion de la **qualité** par les processus |
-| **ISO 20000** | L'informatique | **13 processus** de gestion des services, tous décrits dans ITIL |
+| **ISO 20000** | L'informatique | **13 processus** de gestion des services, tous décrits dans ITIL · certification facilitée si l'on a déjà **ISO 9001** et **ITIL v2 minimum** |
 
 📌 ITIL **n'est pas une norme** : on ne « certifie » pas une entreprise ITIL. On certifie des **personnes** (ITIL Foundation…) et des **entreprises ISO 20000**.
 
@@ -77,9 +78,9 @@ flowchart LR
 
 | Acteur | Rôle |
 |---|---|
-| **OGC** (*Office of Government Commerce*) | Office public britannique, **propriétaire** du référentiel |
-| **Axelos** | Société créée en 2014 pour **gérer ITIL** |
-| **Organismes de certification** | Font passer les examens (EXIN, APMG…) |
+| **OGC** (*Office of Government Commerce*) | Office public britannique du commerce, **propriétaire** du référentiel : il **initialise et contrôle les publications** |
+| **Axelos** | Société créée en 2014 **par l'OGC** pour **gérer ITIL** |
+| **Organismes de certification** | Gèrent les certifications et les examens, et **définissent un langage commun** : APM Group, EXIN, ISEB, Loyalist College, Dansk IT, DF Certifiering |
 | **itSMF** | Association d'**utilisateurs** qui partagent leurs expériences |
 | **Formateurs et consultants** | Accrédités, certifiés ITIL |
 
@@ -94,6 +95,8 @@ flowchart LR
 | **ITIL 4** | Dépoussiérage de la v3 : Agile, Lean, Cloud |
 | **ISO 20000** | Norme des services informatiques, 13 processus |
 | **itSMF** | Association des utilisateurs d'ITIL |
+| **Fin des années 80** | 42 livres · l'informatique fournit des **moyens** |
+| **OGC** | Propriétaire d'ITIL · **Axelos** (2014) le gère |
 
 ### ⚠️ Les pièges
 
@@ -191,6 +194,39 @@ flowchart LR
     ],
     "correctIndex": 0,
     "explanation": "ITIL v2 (9 livres) ajoute la sécurité et les SLA : la DSI devient un fournisseur de services."
+  },
+  {
+    "question": "À la fin des années 80, pourquoi le gouvernement britannique crée-t-il ITIL ?",
+    "options": [
+      "Pour vendre un logiciel de tickets",
+      "Pour homogénéiser le traitement des informations en gardant les meilleures pratiques",
+      "Pour créer une norme ISO obligatoire",
+      "Pour remplacer les techniciens par des processus automatiques"
+    ],
+    "correctIndex": 1,
+    "explanation": "Une étude nationale recense les pratiques de l'administration et garde les meilleures, pour homogénéiser le traitement des informations : 42 livres baptisés ITIL."
+  },
+  {
+    "question": "Quel acteur initialise et contrôle les publications d'ITIL, dont il est propriétaire ?",
+    "options": [
+      "L'itSMF",
+      "EXIN",
+      "L'OGC (Office of Government Commerce)",
+      "L'ISO"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'OGC, office public britannique du commerce, est propriétaire du référentiel. Il a créé Axelos en 2014 pour gérer ITIL."
+  },
+  {
+    "question": "Qu'est-ce qui facilite la certification ISO 20000 d'une entreprise ?",
+    "options": [
+      "Avoir ISO 9001 et appliquer ITIL v2 minimum",
+      "Avoir un serveur GLPI",
+      "Avoir des techniciens certifiés EXIN uniquement",
+      "Rien : elle est automatique"
+    ],
+    "correctIndex": 0,
+    "explanation": "Selon le support de cours, la certification ISO 20000 est facilitée si l'on possède ISO 9001 et ITIL v2 minimum."
   },
   {
     "question": "Which statement about ITIL is correct?",
