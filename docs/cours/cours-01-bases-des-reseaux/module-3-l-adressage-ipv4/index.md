@@ -97,6 +97,83 @@ Adresse   :    192    .   168    .    1     .    10
 Binaire   :  11000000 . 10101000 . 00000001 . 00001010
 ```
 
+
+### 1 bis. 🔢 Récap : binaire · décimal · hexadécimal · octal
+
+Les 4 façons d'écrire **le même nombre**. En IPv4 on écrit en **décimal**, la machine calcule en **binaire** ; l'**hexa** sert pour les adresses **MAC** et **IPv6**, l'**octal** pour les **droits Linux** (`chmod 755`). Les conversions pas à pas sont dans le [module 2 : Les unités informatiques](../module-2-les-unites-informatiques/index.md).
+
+| Base | Nom | Chiffres utilisés | 1 chiffre = | Exemple (77) |
+|---|---|---|---|---|
+| 2 | **Binaire** | 0 · 1 | 1 bit | `01001101` |
+| 10 | **Décimal** | 0 → 9 | — | `77` |
+| 16 | **Hexadécimal** | 0 → 9 puis **A**=10 · **B**=11 · **C**=12 · **D**=13 · **E**=14 · **F**=15 | **4 bits** | `4D` |
+| 8 | **Octal** | 0 → 7 | **3 bits** | `115` |
+
+**La table de 0 à 15 (à connaître par cœur : c'est elle qui fait le lien)**
+
+| Décimal | Binaire (4 bits) | Hexa | Octal |
+|---|---|---|---|
+| **0** | `0000` | `0` | `0` |
+| **1** | `0001` | `1` | `1` |
+| **2** | `0010` | `2` | `2` |
+| **3** | `0011` | `3` | `3` |
+| **4** | `0100` | `4` | `4` |
+| **5** | `0101` | `5` | `5` |
+| **6** | `0110` | `6` | `6` |
+| **7** | `0111` | `7` | `7` |
+| **8** | `1000` | `8` | `10` |
+| **9** | `1001` | `9` | `11` |
+| **10** | `1010` | `A` | `12` |
+| **11** | `1011` | `B` | `13` |
+| **12** | `1100` | `C` | `14` |
+| **13** | `1101` | `D` | `15` |
+| **14** | `1110` | `E` | `16` |
+| **15** | `1111` | `F` | `17` |
+
+**🔗 Le lien entre les bases : on regroupe les bits**
+
+L'hexa et l'octal ne sont que du **binaire écrit en plus court** : pas besoin de passer par le décimal.
+
+- **Hexa = paquets de 4 bits** (2⁴ = 16), en partant de la **droite** : chaque paquet devient 1 chiffre grâce à la table ci-dessus.
+- **Octal = paquets de 3 bits** (2³ = 8), en partant de la **droite**, en complétant à gauche avec des 0.
+
+```text
+77 en binaire          = 01001101
+
+Hexa  (paquets de 4)   = 0100 | 1101
+                           4   |   D       → 4D
+
+Octal (paquets de 3)   = 001 | 001 | 101      (on ajoute un 0 à gauche : 9 bits)
+                          1  |  1  |  5     → 115
+```
+
+Un **octet** (8 bits) = **2 chiffres hexa** exactement : de `00` (0) à `FF` (255). C'est pour ça que les adresses MAC s'écrivent en paires : `00:1A:2B:3C:4D:5E` = 6 octets.
+
+**Les valeurs d'un octet de masque dans les 4 bases**
+
+| Bits à 1 dans l'octet | Décimal | Binaire | Hexa | Octal |
+|---|---|---|---|---|
+| 0 | **0** | `00000000` | `00` | `0` |
+| 1 | **128** | `10000000` | `80` | `200` |
+| 2 | **192** | `11000000` | `C0` | `300` |
+| 3 | **224** | `11100000` | `E0` | `340` |
+| 4 | **240** | `11110000` | `F0` | `360` |
+| 5 | **248** | `11111000` | `F8` | `370` |
+| 6 | **252** | `11111100` | `FC` | `374` |
+| 7 | **254** | `11111110` | `FE` | `376` |
+| 8 | **255** | `11111111` | `FF` | `377` |
+
+💡 Les 1 se remplissent **toujours depuis la gauche** : en hexa, un octet de masque ne peut valoir que `00 · 80 · C0 · E0 · F0 · F8 · FC · FE · FF`.
+
+**Une adresse IPv4 complète dans les 4 bases : 192.168.10.77**
+
+| Base | Écriture |
+|---|---|
+| Décimal | `192.168.10.77` |
+| Binaire | `11000000.10101000.00001010.01001101` |
+| Hexa | `C0.A8.0A.4D` (soit `0xC0A80A4D`) |
+| Octal | `300.250.12.115` |
+
 ---
 
 ### 2. Les classes (l'ancien système)
