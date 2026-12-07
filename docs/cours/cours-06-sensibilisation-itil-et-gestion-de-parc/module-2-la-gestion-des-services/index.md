@@ -22,6 +22,23 @@ flowchart LR
     G["GARANTIE<br/>disponibilité · capacité<br/>continuité · sécurité suffisantes"] --> V
 ```
 
+**①bis Le schéma « portes logiques » du support : OU pour l'utilité, ET pour la garantie**
+
+```mermaid
+flowchart LR
+    P["Améliore la performance"] --> OU{"OU"}
+    K["Supprime des contraintes"] --> OU
+    OU -->|"utile"| ET2{"ET"}
+    CA["Capacité suffisante"] --> ET1{"ET"}
+    DI["Disponibilité suffisante"] --> ET1
+    CO["Continuité suffisante"] --> ET1
+    SE["Sécurité suffisante"] --> ET1
+    ET1 -->|"utilisable"| ET2
+    ET2 --> V(("✅ Valeur créée"))
+```
+
+👉 Pour être **utile**, **une seule** des deux conditions suffit (OU). Pour être **utilisable**, il faut **les quatre** (ET). Et pour créer de la valeur, il faut **utile ET utilisable**.
+
 **② Les 5 acteurs d'un service**
 
 ```mermaid
@@ -43,6 +60,15 @@ flowchart LR
     A --> S
 ```
 
+Dans le support, l'**amélioration continue** est dessinée comme une **barre verticale reliée aux 4 étapes** : elle agit partout, pas seulement à la fin. Et une flèche **FEEDBACK** repart de l'exploitation vers la conception.
+
+| Étape | Ce qui s'y passe (support ENI) |
+|---|---|
+| **Stratégie** | Une **idée** exprimant un besoin |
+| **Conception** | **Étude**, conception et définition des besoins |
+| **Transition** | **Mise en place** du service, passage en production |
+| **Exploitation** | Le service tourne ; ses retours sont **analysés** pour l'amélioration continue |
+
 ## 📖 Cours consolidé
 
 ### 1. Projet ou service ?
@@ -55,11 +81,24 @@ flowchart LR
 
 **Un service**, c'est apporter de la **valeur** au client **sans qu'il en porte les coûts ni les risques**. Concrètement : une application installée sur une infrastructure, **avec** sa documentation, la formation des utilisateurs, le support et l'assistance.
 
+Les définitions du support, mot pour mot :
+
+- **Projet** : la capacité à **implémenter de nouvelles fonctionnalités** face à de nouveaux besoins, une nouvelle législation ou une avancée technologique.
+- **Service** : la capacité à **produire le service demandé** en respectant **3 critères** :
+    1. **aligner** les services informatiques sur les besoins des clients ;
+    2. **améliorer la qualité** des services informatiques ;
+    3. **maîtriser les coûts** de fourniture.
+- Un service est aussi un **engagement sur le résultat** : face au client, face au risque, **en assumant les risques**.
+- 📌 La phrase à retenir : **« Un service doit fournir de la valeur. »**
+- ITIL v3 fait passer la DSI de la **gestion de projet** à la **gestion de service**, **plus orientée client**.
+
 ### 2. Utilité + garantie = valeur
 
 - **Utilité** : la raison d'être du service (il améliore la performance et/ou supprime une contrainte).
 - **Garantie** : l'assurance qu'il sera là **comme promis** : heures d'ouverture, **disponibilité**, performance, **continuité**, **sécurité**.
 - Il faut **les deux** : un service utile mais toujours en panne ne vaut rien.
+- **Utilité** = la *dimension de la prestation* (le service est **utile**). Elle vient de l'amélioration des performances, **ou** du dépassement des contraintes, **ou** des deux.
+- **Garantie** = l'*utilisabilité* (le service est **utilisable**). C'est l'assurance, pour le client, que le service remplira le **niveau de qualité contractualisé** : condition, résultats, lieu, délais et moment. C'est le **niveau d'usage** dont le client et ses utilisateurs ont besoin.
 
 ### 3. Les 5 acteurs
 
@@ -71,6 +110,50 @@ flowchart LR
 | **Propriétaire du service** | Responsable d'**un** service : définition, évolutions, tableaux de bord, négociation des SLA/OLA, destinataire des **incidents majeurs** |
 | **Gestionnaire de service** | Responsable de la **démarche ITIL** dans l'entreprise, coordonne les propriétaires |
 
+Le détail du support pour chaque acteur :
+
+??? info "🏢 Le fournisseur de services informatiques (*IT Service Provider*)"
+    Entité **responsable de la mise à disposition** des services informatiques.
+
+    - **Type I · interne** : par exemple, la direction marketing d'une entreprise monte **chez elle** une équipe informatique qui gère l'informatique qu'elle utilise.
+    - **Type II · services partagés** : une direction informatique dont les clients sont les **différentes organisations de l'entreprise** (y compris elle-même).
+    - **Type III · externe** : propose ses services à **toutes les entreprises** intéressées.
+
+??? info "👔 Le client"
+    Personne ou organisation **bénéficiaire finale** d'un service, **comptable des résultats**.
+
+    - C'est le **donneur d'ordre**.
+    - Il est **autorisé à signer** un contrat (**SLA**) sur la fourniture du service.
+    - Il **exprime les besoins métiers** : il négocie le service, **valide** la solution, **paie** la solution et le service.
+    - Il est le **représentant des utilisateurs**.
+    - Il a une **relation particulière avec la DSI**.
+
+??? info "👤 L'utilisateur (collaborateur du client)"
+    Personne qui **utilise** un système informatique.
+
+    - Il utilise les services au **quotidien** pour son activité professionnelle.
+    - Il **remonte ses exigences auprès du client** (pas directement à la DSI).
+    - Il **ne paie pas** l'utilisation du service.
+    - Il contacte la DSI via le **centre de services** (*helpdesk*).
+
+??? info "📋 Le propriétaire de service (*Service Owner*, côté marketing)"
+    Entité responsable qui **suit** le service informatique.
+
+    - Responsable de la **définition** du service et de sa **mise en œuvre**.
+    - **Participe aux propositions d'amélioration**, et est responsable de la bonne mise en œuvre des améliorations **validées**.
+    - **Représente le service** auprès des clients.
+    - Participe à la négociation des **SLA** (*Service Level Agreement*) et des **OLA** (*Operational Level Agreement*).
+    - Un des destinataires des **incidents majeurs** lors des escalades.
+    - Responsable de la **vie du service** : évolution, **fin** du service, tableaux de bord.
+    - S'assure que le service **atteint ses objectifs**.
+
+??? info "🎯 Le gestionnaire de service"
+    Personne responsable de la **mise en place de la démarche ITIL** dans l'entreprise et de la vie du service.
+
+    - Il a une **position hiérarchique élevée**, pour être légitime.
+    - Il **coordonne** les propriétaires de **processus** et les propriétaires de **services**.
+    - Il travaille avec le **gestionnaire de l'amélioration continue** des services.
+
 ### 4. Processus, fonction, rôle
 
 | Notion | Définition | Exemple |
@@ -81,6 +164,55 @@ flowchart LR
 
 - On mesure un processus avec deux indicateurs : l'**efficacité** (objectif atteint ?) et l'**efficience** (sans gaspiller argent, temps, personnes ?).
 - **Les 4 fonctions ITIL** : le **centre de services**, la gestion des **opérations**, la gestion **technique**, la gestion des **applications**.
+
+**Les 2 dispositions au cœur d'ITIL.** La gestion de service couvre la **planification**, la **mise en œuvre**, l'**optimisation** de la fourniture et le **support** des services. Pour cela, ITIL s'appuie sur **2 dispositions spécialisées** : **des fonctions** et **des processus**.
+
+**Les caractéristiques d'un processus** (liste complète du support). Un processus :
+
+1. a un ou des éléments **en entrée**, définis ;
+2. a un ou des éléments **en sortie**, qui peuvent être **l'entrée d'un autre processus** ;
+3. est **mesurable** : coûts, qualité, gain de productivité, délais de production ;
+4. a un ou des **résultats attendus** ;
+5. a un ou des **clients** ;
+6. a un ou des **déclencheurs** ;
+7. définit les **rôles et responsabilités** des acteurs ;
+8. définit les **besoins en outils** et les **contrôles de gestion** ;
+9. doit être **documenté** ;
+10. doit être **contrôlé**.
+
+**La modélisation d'un processus :**
+
+```mermaid
+flowchart LR
+    F["Fournisseur<br/>données, informations,<br/>connaissances"] -->|"déclencheur"| A1["Action"]
+    A1 --> A2["Action"]
+    A2 --> Q{"Conforme ?"}
+    Q -->|"non"| A1
+    Q -->|"oui"| A3["Action"]
+    A3 --> C["Client<br/>sortie attendue :<br/>délai, résultat, qualité"]
+    C -.->|"service contrôle et qualité"| A1
+    A1 & A2 & A3 -.-> S["Suivi, pilotage et<br/>contrôles internes"]
+```
+
+**Les mesures d'un processus** (ses résultats, ses activités, ses livrables…) servent à améliorer :
+
+- son **efficacité** : les **objectifs** du processus, du service ou de l'activité sont-ils **atteints** ?
+- son **efficience** : la quantité de **ressources** attribuée (argent, personnes, temps) a-t-elle été **suffisante et bien utilisée** ?
+
+**La fonction** (définition du support) : un **groupe de personnes** (unité, équipe) qui dispose d'**outils et de ressources spécifiques** pour un certain type de travaux, et qui est **responsable de résultats spécifiques**. Elle assure une ou plusieurs activités pour un ou plusieurs processus, et elle est **responsable de ses outils** (définition et utilisation).
+
+**Fonctions × processus : l'exemple du recrutement.** Un **processus** traverse plusieurs **fonctions** (les équipes) :
+
+| Processus | Commerciaux | Ressources humaines | Informatique · niveau 1 | Niv. 2 Réseau | Niv. 2 Systèmes | Niv. 2 Serveurs |
+|---|---|---|---|---|---|---|
+| Recrutement d'une nouvelle personne | | **1** et **4** | **2** | | | **3** |
+
+1. **Accueil** par les ressources humaines.
+2. **Appel au helpdesk** (niveau 1) pour créer le nouveau compte.
+3. **Escalade** vers l'équipe « Serveurs » (niveau 2).
+4. **Retour** de l'information aux RH, qui **testent**.
+
+**Le rôle** se définit **à un instant T** : qui fait quoi **à ce moment-là**. Une même personne peut avoir plusieurs rôles.
 
 ### 5. La matrice RACI
 
@@ -94,6 +226,27 @@ Pour chaque activité, on dit qui est :
 | **I** · *Informed* | **Informé** du déroulement et du résultat | 0 ou plus |
 
 **Exemple (arrivée d'un salarié)** : les RH accueillent (R) · le centre de services crée le compte (R) · l'équipe serveurs intervient si besoin (C) · les RH testent et sont informées (I).
+
+!!! warning "Ce que dit précisément le support ENI (à retenir pour l'examen)"
+    | Lettre | Traduction du support | Détail | Combien ? |
+    |---|---|---|---|
+    | **R** · *Responsible* | **Réalise et reporte**, chargé de faire | En charge de la réalisation (il peut y en avoir **plusieurs**), **sous-traitant de A** | **Au moins 1** par action |
+    | **A** · *Accountable* | **Autorise et assume**, responsable | **Rend des comptes** sur l'avancement, **assume** la responsabilité | **1 seul** par action |
+    | **C** · *Consulted* | **Est consulté** | Fournit un **avis**, qui **doit être pris en compte** par celui qui l'a demandé | **Au moins 1** par action |
+    | **I** · *Informed* | **Est informé** | Prend connaissance de l'action, de son avancement et de son **résultat** | **Au moins 1** par action |
+
+    Le tableau plus haut indique « 0 ou plus » pour C et I : c'est l'usage courant en entreprise. **Le support ENI demande au moins 1 C et au moins 1 I par action** : à l'examen, réponds avec la règle du support.
+
+**La matrice RACI du support** (4 activités, 3 processus, 3 services) :
+
+| | Gest. processus 1 | Resp. service 1 | Gest. processus 2 | Resp. service 2 | Gest. processus 3 | Resp. service 3 |
+|---|---|---|---|---|---|---|
+| **Activité 1** | I | R | **A** | C | C | R |
+| **Activité 2** | C | I | R | C | **A** | I |
+| **Activité 3** | **A** | | C | R | I | |
+| **Activité 4** | | I | **A** | R | C | |
+
+👉 Lis-la **ligne par ligne** : chaque activité a **exactement un A**, au moins un R, au moins un C et au moins un I. Une case vide = la personne n'est pas concernée par cette activité.
 
 ## 📝 Fiche de révision
 
@@ -115,6 +268,10 @@ Pour chaque activité, on dit qui est :
 - Dans une RACI, **un seul A** par activité.
 - **Efficace** (le but est atteint) ≠ **efficient** (sans gaspiller).
 - Une **fonction** est une équipe ; un **processus** est une suite d'activités.
+- Utilité = **OU** (performance **ou** contraintes) · garantie = **ET** (capacité **et** disponibilité **et** continuité **et** sécurité).
+- L'utilisateur **remonte ses exigences au client**, pas au propriétaire du service.
+- Selon le support ENI : **au moins 1 R, 1 C et 1 I**, et **un seul A** par action.
+- Le **propriétaire de service** suit **un** service ; le **gestionnaire de service** pilote **toute la démarche ITIL** (position hiérarchique élevée).
 
 ### ✏️ Entraîne-toi (clique pour voir la correction)
 
@@ -217,6 +374,72 @@ Pour chaque activité, on dit qui est :
     ],
     "correctIndex": 1,
     "explanation": "On part du besoin (stratégie), on conçoit, on met en production (transition), on exploite, et on améliore en continu."
+  },
+  {
+    "question": "Dans le schéma de création de valeur, quelle « porte logique » relie capacité, disponibilité, continuité et sécurité ?",
+    "options": [
+      "OU : une seule suffit",
+      "ET : il les faut toutes",
+      "Aucune : elles sont facultatives",
+      "OU exclusif"
+    ],
+    "correctIndex": 1,
+    "explanation": "La garantie (service utilisable) exige les 4 critères (ET). L'utilité, elle, est un OU : améliorer la performance ou supprimer des contraintes."
+  },
+  {
+    "question": "Quels sont les 3 critères d'un service selon le support ?",
+    "options": [
+      "Rapidité, gratuité, nouveauté",
+      "Aligner sur les besoins clients, améliorer la qualité, maîtriser les coûts",
+      "Nouveaux besoins, nouvelle législation, avancée technologique",
+      "Planifier, réaliser, clôturer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un service doit être aligné sur les besoins des clients, de qualité et à coût maîtrisé. Nouveaux besoins / législation / technologie sont les déclencheurs d'un PROJET."
+  },
+  {
+    "question": "À qui l'utilisateur remonte-t-il ses exigences sur un service ?",
+    "options": [
+      "Au gestionnaire de service",
+      "Au client",
+      "Au fournisseur externe",
+      "À personne"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le client est le représentant des utilisateurs : l'utilisateur lui remonte ses exigences. Pour un incident, il contacte le centre de services."
+  },
+  {
+    "question": "Qui coordonne les propriétaires de processus et les propriétaires de services ?",
+    "options": [
+      "Le gestionnaire de service",
+      "L'utilisateur",
+      "Le technicien de niveau 1",
+      "Le client"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le gestionnaire de service met en place la démarche ITIL ; il a une position hiérarchique élevée pour être légitime."
+  },
+  {
+    "question": "Selon le support ENI, combien de « C » (Consulted) faut-il au minimum par action dans une RACI ?",
+    "options": [
+      "Aucun",
+      "Au moins 1",
+      "Exactement 1",
+      "Autant que de A"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le support indique au moins 1 R, au moins 1 C, au moins 1 I et un seul A par action."
+  },
+  {
+    "question": "Une sortie de processus peut-elle servir d'entrée à un autre processus ?",
+    "options": [
+      "Non, jamais",
+      "Oui",
+      "Seulement pour la gestion des incidents",
+      "Seulement si le client l'autorise"
+    ],
+    "correctIndex": 1,
+    "explanation": "C'est une des caractéristiques d'un processus : ses éléments en sortie peuvent être en entrée d'un autre processus (ex. un incident récurrent alimente la gestion des problèmes)."
   },
   {
     "question": "In a RACI matrix, what does the letter C stand for?",
