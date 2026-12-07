@@ -100,6 +100,12 @@ Les définitions du support, mot pour mot :
 - **Utilité** = la *dimension de la prestation* (le service est **utile**). Elle vient de l'amélioration des performances, **ou** du dépassement des contraintes, **ou** des deux.
 - **Garantie** = l'*utilisabilité* (le service est **utilisable**). C'est l'assurance, pour le client, que le service remplira le **niveau de qualité contractualisé** : condition, résultats, lieu, délais et moment. C'est le **niveau d'usage** dont le client et ses utilisateurs ont besoin.
 
+!!! note "Deux listes de la garantie dans le support : elles disent la même chose"
+    - La diapo **« Les 2 conditions »** cite **5** exigences : **heures d'ouverture**, **disponibilité**, **performance**, **continuité de service**, **sécurité**.
+    - Le **schéma des portes logiques** n'en cite que **4** : **capacité**, **disponibilité**, **continuité**, **sécurité** (toutes « suffisantes »).
+    - Le lien : la **capacité** suffisante, c'est ce qui garantit la **performance** (assez de ressources pour tenir la charge) ; les **heures d'ouverture** font partie de la **disponibilité** promise (le service est disponible *pendant* les heures convenues).
+    - Et le **OU** de l'utilité est un **OU inclusif** : performance, **ou** contraintes, **ou les deux** (« ou les deux » est écrit sur la diapo).
+
 ### 3. Les 5 acteurs
 
 | Acteur | Ce qu'il fait |
