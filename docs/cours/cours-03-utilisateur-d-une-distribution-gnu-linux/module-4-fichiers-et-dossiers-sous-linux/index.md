@@ -43,6 +43,42 @@ flowchart TD
 
 ## 🖼️ Résumé visuel
 
+**⓪ L'arbre Linux en un coup d'œil** : un seul arbre, tout part de **`/`**
+
+<div class="tssr-arbo">
+<p class="legende"><span><i class="is-sys"></i>système</span><span><i class="is-conf"></i>configuration</span><span><i class="is-user"></i>utilisateurs</span><span><i class="is-var"></i>données qui changent</span><span><i class="is-dev"></i>périphériques et disques</span><span><i class="is-tmp"></i>temporaire</span></p>
+<ul>
+<li class="racine is-chemin"><span class="n"><b class="">/</b><span>la racine : le point de départ de tout</span></span>
+<ul>
+<li><span class="n"><b class="is-sys">bin</b><span>les commandes de base (ls, cp, mv…)</span></span></li>
+<li><span class="n"><b class="is-sys">boot</b><span>le noyau et le démarrage</span></span></li>
+<li><span class="n"><b class="is-dev">dev</b><span>les périphériques vus comme des fichiers (sda = 1er disque)</span></span></li>
+<li><span class="n"><b class="is-conf">etc</b><span>⚙️ les fichiers de configuration</span></span>
+<ul>
+<li><span class="n"><b class="is-fic">passwd</b><span>la liste des comptes</span></span></li>
+<li><span class="n"><b class="is-conf">ssh/</b><span>la configuration de SSH</span></span></li>
+</ul></li>
+<li class="is-chemin"><span class="n"><b class="is-user">home</b><span>🏠 un dossier par utilisateur</span></span>
+<ul>
+<li class="is-chemin"><span class="n"><b class="is-user">user30</b><span>~ = « chez moi » quand je suis user30</span></span>
+<ul>
+<li class="is-chemin"><span class="n"><b class="is-user">Documents</b><span></span></span>
+<ul><li class="is-chemin"><span class="n"><b class="is-fic">cv.txt</b><span>un fichier</span></span></li></ul></li>
+<li><span class="n"><b class="is-fic">.bashrc</b><span>fichier caché (commence par un point)</span></span></li>
+</ul></li>
+<li><span class="n"><b class="is-user">alice</b><span>le dossier d'un autre utilisateur</span></span></li>
+</ul></li>
+<li><span class="n"><b class="is-dev">media · mnt</b><span>💾 clés USB et disques montés</span></span></li>
+<li><span class="n"><b class="is-user">root</b><span>👑 le dossier personnel de root (pas dans /home)</span></span></li>
+<li><span class="n"><b class="is-tmp">tmp</b><span>🗑️ fichiers temporaires, vidé au redémarrage</span></span></li>
+<li><span class="n"><b class="is-sys">usr</b><span>les programmes installés (/usr/bin…)</span></span></li>
+<li><span class="n"><b class="is-var">var</b><span>📈 ce qui varie</span></span>
+<ul><li><span class="n"><b class="is-var">log</b><span>📜 les journaux (à lire en cas de panne)</span></span></li></ul></li>
+</ul></li>
+</ul>
+<p class="chemin">🟨 Le chemin surligné : <code>/home/user30/Documents/cv.txt</code>. On part de <b>/</b> et on descend dossier par dossier, chaque <b>/</b> sépare deux niveaux. Depuis <code>/home/user30</code>, le même fichier s'écrit en relatif <code>Documents/cv.txt</code>.</p>
+</div>
+
 **① L'arborescence Linux : les dossiers à connaître**
 
 ```mermaid

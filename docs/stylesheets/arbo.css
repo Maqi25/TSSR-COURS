@@ -1,0 +1,68 @@
+/* arbo.css : arbre de dossiers Linux (cours 3, module 4) */
+.md-typeset .tssr-arbo {
+  margin: 1em 0 1.5em;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  background: var(--md-code-bg-color);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+.md-typeset .tssr-arbo ul { list-style: none; margin: 0; padding: 0 0 0 1.1rem; }
+.md-typeset .tssr-arbo > ul { padding-left: 0.4rem; }
+.md-typeset .tssr-arbo li { position: relative; margin: 0; padding: 0.18rem 0 0.18rem 1.3rem; }
+/* les traits de l'arbre */
+.md-typeset .tssr-arbo li::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  border-left: 2px solid var(--md-default-fg-color--lighter);
+}
+.md-typeset .tssr-arbo li:last-child::before { bottom: auto; height: 1.05em; }
+.md-typeset .tssr-arbo li::after {
+  content: ""; position: absolute; left: 0; top: 1.05em; width: 1.05rem;
+  border-top: 2px solid var(--md-default-fg-color--lighter);
+}
+/* un dossier : nom + rôle */
+.md-typeset .tssr-arbo .n {
+  display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem;
+}
+.md-typeset .tssr-arbo .n > b {
+  padding: 0.05rem 0.5rem; border-radius: 6px; white-space: nowrap;
+  font-family: var(--md-code-font-family); font-weight: 700;
+  background: var(--c, #64748b); color: #fff;
+}
+.md-typeset .tssr-arbo .n > span { opacity: 0.85; }
+.md-typeset .tssr-arbo .racine > .n > b { font-size: 1.1em; --c: #0f172a; }
+[data-md-color-scheme="slate"] .md-typeset .tssr-arbo .racine > .n > b { --c: #e2e8f0; color: #0f172a; }
+.md-typeset .tssr-arbo .is-sys  { --c: #64748b; }   /* système */
+.md-typeset .tssr-arbo .is-conf { --c: #ea580c; }   /* configuration */
+.md-typeset .tssr-arbo .is-user { --c: #16a34a; }   /* utilisateurs */
+.md-typeset .tssr-arbo .is-var  { --c: #7c3aed; }   /* données qui changent */
+.md-typeset .tssr-arbo .is-dev  { --c: #0891b2; }   /* périphériques, montages */
+.md-typeset .tssr-arbo .is-tmp  { --c: #dc2626; }   /* temporaire */
+.md-typeset .tssr-arbo .n > b.is-fic { --c: transparent; color: var(--md-default-fg-color); border: 1px dashed var(--md-default-fg-color--lighter); font-weight: 500; }
+/* le chemin d'exemple, surligné */
+.md-typeset .tssr-arbo .is-chemin > .n > b { outline: 3px solid #facc15; outline-offset: 1px; }
+.md-typeset .tssr-arbo .chemin {
+  margin: 0.8rem 0 0; padding-top: 0.6rem; border-top: 1px dashed var(--md-default-fg-color--lighter);
+}
+.md-typeset .tssr-arbo .legende { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin: 0 0 0.7rem; font-size: 0.68rem; }
+.md-typeset .tssr-arbo .legende i {
+  display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.3rem; border-radius: 3px; vertical-align: -0.1rem; background: var(--c);
+}
+
+/* la racine n'a pas de trait devant elle */
+.md-typeset .tssr-arbo > ul > li { padding-left: 0; }
+.md-typeset .tssr-arbo > ul > li::before,
+.md-typeset .tssr-arbo > ul > li::after { display: none; }
+.md-typeset .tssr-arbo > ul > li > ul { margin-left: 0.6rem; }
+
+/* téléphone : moins de retrait pour que les 5 niveaux tiennent */
+@media (max-width: 600px) {
+  .md-typeset .tssr-arbo { padding: 0.8rem 0.6rem; font-size: 0.72rem; }
+  .md-typeset .tssr-arbo ul { padding-left: 0.3rem; }
+  .md-typeset .tssr-arbo li { padding-left: 0.95rem; }
+  .md-typeset .tssr-arbo li::after { width: 0.75rem; }
+  .md-typeset .tssr-arbo .n { gap: 0 0.4rem; }
+  .md-typeset .tssr-arbo .n > b { padding: 0 0.35rem; }
+  .md-typeset .tssr-arbo .n > span { font-size: 0.92em; }
+}
