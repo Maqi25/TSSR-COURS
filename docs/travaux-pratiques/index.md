@@ -350,6 +350,146 @@ Tous tes TP, rangés par **cours** puis par **module**. Utilise la recherche ou 
       "gestion de parc"
     ],
     "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-exploitation-des-services-glpi/"
+  },
+  {
+    "title": "TP 01 - Déploiement de l'infrastructure",
+    "description": "Préparer les VM du bundle Helptech (AD, SRV-GLPI, SRV-MAIL, pfSense), créer son compte AD, joindre un client au domaine, tester réseau et DNS ; annexe : installer GLPI 10 sur Debian 12.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 10 : Présentation de l'environnement - Installation de GLPI",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-10-presentation-de-l-environnement-installation-de-glpi/",
+    "tags": [
+      "glpi",
+      "debian",
+      "active directory"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-01-deploiement-infrastructure/"
+  },
+  {
+    "title": "TP 02 - Découverte et configuration générale de GLPI",
+    "description": "Recherches enregistrées publiques ou privées, vues d'affichage, statut « réservable », Configuration > Générale, valeurs par défaut, préférences et clé GLPI Network.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 10 : Présentation de l'environnement - Installation de GLPI",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-10-presentation-de-l-environnement-installation-de-glpi/",
+    "tags": [
+      "glpi",
+      "configuration",
+      "recherche"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-02-decouverte-configuration-generale-glpi/"
+  },
+  {
+    "title": "TP 03 - Gestion des utilisateurs",
+    "description": "Liaison LDAP avec l'Active Directory, import des utilisateurs et des groupes, règles d'habilitation par groupe, profils, lieux et ménage des comptes locaux.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 11 : Authentification AD - Habilitations",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-11-authentification-ad-habilitations/",
+    "tags": [
+      "glpi",
+      "ldap",
+      "habilitations"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-03-gestion-des-utilisateurs/"
+  },
+  {
+    "title": "TP 04 - Découverte de la gestion de parc",
+    "description": "Associer le matériel aux utilisateurs, modifications en masse, gabarit XPS 17 avec composants, OS et volumes, logiciel Office 365 avec versions et licences.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 12 : Gestion de parc - Inventaire informatique",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-12-gestion-de-parc-inventaire-informatique/",
+    "tags": [
+      "glpi",
+      "gabarits",
+      "logiciels"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-04-decouverte-gestion-de-parc/"
+  },
+  {
+    "title": "TP 05 - Gestion de parc avancée et inventaire",
+    "description": "Créer le service Comptabilité avec Data Injection (lieux, moniteurs), gabarit Inspiron, câblage prise / téléphone / PC, inventaire natif et GLPI Agent.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 15 : Présentation des plugins - Inventaire avec FusionInventory",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-15-presentation-des-plugins-inventaire-avec-fusioninventory/",
+    "tags": [
+      "glpi",
+      "data injection",
+      "inventaire"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-05-gestion-de-parc-avancee-inventaire/"
+  },
+  {
+    "title": "TP 06 - Découverte de l'assistance",
+    "description": "Préférences, analyse du tableau de bord, catégories ITIL et de base de connaissances, cycle de vie d'un ticket, suivis publics / privés, escalade N1 → N3, tickets liés.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 9 : Assistance avec GLPI",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-9-assistance-avec-glpi/",
+    "tags": [
+      "glpi",
+      "ticket",
+      "escalade"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-06-decouverte-assistance/"
+  },
+  {
+    "title": "TP 07 - Paramétrage avancé de l'assistance",
+    "description": "Gabarits de tickets, tâches, suivis et solutions, raisons d'attente, calendriers, SLA TTR avec niveaux d'escalade, règles métier et tests (dont ticket par e-mail).",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 13 : Assistance - Traitement automatisé des tickets",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-13-assistance-traitement-automatise-des-tickets/",
+    "tags": [
+      "glpi",
+      "sla",
+      "règles"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-07-parametrage-avance-assistance/"
+  },
+  {
+    "title": "TP inversé - Recherches sur les SLA, les incidents et les changements",
+    "description": "Recherche documentaire en groupe puis restitution : SLA / OLA / UC, incidents, priorité, escalades, types de changements, CAB, risque et RACI.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 6 : Les publications centrales - Exploitation des services",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-6-les-publications-centrales-exploitation-des-services/",
+    "tags": [
+      "itil",
+      "sla",
+      "changement"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-inverse-sla-incidents-changements/"
+  },
+  {
+    "title": "TP 08 - Découverte du plugin Formcreator",
+    "description": "Plugin Formcreator : formulaires « Changement de patronyme » et « Incident Imprimante » à conditions, ticket cible, catalogue de services.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 13 : Assistance - Traitement automatisé des tickets",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-13-assistance-traitement-automatise-des-tickets/",
+    "tags": [
+      "glpi",
+      "formcreator",
+      "catalogue"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-08-formcreator/"
+  },
+  {
+    "title": "TP 09 - Création de nouvelles entités",
+    "description": "Entités Service Commercial et Service Comptable, récursivité, transfert de matériel, habilitations par entité, plugins VIP, Arborescence et Plus de satisfaction.",
+    "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
+    "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
+    "module": "Module 11 : Authentification AD - Habilitations",
+    "moduleHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-11-authentification-ad-habilitations/",
+    "tags": [
+      "glpi",
+      "entités",
+      "plugins"
+    ],
+    "href": "cours-06-sensibilisation-itil-et-gestion-de-parc/tp-09-entites-plugins/"
   }
 ]
 </script>

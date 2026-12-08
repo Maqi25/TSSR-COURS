@@ -1080,3 +1080,58 @@
   .md-typeset .tssr-encap-box:hover,
   .tssr-layers-3d > div.tssr-layer:hover { translate: none; }
 }
+
+/* --------------------------------------------------------------------
+   QCM : surbrillance blanche au survol d'une réponse
+   (lueur blanche + reflet qui balaie la réponse de gauche à droite)
+   -------------------------------------------------------------------- */
+.md-typeset .tssr-quiz-options label {
+  overflow: hidden;
+  transition: border-color 0.25s ease, background-color 0.25s ease,
+              box-shadow 0.25s ease, transform 0.2s var(--tssr-ease, ease);
+}
+
+.md-typeset .tssr-quiz-options label::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.md-typeset .tssr-quiz-options label:hover::after {
+  animation: tssr-qcm-reflet 0.75s ease forwards;
+}
+
+@keyframes tssr-qcm-reflet {
+  from { left: -60%; opacity: 1; }
+  to   { left: 120%; opacity: 1; }
+}
+
+[data-md-color-scheme="slate"] .md-typeset .tssr-quiz-options label:hover {
+  border-color: rgba(255, 255, 255, 0.85);
+  background: color-mix(in srgb, #fff 8%, var(--md-default-bg-color));
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 0 18px rgba(255, 255, 255, 0.22),
+    var(--tssr-btn-relief, 0 0 0 transparent);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .tssr-quiz-options label:hover::before {
+  color: #111;
+  background: #fff;
+}
+
+/* Thème clair : le blanc ne se verrait pas, on garde une lueur de la couleur d'accent */
+[data-md-color-scheme="default"] .md-typeset .tssr-quiz-options label:hover {
+  box-shadow:
+    0 0 0 1px var(--md-accent-fg-color),
+    0 0 16px color-mix(in srgb, var(--md-accent-fg-color) 35%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .tssr-quiz-options label:hover::after { animation: none; }
+}

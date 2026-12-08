@@ -49,7 +49,7 @@ theme:
     - toc.follow
 
 extra_css:
-  - stylesheets/extra.css?v=20261208-4
+  - stylesheets/extra.css?v=20261208-5
   - stylesheets/animations.css?v=20261108-1
   - stylesheets/home.css?v=20261124-1
   - stylesheets/theme.css
@@ -87,6 +87,8 @@ extra_javascript:
   - javascripts/suivi-tp.js?v=20261125-1
   - javascripts/tableau-de-bord.js?v=20261206-2
   - javascripts/postit.js?v=20261127-1
+  # Noël : flocons de neige, actifs seulement en décembre 2026
+  - javascripts/flocons.js?v=20261208-2
   # en dernier : réserve les outils de révision aux inscrits
   - javascripts/acces.js?v=20261206-2
 
@@ -350,6 +352,16 @@ nav:
           - "TP - Conception des services": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-conception-des-services.md
           - "TP - Transition des services": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-transition-des-services.md
           - "TP - Exploitation des services avec GLPI": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-exploitation-des-services-glpi.md
+          - "TP 01 - Déploiement de l'infrastructure": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-01-deploiement-infrastructure.md
+          - "TP 02 - Découverte et configuration générale de GLPI": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-02-decouverte-configuration-generale-glpi.md
+          - "TP 03 - Gestion des utilisateurs": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-03-gestion-des-utilisateurs.md
+          - "TP 04 - Découverte de la gestion de parc": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-04-decouverte-gestion-de-parc.md
+          - "TP 05 - Gestion de parc avancée et inventaire": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-05-gestion-de-parc-avancee-inventaire.md
+          - "TP 06 - Découverte de l'assistance": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-06-decouverte-assistance.md
+          - "TP 07 - Paramétrage avancé de l'assistance": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-07-parametrage-avance-assistance.md
+          - "TP inversé - SLA, incidents et changements": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-inverse-sla-incidents-changements.md
+          - "TP 08 - Découverte du plugin Formcreator": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-08-formcreator.md
+          - "TP 09 - Création de nouvelles entités": travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-09-entites-plugins.md
   - Révisions:
       - revisions/index.md
       - "🧙 Les conseils de Papy Root": revisions/conseils-de-papy-root.md
