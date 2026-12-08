@@ -76,7 +76,7 @@ flowchart LR
 **Schéma « en couches »** (modèle OSI, TCP/IP, encapsulation…) : copie ce bloc et ajoute une ligne `tssr-layer` par couche, avec la couleur de ton choix.
 
 ```html
-<div class="tssr-layers">
+<div class="tssr-layers tssr-layers-3d">
   <div class="tssr-layer" style="--layer-color:#3b82f6;">
     <span class="tssr-layer-num">3</span>
     <span class="tssr-layer-name">Réseau</span>

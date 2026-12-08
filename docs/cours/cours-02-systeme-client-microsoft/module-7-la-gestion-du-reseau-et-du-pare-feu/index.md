@@ -54,7 +54,7 @@ flowchart LR
 
 **① Le profil réseau règle la sévérité du pare-feu**
 
-<div class="tssr-layers">
+<div class="tssr-layers tssr-layers-3d">
   <div class="tssr-layer" style="--layer-color:#10b981;">
     <span class="tssr-layer-num">🏢</span>
     <span class="tssr-layer-name">Domaine</span>

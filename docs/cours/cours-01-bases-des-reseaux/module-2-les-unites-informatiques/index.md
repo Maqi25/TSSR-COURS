@@ -45,7 +45,7 @@ flowchart LR
 
 Les 4 bases à connaître, de la plus « machine » à la plus « humaine », et les unités qui en découlent :
 
-<div class="tssr-layers">
+<div class="tssr-layers tssr-layers-3d">
   <div class="tssr-layer" style="--layer-color:#6b7280;">
     <span class="tssr-layer-num">2</span>
     <span class="tssr-layer-name">Binaire</span>

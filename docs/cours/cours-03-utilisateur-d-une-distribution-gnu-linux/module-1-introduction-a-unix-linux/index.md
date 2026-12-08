@@ -60,7 +60,7 @@ flowchart LR
 
 **② Une distribution = le noyau + les outils + un emballage**
 
-<div class="tssr-layers">
+<div class="tssr-layers tssr-layers-3d">
   <div class="tssr-layer" style="--layer-color:#f59e0b;">
     <span class="tssr-layer-num">📦</span>
     <span class="tssr-layer-name">La distribution</span>

@@ -68,49 +68,154 @@ flowchart TD
 
 Le modèle OSI découpe une communication en **sept responsabilités complémentaires**. À l’émission, chaque couche prépare les données pour la couche inférieure ; à la réception, le traitement se fait dans l’ordre inverse.
 
-<div class="tssr-layers">
-  <div class="tssr-layer" style="--layer-color:#8b5cf6;">
-    <span class="tssr-layer-num">7</span>
-    <span class="tssr-layer-name">Application</span>
-    <span class="tssr-layer-desc">Services visibles : HTTP, DNS, SMTP</span>
-    <span class="tssr-layer-tag">Données</span>
-  </div>
-  <div class="tssr-layer" style="--layer-color:#8b5cf6;">
-    <span class="tssr-layer-num">6</span>
-    <span class="tssr-layer-name">Présentation</span>
-    <span class="tssr-layer-desc">Format, chiffrement TLS, compression</span>
-    <span class="tssr-layer-tag">Données</span>
-  </div>
-  <div class="tssr-layer" style="--layer-color:#8b5cf6;">
-    <span class="tssr-layer-num">5</span>
-    <span class="tssr-layer-name">Session</span>
-    <span class="tssr-layer-desc">Ouverture, maintien et reprise du dialogue</span>
-    <span class="tssr-layer-tag">Données</span>
-  </div>
-  <div class="tssr-layer" style="--layer-color:#f59e0b;">
-    <span class="tssr-layer-num">4</span>
-    <span class="tssr-layer-name">Transport</span>
-    <span class="tssr-layer-desc">TCP/UDP, fiabilité et numéros de port</span>
-    <span class="tssr-layer-tag">Segment</span>
-  </div>
-  <div class="tssr-layer" style="--layer-color:#3b82f6;">
-    <span class="tssr-layer-num">3</span>
-    <span class="tssr-layer-name">Réseau</span>
-    <span class="tssr-layer-desc">IPv4/IPv6, choix du chemin, routeur</span>
-    <span class="tssr-layer-tag">Paquet</span>
-  </div>
-  <div class="tssr-layer" style="--layer-color:#10b981;">
-    <span class="tssr-layer-num">2</span>
-    <span class="tssr-layer-name">Liaison</span>
-    <span class="tssr-layer-desc">Ethernet, adresse MAC, commutateur</span>
-    <span class="tssr-layer-tag">Trame</span>
-  </div>
-  <div class="tssr-layer" style="--layer-color:#6b7280;">
-    <span class="tssr-layer-num">1</span>
-    <span class="tssr-layer-name">Physique</span>
-    <span class="tssr-layer-desc">Câble, fibre, radio et signaux</span>
-    <span class="tssr-layer-tag">Bits</span>
-  </div>
+*Clique sur une couche pour la déplier et voir si elle contient des **sous-couches**.*
+
+<div class="tssr-layers tssr-layers-3d">
+  <details class="tssr-layer" style="--layer-color:#8b5cf6;">
+    <summary>
+      <span class="tssr-layer-num">7</span>
+      <span class="tssr-layer-name">Application<span class="tssr-layer-sub">2 sous-couches · pour aller plus loin</span></span>
+      <span class="tssr-layer-desc">Services visibles : HTTP, DNS, SMTP</span>
+      <span class="tssr-layer-tag">Données</span>
+      <span class="tssr-layer-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="tssr-sublayers">
+      <div class="tssr-sublayer">
+        <span class="tssr-sublayer-name">SASE</span>
+        <span class="tssr-sublayer-norm">éléments spécifiques</span>
+        <span class="tssr-sublayer-role">Le service propre à chaque application (en OSI pur : FTAM pour les fichiers, X.400 pour la messagerie).</span>
+      </div>
+      <div class="tssr-sublayer">
+        <span class="tssr-sublayer-name">CASE</span>
+        <span class="tssr-sublayer-norm">éléments communs</span>
+        <span class="tssr-sublayer-role">Les services partagés par toutes les applications, par exemple ACSE qui ouvre et ferme l'association entre deux applications.</span>
+      </div>
+      <p class="tssr-sublayer-note">Découpage théorique de la norme OSI, peu utilisé en pratique. Ce qu'on rencontre vraiment ici : HTTP(S), DNS, DHCP, SMTP, IMAP, FTP, SSH.</p>
+    </div>
+  </details>
+  <details class="tssr-layer" style="--layer-color:#8b5cf6;">
+    <summary>
+      <span class="tssr-layer-num">6</span>
+      <span class="tssr-layer-name">Présentation<span class="tssr-layer-sub">aucune sous-couche</span></span>
+      <span class="tssr-layer-desc">Format, chiffrement TLS, compression</span>
+      <span class="tssr-layer-tag">Données</span>
+      <span class="tssr-layer-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="tssr-sublayers">
+      <div class="tssr-sublayer tssr-sublayer--none">
+        <span class="tssr-sublayer-name">—</span>
+        <span class="tssr-sublayer-norm">pas de sous-couche</span>
+        <span class="tssr-sublayer-role">Une seule responsabilité : mettre les données dans un format compris par les deux côtés (codage ASCII / UTF-8, JPEG, chiffrement, compression).</span>
+      </div>
+    </div>
+  </details>
+  <details class="tssr-layer" style="--layer-color:#8b5cf6;">
+    <summary>
+      <span class="tssr-layer-num">5</span>
+      <span class="tssr-layer-name">Session<span class="tssr-layer-sub">aucune sous-couche</span></span>
+      <span class="tssr-layer-desc">Ouverture, maintien et reprise du dialogue</span>
+      <span class="tssr-layer-tag">Données</span>
+      <span class="tssr-layer-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="tssr-sublayers">
+      <div class="tssr-sublayer tssr-sublayer--none">
+        <span class="tssr-sublayer-name">—</span>
+        <span class="tssr-sublayer-norm">pas de sous-couche</span>
+        <span class="tssr-sublayer-role">Ouvre, synchronise (points de reprise) et ferme le dialogue entre deux applications. Exemples : RPC, NetBIOS.</span>
+      </div>
+    </div>
+  </details>
+  <details class="tssr-layer" style="--layer-color:#f59e0b;">
+    <summary>
+      <span class="tssr-layer-num">4</span>
+      <span class="tssr-layer-name">Transport<span class="tssr-layer-sub">aucune sous-couche</span></span>
+      <span class="tssr-layer-desc">TCP/UDP, fiabilité et numéros de port</span>
+      <span class="tssr-layer-tag">Segment</span>
+      <span class="tssr-layer-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="tssr-sublayers">
+      <div class="tssr-sublayer tssr-sublayer--none">
+        <span class="tssr-sublayer-name">—</span>
+        <span class="tssr-sublayer-norm">pas de sous-couche</span>
+        <span class="tssr-sublayer-role">Deux protocoles côte à côte, pas l'un sur l'autre : TCP (connecté, fiable) et UDP (sans connexion, rapide). Les ports identifient l'application.</span>
+      </div>
+    </div>
+  </details>
+  <details class="tssr-layer" style="--layer-color:#3b82f6;">
+    <summary>
+      <span class="tssr-layer-num">3</span>
+      <span class="tssr-layer-name">Réseau<span class="tssr-layer-sub">3 sous-couches · pour aller plus loin</span></span>
+      <span class="tssr-layer-desc">IPv4/IPv6, choix du chemin, routeur</span>
+      <span class="tssr-layer-tag">Paquet</span>
+      <span class="tssr-layer-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="tssr-sublayers">
+      <div class="tssr-sublayer">
+        <span class="tssr-sublayer-name">SNICP</span>
+        <span class="tssr-sublayer-norm">indépendante du sous-réseau</span>
+        <span class="tssr-sublayer-role">L'adressage et le routage de bout en bout, quel que soit le réseau traversé : c'est le rôle d'IP.</span>
+      </div>
+      <div class="tssr-sublayer">
+        <span class="tssr-sublayer-name">SNDCP</span>
+        <span class="tssr-sublayer-norm">convergence dépendante</span>
+        <span class="tssr-sublayer-role">Adapte le paquet au réseau traversé (taille maximale, fragmentation).</span>
+      </div>
+      <div class="tssr-sublayer">
+        <span class="tssr-sublayer-name">SNAcP</span>
+        <span class="tssr-sublayer-norm">accès au sous-réseau</span>
+        <span class="tssr-sublayer-role">Le protocole d'accès propre à un réseau donné (historiquement X.25).</span>
+      </div>
+      <p class="tssr-sublayer-note">Découpage théorique (norme ISO 8648). À l'examen, retiens surtout : IP, adresse logique, routeur.</p>
+    </div>
+  </details>
+  <details class="tssr-layer" style="--layer-color:#10b981;">
+    <summary>
+      <span class="tssr-layer-num">2</span>
+      <span class="tssr-layer-name">Liaison<span class="tssr-layer-sub tssr-layer-sub--key">2 sous-couches · à connaître</span></span>
+      <span class="tssr-layer-desc">Ethernet, adresse MAC, commutateur</span>
+      <span class="tssr-layer-tag">Trame</span>
+      <span class="tssr-layer-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="tssr-sublayers">
+      <div class="tssr-sublayer">
+        <span class="tssr-sublayer-name">LLC</span>
+        <span class="tssr-sublayer-norm">IEEE 802.2</span>
+        <span class="tssr-sublayer-role">Côté couche 3 : indique quel protocole est transporté (IPv4, IPv6…). Elle est commune à Ethernet et au Wi-Fi.</span>
+      </div>
+      <div class="tssr-sublayer">
+        <span class="tssr-sublayer-name">MAC</span>
+        <span class="tssr-sublayer-norm">IEEE 802.3 / 802.11</span>
+        <span class="tssr-sublayer-role">Côté support : adresse MAC, accès au média (CSMA/CD en Ethernet, CSMA/CA en Wi-Fi), construction de la trame et du FCS.</span>
+      </div>
+    </div>
+  </details>
+  <details class="tssr-layer" style="--layer-color:#6b7280;">
+    <summary>
+      <span class="tssr-layer-num">1</span>
+      <span class="tssr-layer-name">Physique<span class="tssr-layer-sub">3 sous-couches · pour aller plus loin</span></span>
+      <span class="tssr-layer-desc">Câble, fibre, radio et signaux</span>
+      <span class="tssr-layer-tag">Bits</span>
+      <span class="tssr-layer-chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="tssr-sublayers">
+      <div class="tssr-sublayer">
+        <span class="tssr-sublayer-name">PCS</span>
+        <span class="tssr-sublayer-norm">codage</span>
+        <span class="tssr-sublayer-role">Code les bits avant l'envoi (4B/5B, 8B/10B, 64B/66B selon le débit).</span>
+      </div>
+      <div class="tssr-sublayer">
+        <span class="tssr-sublayer-name">PMA</span>
+        <span class="tssr-sublayer-norm">rattachement au support</span>
+        <span class="tssr-sublayer-role">Met les bits en série et récupère l'horloge pour rester synchronisé.</span>
+      </div>
+      <div class="tssr-sublayer">
+        <span class="tssr-sublayer-name">PMD</span>
+        <span class="tssr-sublayer-norm">dépendante du support</span>
+        <span class="tssr-sublayer-role">Émet le signal réel : électrique sur le cuivre, lumineux (laser) sur la fibre.</span>
+      </div>
+      <p class="tssr-sublayer-note">Découpage de la norme Ethernet IEEE 802.3. Le connecteur (RJ45, LC…) est l'interface MDI, sous ces sous-couches.</p>
+    </div>
+  </details>
 </div>
 
 ## 📖 Cours consolidé

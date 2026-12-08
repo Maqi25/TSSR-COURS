@@ -45,7 +45,7 @@ flowchart TD
 
 **① Qui fait quoi dans la virtualisation**
 
-<div class="tssr-layers">
+<div class="tssr-layers tssr-layers-3d">
   <div class="tssr-layer" style="--layer-color:#8b5cf6;">
     <span class="tssr-layer-num">💻</span>
     <span class="tssr-layer-name">VM 1 · VM 2 · VM 3</span>

@@ -14,6 +14,12 @@
 
   var formes = ":is(rect, path, polygon, circle, ellipse)";
   var css = [
+    /* Relief 3D : une tranche foncée sous chaque boîte + une ombre portée.
+       drop-shadow suit la silhouette de la forme (rectangle, losange, rond). */
+    ".node, rect.actor, rect.note {",
+    "  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.32)) drop-shadow(0 9px 8px rgba(0, 0, 0, 0.28));",
+    "}",
+    ".cluster > rect { filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22)); }",
     ".node { transition: translate 0.25s ease, filter 0.25s ease; }",
     ".node " + formes + " { transition: fill 0.25s ease, stroke 0.25s ease, stroke-width 0.25s ease; }",
     ".node:hover {",
