@@ -83,9 +83,9 @@ extra_javascript:
   - javascripts/retro.js?v=20261105-4
   - javascripts/tableaux-mobile.js?v=20261108-1
   - javascripts/menu-anime.js?v=20261123-1
-  - javascripts/methodologie.js?v=20261123-2
+  - javascripts/methodologie.js?v=20261208-1
   - javascripts/suivi-tp.js?v=20261125-1
-  - javascripts/tableau-de-bord.js?v=20261206-2
+  - javascripts/tableau-de-bord.js?v=20261208-1
   - javascripts/postit.js?v=20261127-1
   # Noël : flocons de neige, actifs seulement en décembre 2026
   - javascripts/flocons.js?v=20261208-2

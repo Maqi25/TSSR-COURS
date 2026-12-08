@@ -42,7 +42,7 @@
   // Un examen blanc du CCP est proposé quand ses principaux cours sont terminés
   var CCP_PRET = { 1: "2026-12-18", 2: "2027-01-22", 3: "2027-03-12" };
 
-  var DEFAUT = { debut: "", examen: "2027-05-28", heures: 5 };
+  var DEFAUT = { debut: "", examen: "2027-06-14", heures: 5 };
 
   /* ---------- outils ---------- */
   function el(tag, cls, text) {
@@ -202,7 +202,7 @@
         ecrire(e); rendre();
       });
       root.appendChild(form);
-      root.appendChild(el("p", "tssr-plan-meta", "La date d'examen proposée est la fin du stage (28/05/2027) : remplace-la par ta vraie date dès que tu la connais."));
+      root.appendChild(el("p", "tssr-plan-meta", "La date d'examen proposée est le début des évaluations finales à Rennes (14/06/2027) : ajuste-la si ton jour de passage est connu."));
 
       var semaines = generer(etat.reglages);
       var dispo = etat.reglages.heures * 60;

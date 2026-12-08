@@ -7,7 +7,7 @@
 
     **Lieu :** En ligne (Campus en ligne)
 
-    **Formateur(s) :** _à compléter_
+    **Formateur(s) :** Devrig DROUGLAZET (1/2, du 11/01 au 15/01) · 2/2 _à compléter_
 
 Retrouve ici l'ensemble des modules de ce cours.
 

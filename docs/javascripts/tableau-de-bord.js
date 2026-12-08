@@ -30,7 +30,7 @@
   var JOUR = 86400000;
   var DEBUT_FORMATION = "2026-10-12";
   var REGLAGES_DEFAUT = {
-    examen: "2027-06-15",       // date d'examen cible (mi-juin 2027)
+    examen: "2027-06-14",       // évaluations finales à Rennes (14 au 18/06/2027)
     objectif: 85,               // score de préparation visé le jour de l'examen
     seuil: 70,                  // en dessous : point à revoir
     heures: 6,                  // heures d'étude disponibles par semaine

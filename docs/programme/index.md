@@ -4,7 +4,7 @@ title: Programme de la formation
 
 # Programme de la formation
 
-Le planning officiel de la formation TSSR (centre de cours, programme mis à jour le 23/02/2026) : **24 semaines de cours** (819 heures) du 12/10/2026 au 02/04/2027, puis le **stage en entreprise**, soit **1085 heures** au total. L'étape en cours est mise en évidence automatiquement.
+Le planning officiel de la formation TSSR (centre de cours, programme mis à jour le 23/02/2026) : **24 semaines de cours** (819 heures) du 12/10/2026 au 02/04/2027, puis le **stage en entreprise**, soit **1085 heures** au total, et enfin les **évaluations finales à Rennes** du 14/06 au 18/06/2027. L'étape en cours est mise en évidence automatiquement.
 
 !!! info "Source"
     Annexe 1 « Programme de la formation » du contrat de formation à distance du centre de cours (réf. FORAMM58D, MàJ 23/02/2026). Les dates du stage (05/04/2027 → 28/05/2027, 266 h) ont été confirmées par l'école.
@@ -25,19 +25,20 @@ Le planning officiel de la formation TSSR (centre de cours, programme mis à jou
 | 10 | 14/12 → 18/12/2026 | **Sensibilisation ITIL et Gestion de parc (2/2)** | 35 h | Cédric RICHEZ |
 | 11 | 21/12 → 25/12/2026 | **Les infrastructures réseaux (1/2)** | 28 h | Paul HUVELIN |
 | 12 | 04/01 → 08/01/2027 | **Les infrastructures réseaux (2/2)** | 35 h | Paul HUVELIN |
-| 13 | 11/01 → 15/01/2027 | **Services réseau en environnement Microsoft (1/2)** | 35 h | — |
+| 13 | 11/01 → 15/01/2027 | **Services réseau en environnement Microsoft (1/2)** | 35 h | Devrig DROUGLAZET |
 | 14 | 18/01 → 22/01/2027 | **Services réseau en environnement Microsoft (2/2)** | 35 h | — |
-| 15 | 25/01 → 29/01/2027 | **Mise en situation professionnelle : services réseau** | 35 h | — |
-| 16 | 01/02 → 05/02/2027 | **Initiation au scripting Bash** | 35 h | — |
+| 15 | 25/01 → 29/01/2027 | **Mise en situation professionnelle : services réseau** | 35 h | Hasan KURTULUS |
+| 16 | 01/02 → 05/02/2027 | **Initiation au scripting Bash** | 35 h | Hasan KURTULUS |
 | 17 | 08/02 → 12/02/2027 | **Initiation à PowerShell** | 35 h | Cédric RICHEZ |
 | 18 | 15/02 → 19/02/2027 | **Automatisation et IA appliquées au support et au MCO** | 35 h | Cédric RICHEZ |
 | 19 | 22/02 → 26/02/2027 | **Virtualisation de serveurs** | 35 h | Damien LORILLON |
-| 20 | 01/03 → 05/03/2027 | **Services Cloud** | 35 h | — |
-| 21 | 08/03 → 12/03/2027 | **Sauvegarde et restauration** | 35 h | — |
+| 20 | 01/03 → 05/03/2027 | **Services Cloud** | 35 h | Bertrand COPIN |
+| 21 | 08/03 → 12/03/2027 | **Sauvegarde et restauration** | 35 h | Hasan KURTULUS |
 | 22 | 15/03 → 19/03/2027 | **Réseau et sécurité (1/2)** | 35 h | Cédric RICHEZ |
 | 23 | 22/03 → 26/03/2027 | **Réseau et sécurité (2/2)** | 35 h | Cédric RICHEZ |
 | 24 | 29/03 → 02/04/2027 | **Supervision** | 28 h | Alexandre CHAUSSIER |
 | 25 | 05/04 → 28/05/2027 | **Stage en entreprise** | 266 h | — |
+| 26 | 14/06 → 18/06/2027 | **Évaluations finales (Rennes)** | — | — |
 | | | **Total** | **1085 h** | |
 
 ## 📚 Contenu détaillé
@@ -243,7 +244,7 @@ Le planning officiel de la formation TSSR (centre de cours, programme mis à jou
 
 ### 13 · Services réseau en environnement Microsoft (1/2)
 
-<span class="tssr-prog-meta">📅 11/01 → 15/01/2027 · ⏱️ 35 h</span>
+<span class="tssr-prog-meta">📅 11/01 → 15/01/2027 · ⏱️ 35 h · 👤 Devrig DROUGLAZET</span>
 
 - Présentation de Windows Server
 - Gestion des disques durs
@@ -274,7 +275,7 @@ Le planning officiel de la formation TSSR (centre de cours, programme mis à jou
 
 ### 15 · Mise en situation professionnelle : services réseau
 
-<span class="tssr-prog-meta">📅 25/01 → 29/01/2027 · ⏱️ 35 h</span>
+<span class="tssr-prog-meta">📅 25/01 → 29/01/2027 · ⏱️ 35 h · 👤 Hasan KURTULUS</span>
 
 - Cahier des charges reprenant ce qui a été vu en cours :
 - Services réseaux en environnement Microsoft
@@ -288,7 +289,7 @@ Le planning officiel de la formation TSSR (centre de cours, programme mis à jou
 
 ### 16 · Initiation au scripting Bash
 
-<span class="tssr-prog-meta">📅 01/02 → 05/02/2027 · ⏱️ 35 h</span>
+<span class="tssr-prog-meta">📅 01/02 → 05/02/2027 · ⏱️ 35 h · 👤 Hasan KURTULUS</span>
 
 - L'algorithmique
 - Les variables
@@ -352,7 +353,7 @@ Le planning officiel de la formation TSSR (centre de cours, programme mis à jou
 
 ### 20 · Services Cloud
 
-<span class="tssr-prog-meta">📅 01/03 → 05/03/2027 · ⏱️ 35 h</span>
+<span class="tssr-prog-meta">📅 01/03 → 05/03/2027 · ⏱️ 35 h · 👤 Bertrand COPIN</span>
 
 - Détail non communiqué dans le programme
 
@@ -364,7 +365,7 @@ Le planning officiel de la formation TSSR (centre de cours, programme mis à jou
 
 ### 21 · Sauvegarde et restauration
 
-<span class="tssr-prog-meta">📅 08/03 → 12/03/2027 · ⏱️ 35 h</span>
+<span class="tssr-prog-meta">📅 08/03 → 12/03/2027 · ⏱️ 35 h · 👤 Hasan KURTULUS</span>
 
 - Concepts, enjeux, définitions
 - Types de sauvegarde (complète, incrémentale, différentielle…)
@@ -424,5 +425,16 @@ Le planning officiel de la formation TSSR (centre de cours, programme mis à jou
 <span class="tssr-prog-meta">📅 05/04 → 28/05/2027 · ⏱️ 266 h</span>
 
 - Stage en entreprise (dates confirmées par l'école)
+
+</div>
+
+<div class="tssr-prog-step" data-start="2027-06-14" data-end="2027-06-18" markdown>
+
+### 26 · Évaluations finales
+
+<span class="tssr-prog-meta">📅 14/06 → 18/06/2027 · 📍 Rennes</span>
+
+- Évaluations finales du titre TSSR, en présentiel à **Rennes**
+- Pour s'y préparer : [méthodologie de l'examen](../methodologie/index.md)
 
 </div>
