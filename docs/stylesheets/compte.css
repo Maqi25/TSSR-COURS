@@ -995,3 +995,56 @@
   0% { background-position: 150% 0; }
   35%, 100% { background-position: -50% 0; }
 }
+
+/* ---------- 5. Panneau et bandeau sur téléphone et tablette ----------
+   Le panneau ne dépasse plus de l'écran : sa hauteur est limitée et son
+   contenu défile à l'intérieur (le bouton « Se déconnecter » reste accessible). */
+.tssr-compte-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  max-height: calc(100vh - 4rem);
+  max-height: calc(100dvh - 4rem);
+}
+.tssr-compte-corps {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.9rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;          /* le défilement ne fait pas bouger la page derrière */
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+/* carte admin : le voile sombre suit la zone qui défile au lieu de rester en haut */
+.tssr-compte-menu.is-admin .tssr-compte-corps::before { display: none; }
+.tssr-compte-menu.is-admin .tssr-compte-corps {
+  background: linear-gradient(180deg, rgba(8, 9, 12, 0.1) 0%, rgba(8, 9, 12, 0.3) 30%, rgba(8, 9, 12, 0.42) 100%);
+}
+
+@media screen and (max-width: 44.9375em) {
+  .tssr-compte-menu {
+    left: 0.5rem;
+    right: 0.5rem;
+    width: auto;
+    max-width: 24rem;
+    margin-left: auto;
+    max-height: calc(100vh - 3.6rem);
+    max-height: calc(100dvh - 3.6rem - env(safe-area-inset-bottom, 0px));
+  }
+  /* boutons plus faciles à toucher */
+  .tssr-compte-actions .md-button,
+  .tssr-compte-sortie { min-height: 2.2rem; }
+
+  /* bandeau « données mises à jour » : pleine largeur, le texte passe à la ligne */
+  .tssr-compte-bandeau {
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: calc(0.8rem + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+    transform: none;
+    flex-wrap: wrap;
+  }
+  .tssr-compte-bandeau > span { flex: 1 1 10rem; min-width: 0; }
+}
+/* le bandeau s'efface tant que le panneau du compte est ouvert (il le recouvrait) */
+body:has(.tssr-compte-menu.is-open) .tssr-compte-bandeau { display: none; }

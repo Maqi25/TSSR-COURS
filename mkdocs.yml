@@ -49,7 +49,7 @@ theme:
     - toc.follow
 
 extra_css:
-  - stylesheets/extra.css?v=20261208-5
+  - stylesheets/extra.css?v=20261209-1
   - stylesheets/animations.css?v=20261108-1
   - stylesheets/home.css?v=20261124-1
   - stylesheets/theme.css
@@ -58,7 +58,7 @@ extra_css:
   - stylesheets/qcm-examen.css?v=20261121-1
   - stylesheets/menu-anime.css?v=20261126-1
   - stylesheets/methodologie.css?v=20261123-1
-  - stylesheets/compte.css?v=20261206-5
+  - stylesheets/compte.css?v=20261209-1
   - stylesheets/tableau-de-bord.css?v=20261204-4
   - stylesheets/postit.css?v=20261127-1
   - stylesheets/acces.css?v=20261206-1

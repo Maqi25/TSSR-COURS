@@ -1135,3 +1135,13 @@
 @media (prefers-reduced-motion: reduce) {
   .md-typeset .tssr-quiz-options label:hover::after { animation: none; }
 }
+
+/* iPhone / iPad : Safari zoome sur un champ dont le texte fait moins de 16 px
+   (recherche, connexion, QCM…). Sur écran tactile, on passe les champs à 16 px. */
+@media (hover: none) and (pointer: coarse) {
+  input[type="text"], input[type="search"], input[type="email"], input[type="password"],
+  input[type="number"], input:not([type]), textarea, select,
+  .md-search__input {
+    font-size: 16px !important;
+  }
+}
