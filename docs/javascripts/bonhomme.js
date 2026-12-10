@@ -166,6 +166,128 @@
   var GREETINGS = ["Salut ! 👋", "Bon courage ! 💪", "On révise ? 📚", "Un petit quiz ? 😉"];
 
   // ------------------------------------------------------------------
+  // Mode Noël : tout le mois de décembre 2026 (bonnet, pull rouge,
+  // guirlande, cadeau, sapin, commandes de Noël). Dès le 1er janvier 2027,
+  // NOEL vaut false et le bonhomme redevient comme d'habitude.
+  // ------------------------------------------------------------------
+  var aujourdhui = new Date();
+  var NOEL = aujourdhui.getFullYear() === 2026 && aujourdhui.getMonth() === 11;
+
+  if (NOEL) {
+    SCENARIOS.push(
+      [{
+        shell: "bash", cmd: "echo \"Joyeux Noël !\"",
+        out: [["Joyeux Noël !", "ok"]],
+        mood: "happy", say: "Joyeux Noël ! 🎄",
+      }],
+      [{
+        shell: "bash", cmd: "sudo apt install sapin",
+        out: [["[sudo] Mot de passe de tech : ", "out"]],
+        password: true,
+        out2: [
+          ["Lecture des listes de paquets... Fait", "out"],
+          ["Paquets : sapin guirlande boules", "out"],
+          ["Paramétrage de sapin (2026) ...", "out"],
+          ["Sapin installé et décoré ✔", "ok"],
+        ],
+        mood: "happy", say: "il est beau ! 🎄",
+      }],
+      [{
+        shell: "bash", cmd: "ping -c 2 pere-noel.laponie",
+        out: [
+          ["64 octets de pere-noel : ttl=24", "out"],
+          ["64 octets de pere-noel : ttl=24", "out"],
+          ["2 transmis, 2 reçus, 0 % perdus", "ok"],
+        ],
+        mood: "happy", say: "il est en route 🦌",
+      }],
+      [{
+        shell: "ps", cmd: "Get-ChildItem C:\\Cadeaux",
+        out: [
+          ["Name", "head"],
+          ["----", "head"],
+          ["diplome-TSSR.pdf", "out"],
+          ["contrat-alternance.docx", "out"],
+        ],
+        mood: "happy", say: "les plus beaux cadeaux 🎁",
+      }]
+    );
+    var VOEUX = ["Joyeux Noël ! 🎄", "Ho ho ho ! 🎅", "Bonnes fêtes ! ✨"];
+    GREETINGS = GREETINGS.concat(VOEUX, VOEUX);
+  }
+
+  // Ajoute les décors de Noël dans le SVG (appelé seulement si NOEL)
+  function habillerNoel(svg) {
+    var NS = "http://www.w3.org/2000/svg";
+    function dessin(markup) {
+      var doc = new DOMParser().parseFromString('<svg xmlns="' + NS + '">' + markup + "</svg>", "image/svg+xml");
+      var g = document.createElementNS(NS, "g");
+      Array.prototype.slice.call(doc.documentElement.childNodes).forEach(function (n) { g.appendChild(document.importNode(n, true)); });
+      return g;
+    }
+
+    // lumières qui clignotent (coupées si « réduire les animations », règle déjà dans le SVG)
+    var style = svg.querySelector("style");
+    if (style) style.textContent += ".bo-noel-led{animation:bo-noel 1.4s steps(1) infinite}@keyframes bo-noel{50%{opacity:.3}}";
+
+    // pull de Noël : rouge, col bordeaux, frise blanche et flocons
+    var couleurs = { "bo-hoodie": ["#f87171", "#dc2626", "#7f1d1d"], "bo-sleeve": ["#ef4444", "#991b1b"] };
+    Object.keys(couleurs).forEach(function (id) {
+      var stops = svg.querySelectorAll("#" + id + " stop");
+      couleurs[id].forEach(function (c, i) { if (stops[i]) stops[i].setAttribute("stop-color", c); });
+    });
+    var col = svg.querySelector('#bo-body path[fill="#9b1456"]');
+    if (col) col.setAttribute("fill", "#7f1d1d");
+    var frise = "M214 288";
+    for (var x = 214; x < 316; x += 8) frise += " L" + (x + 4) + " 282 L" + (x + 8) + " 288";
+    var head = svg.querySelector("#bo-head");
+    head.parentNode.insertBefore(dessin(
+      '<path d="' + frise + '" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" opacity="0.85"/>' +
+      '<text x="224" y="262" font-size="11" fill="#fff" opacity="0.85" text-anchor="middle">❄</text>' +
+      '<text x="306" y="262" font-size="11" fill="#fff" opacity="0.85" text-anchor="middle">❄</text>'
+    ), head);
+
+    // bonnet de Père Noël, posé sous le casque audio (il bouge avec la tête)
+    var casque = head.querySelector('path[stroke="url(#bo-band)"]');
+    head.insertBefore(dessin(
+      '<path d="M226 94 C228 58 258 40 288 46 C312 50 330 68 340 98 C330 86 318 78 306 76 L306 94 Z" fill="#dc2626"/>' +
+      '<path d="M288 46 C312 50 330 68 340 98 C328 82 314 70 296 66 Z" fill="#991b1b" opacity="0.6"/>' +
+      '<rect x="218" y="86" width="96" height="16" rx="8" fill="#f8fafc"/>' +
+      '<rect x="218" y="96" width="96" height="6" rx="3" fill="#cbd5e1" opacity="0.6"/>' +
+      '<circle cx="341" cy="101" r="8.5" fill="#f8fafc"/>' +
+      '<circle cx="339" cy="98" r="3" fill="#fff"/>'
+    ), casque);
+
+    // guirlande lumineuse sur le haut de l'écran
+    var guirlande = '<path d="M22 120 Q45 132 68 120 Q91 132 114 120 Q137 132 160 120 Q181 131 198 120" fill="none" stroke="#166534" stroke-width="1.6"/>';
+    var ampoules = [[33, 125], [45, 126], [57, 125], [79, 125], [91, 126], [103, 125], [125, 125], [137, 126], [149, 125], [171, 125], [183, 126], [192, 123]];
+    var teintes = ["#ef4444", "#facc15", "#22c55e", "#60a5fa", "#f472b6"];
+    ampoules.forEach(function (p, i) {
+      guirlande += '<circle class="bo-noel-led" style="animation-delay:' + (i % 3) * 0.45 + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="2.6" fill="' + teintes[i % teintes.length] + '"/>';
+    });
+    var ecran = svg.querySelector('rect[fill="url(#bo-screen)"]');
+    ecran.parentNode.insertBefore(dessin(guirlande), ecran.nextSibling);
+
+    // cadeau sur le bureau, à gauche de l'écran
+    svg.insertBefore(dessin(
+      '<rect x="24" y="280" width="30" height="21" rx="2" fill="#16a34a"/>' +
+      '<rect x="22" y="276" width="34" height="7" rx="2" fill="#22c55e"/>' +
+      '<rect x="36" y="276" width="6" height="25" fill="#facc15"/>' +
+      '<path d="M39 276 C30 266 24 272 32 276 Z M39 276 C48 266 54 272 46 276 Z" fill="#facc15"/>'
+    ), svg.querySelector("#bo-bubble"));
+
+    // la plante devient un petit sapin : boules et étoile (elles se balancent avec elle)
+    var plante = svg.querySelector(".bo-sway");
+    if (plante) plante.appendChild(dessin(
+      '<circle cx="440" cy="258" r="3" fill="#ef4444"/>' +
+      '<circle cx="452" cy="271" r="3" fill="#facc15"/>' +
+      '<circle cx="461" cy="250" r="2.6" fill="#60a5fa"/>' +
+      '<circle cx="447" cy="281" r="2.6" fill="#f472b6"/>' +
+      '<text x="438" y="236" font-size="12" fill="#facc15" text-anchor="middle">★</text>'
+    ));
+  }
+
+  // ------------------------------------------------------------------
   // Les humeurs : forme de la bouche, hauteur des sourcils, paupières
   // ------------------------------------------------------------------
   var MOODS = {
@@ -611,6 +733,9 @@
         var svg = document.importNode(doc.documentElement, true);
         img.classList.forEach(function (c) { svg.classList.add(c); });
         img.replaceWith(svg);
+        if (NOEL) {
+          try { habillerNoel(svg); } catch (e) { console.warn("bonhomme.js : décor de Noël ignoré", e); }
+        }
         if (reduceMotion) startStill(svg);
         else start(svg);
       })

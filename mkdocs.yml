@@ -79,7 +79,7 @@ extra_javascript:
   - javascripts/animations.js
   - javascripts/home.js?v=20261127-1
   - javascripts/calculatrice-ip.js?v=20261207-1
-  - javascripts/bonhomme.js
+  - javascripts/bonhomme.js?v=20261210-1
   - javascripts/retro.js?v=20261105-4
   - javascripts/tableaux-mobile.js?v=20261108-1
   - javascripts/menu-anime.js?v=20261123-1
