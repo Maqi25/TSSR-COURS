@@ -65,6 +65,8 @@ extra_css:
   - stylesheets/arbo.css?v=20261207-2
 
 extra_javascript:
+  # Nouvel an : écran « Bonne année 2027 » au chargement, actif seulement les 1er et 2 janvier 2027
+  - javascripts/bonne-annee.js?v=20261210-1
   # compte en premier : il doit voir toutes les écritures des autres scripts
   - javascripts/compte-config.js?v=20261125-2
   - javascripts/compte.js?v=20261206-6
