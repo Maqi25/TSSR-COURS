@@ -468,3 +468,162 @@ html[data-tssr-habillage="plage"] .md-sidebar--primary .md-nav__item--active > .
   html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut-icon,
   html[data-tssr-habillage="plage"] .md-typeset .tssr-home-micon { transition: none; }
 }
+
+/* ====================================================================
+   Noël : cadres transparents (verre givré léger) pour voir la forêt
+   ==================================================================== */
+html[data-tssr-habillage="noel"] {
+  --tssr-givre: rgba(8, 20, 42, 0.22);
+  --tssr-givre-carte: rgba(255, 255, 255, 0.04);
+  --tssr-givre-bord: rgba(255, 255, 255, 0.16);
+}
+html[data-tssr-habillage="noel"] [data-md-color-scheme="default"] {
+  --tssr-givre: rgba(255, 255, 255, 0.3);
+  --tssr-givre-carte: rgba(255, 255, 255, 0.28);
+  --tssr-givre-bord: rgba(255, 255, 255, 0.55);
+}
+/* grands cadres : barre du haut, menu, contenu, pied de page */
+html[data-tssr-habillage="noel"] .md-header,
+html[data-tssr-habillage="noel"] .md-sidebar--primary .md-sidebar__scrollwrap,
+html[data-tssr-habillage="noel"] .md-content,
+html[data-tssr-habillage="noel"] .md-footer,
+html[data-tssr-habillage="noel"] .md-footer-meta {
+  background-color: var(--tssr-givre) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(3px);
+          backdrop-filter: blur(3px);
+  border-color: var(--tssr-givre-bord);
+}
+/* cadres de l'accueil : panneaux, raccourcis, modules, mémos, horloge */
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-panel,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-module,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-tc,
+html[data-tssr-habillage="noel"] .tssr-proverbe,
+html[data-tssr-habillage="noel"] .md-footer__link {
+  background-color: var(--tssr-givre-carte) !important;
+  border-color: var(--tssr-givre-bord);
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+}
+/* texte lisible sur la forêt */
+html[data-tssr-habillage="noel"] [data-md-color-scheme="slate"] .md-content {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut:hover,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-module:hover,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ====================================================================
+   Noël : icônes en relief 3D rouge / vert / or, chapeau de neige
+   ==================================================================== */
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut { --noel-a: #f87171; --noel-b: #b91c1c; }
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo.is-ps,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo.is-prog,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut:nth-child(2),
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut:nth-child(4) { --noel-a: #4ade80; --noel-b: #15803d; }
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo.is-glo,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo.is-add,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut:nth-child(3) { --noel-a: #fde68a; --noel-b: #d97706; }
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo { --mc: var(--noel-b); }
+
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo .tssr-home-memo-icon,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut-icon:not(.is-3d) {
+  position: relative;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.65), transparent 45%),
+    linear-gradient(155deg, var(--noel-a), var(--noel-b));
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.5),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.3),
+    0 4px 0 color-mix(in srgb, var(--noel-b) 55%, #000),
+    0 12px 18px -8px color-mix(in srgb, var(--noel-b) 85%, transparent);
+  transform: perspective(300px) rotateX(10deg);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+/* neige posée sur la pastille */
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo .tssr-home-memo-icon::before,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut-icon:not(.is-3d)::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 6%;
+  right: 6%;
+  height: 9px;
+  border-radius: 8px 8px 50% 50% / 8px 8px 6px 6px;
+  background:
+    radial-gradient(circle at 20% 100%, #fff 3px, transparent 3.5px),
+    radial-gradient(circle at 65% 100%, #fff 4px, transparent 4.5px),
+    linear-gradient(#fff, #e0f2fe);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+  z-index: 1;
+  pointer-events: none;
+}
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo:hover .tssr-home-memo-icon,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut:hover .tssr-home-shortcut-icon:not(.is-3d) {
+  transform: perspective(300px) rotateX(0deg) rotateY(-14deg) translateY(-4px) scale(1.08);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.3),
+    0 7px 0 color-mix(in srgb, var(--noel-b) 55%, #000),
+    0 20px 24px -10px color-mix(in srgb, var(--noel-b) 90%, transparent);
+}
+/* icônes 3D sans pastille : lueur dorée de guirlande */
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut-icon.is-3d img {
+  filter:
+    drop-shadow(0 5px 4px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 10px rgba(250, 204, 21, 0.45));
+}
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut:hover .tssr-home-shortcut-icon.is-3d img {
+  transform: perspective(300px) rotateY(-16deg) translateY(-4px) scale(1.08);
+}
+/* modules : tuile en relief, rouge et vert en alternance */
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-micon {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.45), transparent 50%),
+    linear-gradient(155deg, rgba(239, 68, 68, 0.55), rgba(127, 29, 29, 0.6));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.35),
+    0 3px 0 rgba(60, 10, 10, 0.6),
+    0 8px 12px -6px rgba(250, 204, 21, 0.5);
+  transform: perspective(240px) rotateX(10deg);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-module:nth-child(even) .tssr-home-micon {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.45), transparent 50%),
+    linear-gradient(155deg, rgba(34, 197, 94, 0.55), rgba(20, 83, 45, 0.6));
+}
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-micon img {
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45));
+}
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-module:hover .tssr-home-micon {
+  transform: perspective(240px) rotateY(-16deg) translateY(-3px) scale(1.1);
+}
+/* menu de gauche : icônes 3D avec lueur dorée */
+html[data-tssr-habillage="noel"] .md-sidebar--primary img.tssr-nav-3d,
+html[data-tssr-habillage="noel"] .md-sidebar--primary .tssr-nav-icon {
+  filter:
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 6px rgba(250, 204, 21, 0.35));
+}
+html[data-tssr-habillage="noel"] .md-sidebar--primary .md-nav__item--active > .md-nav__link img.tssr-nav-3d {
+  filter:
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 10px rgba(239, 68, 68, 0.8));
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-tssr-habillage="noel"] .md-typeset .tssr-home-memo-icon,
+  html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut-icon,
+  html[data-tssr-habillage="noel"] .md-typeset .tssr-home-micon { transition: none; }
+}
