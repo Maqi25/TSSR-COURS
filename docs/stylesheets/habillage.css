@@ -656,3 +656,72 @@ html[data-tssr-habillage="noel"] .md-sidebar--primary .md-nav__item--active > .m
       rgba(0,0,0,0.97) 46%, #000 50%);
   }
 }
+
+/* ====================================================================
+   Coucher de soleil : cadres couleur sable, icônes sur pastille transparente
+   ==================================================================== */
+html[data-tssr-habillage="plage"] {
+  --tssr-sable: rgba(120, 82, 52, 0.42);          /* grands cadres */
+  --tssr-sable-carte: rgba(226, 186, 136, 0.14);  /* cartes */
+  --tssr-sable-bord: rgba(240, 206, 160, 0.45);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="default"] {
+  --tssr-sable: rgba(246, 228, 200, 0.82);
+  --tssr-sable-carte: rgba(236, 210, 170, 0.45);
+  --tssr-sable-bord: rgba(196, 150, 98, 0.55);
+}
+html[data-tssr-habillage="plage"] .md-header,
+html[data-tssr-habillage="plage"] .md-sidebar--primary .md-sidebar__scrollwrap,
+html[data-tssr-habillage="plage"] .md-content,
+html[data-tssr-habillage="plage"] .md-footer,
+html[data-tssr-habillage="plage"] .md-footer-meta {
+  background-color: var(--tssr-sable) !important;
+  background-image: none !important;
+  border-color: var(--tssr-sable-bord);
+}
+html[data-tssr-habillage="plage"] .md-sidebar--primary .md-sidebar__scrollwrap,
+html[data-tssr-habillage="plage"] .md-content {
+  border: 1px solid var(--tssr-sable-bord);
+}
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-panel,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-module,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-tc,
+html[data-tssr-habillage="plage"] .tssr-proverbe,
+html[data-tssr-habillage="plage"] .md-footer__link {
+  background-color: var(--tssr-sable-carte) !important;
+  border-color: var(--tssr-sable-bord) !important;
+}
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut:hover,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-module:hover,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo:hover {
+  background-color: rgba(240, 206, 160, 0.26) !important;
+}
+
+/* icônes : pastille de verre transparente (l'icône 3D garde son relief) */
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo .tssr-home-memo-icon,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut-icon:not(.is-3d),
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-micon {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02)) !important;
+  border: 1px solid rgba(255, 236, 210, 0.4);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 6px 14px -8px rgba(60, 25, 10, 0.6) !important;
+}
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo:hover .tssr-home-memo-icon,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut:hover .tssr-home-shortcut-icon:not(.is-3d) {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    0 14px 20px -10px rgba(60, 25, 10, 0.7) !important;
+}
+/* titre « MON ESPACE » du menu et sommaire de droite : même sable */
+html[data-tssr-habillage="plage"] .md-sidebar--primary .md-nav--primary > .md-nav__title,
+html[data-tssr-habillage="plage"] .md-sidebar--secondary .md-nav--secondary > .md-nav__title {
+  background: rgba(150, 105, 66, 0.35) !important;
+  box-shadow: none;
+}
+/* bandeau haut (écran moyen) : le GIF garde toute la hauteur, sans bord en bas */
+@media screen and (min-width: 60.0625em) {
+  html[data-tssr-habillage="plage"] .md-typeset .tssr-home-hero::after { max-width: none; }
+}
