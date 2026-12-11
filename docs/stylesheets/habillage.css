@@ -203,3 +203,9 @@ html[data-tssr-habillage="noel"] .md-header::after {
 .tssr-hab-msg:empty { display: none; }
 .tssr-hab-msg.is-ok { color: #16a34a; }
 .tssr-hab-msg.is-erreur { color: #ef4444; }
+
+/* Noël : le bandeau d'accueil reste immobile (pas d'inclinaison 3D au passage de la souris) */
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-hero {
+  transform: none !important;
+  transition: none;
+}
