@@ -209,3 +209,46 @@ html[data-tssr-habillage="noel"] .md-typeset .tssr-home-hero {
   transform: none !important;
   transition: none;
 }
+
+/* Noël : vidéo en fond du bandeau d'accueil (ajoutée par habillage.js si
+   docs/assets/videos/noel.mp4 existe). Elle apparaît en fondu une fois lancée ;
+   avant, et sans vidéo, la forêt dessinée reste visible. */
+.md-typeset .tssr-home-hero > .tssr-hab-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  max-width: none;
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: stretch;
+  align-self: stretch;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.md-typeset .tssr-home-hero > .tssr-hab-video.is-lancee { opacity: 1; }
+.tssr-hab-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* voile sombre à gauche (là où est le texte), plus léger à droite */
+.tssr-hab-video span {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 11, 31, 0.78) 0%, rgba(4, 11, 31, 0.5) 45%, rgba(4, 11, 31, 0.15) 100%),
+    linear-gradient(0deg, rgba(4, 11, 31, 0.35) 0%, transparent 30%);
+}
+@media screen and (max-width: 60em) {
+  .tssr-hab-video span { background: rgba(4, 11, 31, 0.55); }
+}
+
+/* Noël, bandeau réduit (bandeau.js) : on montre le ciel de nuit et le haut des sapins, pas la neige du sol */
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-hero.is-reduit {
+  background:
+    linear-gradient(90deg, rgba(4, 11, 31, 0.6), rgba(4, 11, 31, 0.2)),
+    url("../assets/images/foret-sapins.svg") center 62% / cover no-repeat,
+    #0c2146;
+}

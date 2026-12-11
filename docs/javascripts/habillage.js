@@ -62,6 +62,41 @@
     // prévient les autres scripts (la neige de flocons.js démarre ou s'arrête)
     document.dispatchEvent(new CustomEvent("tssr-habillage", { detail: id }));
     if (majMenu) majMenu();
+    videoNoel();
+  }
+
+  // Habillage Noël : vidéo en fond du bandeau d'accueil (muette, en boucle).
+  // Fichier : docs/assets/videos/noel.mp4 (vidéo libre de droits, quelques Mo).
+  // S'il n'existe pas, ou si « réduire les animations » / « économie de
+  // données » est activé, on garde simplement la forêt dessinée.
+  function videoNoel() {
+    var hero = document.querySelector(".tssr-home-hero");
+    if (!hero) {
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", videoNoel, { once: true });
+      return;
+    }
+    var deja = hero.querySelector(".tssr-hab-video");
+    if (actuel !== "noel") { if (deja) deja.remove(); return; }
+    if (deja) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+
+    var boite = document.createElement("div");
+    boite.className = "tssr-hab-video";
+    boite.setAttribute("aria-hidden", "true");
+    var v = document.createElement("video");
+    v.muted = true; v.defaultMuted = true;
+    v.autoplay = true; v.loop = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", "");
+    v.preload = "auto";
+    v.src = base() + "/assets/videos/noel.mp4";
+    v.addEventListener("error", function () { boite.remove(); });          // pas de fichier : la forêt reste
+    v.addEventListener("playing", function () { boite.classList.add("is-lancee"); });
+    boite.appendChild(v);
+    boite.appendChild(document.createElement("span"));                    // voile pour la lisibilité du texte
+    hero.insertBefore(boite, hero.firstChild);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { /* lecture auto refusée : la forêt reste visible */ });
   }
 
   // 1. tout de suite, avant l'affichage : le dernier habillage connu

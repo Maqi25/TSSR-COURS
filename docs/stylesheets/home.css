@@ -1170,3 +1170,54 @@
   .md-typeset .tssr-home-memo:active { animation: none; }
   .md-typeset .tssr-home-memo::after { display: none; }
 }
+
+/* --------------------------------------------------------------------
+   Bandeau réductible (bouton « — / + » ajouté par javascripts/bandeau.js)
+   -------------------------------------------------------------------- */
+.md-typeset .tssr-home-hero > .tssr-bandeau-btn {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(4, 11, 31, 0.55);
+  color: #fff;
+  font: 700 0.85rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.md-typeset .tssr-home-hero > .tssr-bandeau-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.08);
+}
+@media screen and (min-width: 60em) {
+  .md-typeset .tssr-home-hero > .tssr-bandeau-btn { grid-column: auto; grid-row: auto; }
+}
+
+/* bandeau replié : une fine barre avec seulement la salutation */
+.md-typeset .tssr-home-hero.is-reduit {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+  padding-right: 3rem;
+}
+.md-typeset .tssr-home-hero.is-reduit > *:not(.tssr-home-title):not(.tssr-bandeau-btn) { display: none !important; }
+.md-typeset .tssr-home-hero.is-reduit::after { display: none; }
+.md-typeset .tssr-home-hero.is-reduit > .tssr-home-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.md-typeset .tssr-home-hero.is-reduit > .tssr-bandeau-btn { top: 50%; transform: translateY(-50%); }
+.md-typeset .tssr-home-hero.is-reduit > .tssr-bandeau-btn:hover { transform: translateY(-50%) scale(1.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .tssr-home-hero > .tssr-bandeau-btn { transition: none; }
+}
