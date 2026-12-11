@@ -928,3 +928,201 @@ html[data-tssr-habillage="an2027"] .md-sidebar--primary .md-nav__item--active > 
   html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-shortcut-icon,
   html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-micon { transition: none; }
 }
+
+/* ====================================================================
+   Coucher de soleil (thème sombre) : cadres « néon du couchant »
+   cartes prune, bord orange lumineux, vague rose-orangé en haut à droite.
+   Le bandeau d'accueil (GIF) et le calendrier ne sont PAS concernés.
+   ==================================================================== */
+html[data-tssr-habillage="plage"] {
+  --soir-vague: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23f472b6' stop-opacity='0'/%3E%3Cstop offset='.55' stop-color='%23f472b6' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%23fb923c' stop-opacity='.95'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' x2='0' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f472b6' stop-opacity='.28'/%3E%3Cstop offset='1' stop-color='%23f472b6' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 92 C 80 88, 130 62, 200 12 L200 100 L0 100 Z' fill='url(%23f)'/%3E%3Cpath d='M0 92 C 80 88, 130 62, 200 12' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3C/svg%3E");
+  --soir-carte: linear-gradient(165deg, rgba(78, 26, 66, 0.88) 0%, rgba(42, 14, 50, 0.92) 55%, rgba(28, 10, 38, 0.94) 100%);
+  --soir-bord: rgba(251, 146, 60, 0.85);
+  --soir-lueur:
+    0 0 0 1px rgba(250, 204, 21, 0.12) inset,
+    0 0 16px -2px rgba(249, 115, 22, 0.55),
+    inset 0 0 22px -10px rgba(244, 114, 182, 0.6);
+}
+
+/* fond du site : ciel du soir sombre, grand soleil en haut à droite, lueur à l'horizon */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .tssr-bg__img {
+  background:
+    radial-gradient(circle at 86% 4%, #fdba74 0, #fb923c 7%, #f43f5e 13%, rgba(244, 63, 94, 0.35) 17%, transparent 24%),
+    radial-gradient(ellipse 60% 6% at 50% 100%, rgba(251, 146, 60, 0.85), transparent 70%),
+    radial-gradient(ellipse 120% 35% at 50% 100%, rgba(190, 24, 93, 0.55), transparent 70%),
+    linear-gradient(180deg, #150b2b 0%, #24103f 45%, #3d1450 75%, #5a1748 100%);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .tssr-bg__veil {
+  background: linear-gradient(180deg, rgba(15, 6, 30, 0.2) 0%, rgba(15, 6, 30, 0.1) 100%);
+}
+
+/* grands cadres : verre prune sombre, liseré orangé */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-header,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-sidebar--primary .md-sidebar__scrollwrap,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-content,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-footer,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-footer-meta {
+  background-color: rgba(22, 9, 34, 0.62) !important;
+  border-color: rgba(251, 146, 60, 0.35) !important;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-sidebar--primary .md-nav--primary > .md-nav__title {
+  background: rgba(251, 146, 60, 0.08) !important;
+}
+
+/* panneaux de l'accueil (Mes modules, Mes mémos…) : grand cadre au bord doré lumineux */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-panel {
+  background: linear-gradient(170deg, rgba(58, 20, 58, 0.82), rgba(26, 10, 36, 0.88)) !important;
+  border: 2px solid rgba(251, 191, 36, 0.75) !important;
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 0 26px -4px rgba(249, 115, 22, 0.6),
+    inset 0 0 40px -20px rgba(244, 114, 182, 0.6);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-panelhead h2::after {
+  background: linear-gradient(90deg, #f97316, #facc15);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-panelhead > a {
+  color: #fb923c !important;
+}
+
+/* cartes : modules, mémos, raccourcis, « reprendre », épreuves du QCM */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-module,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-memo,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-shortcut,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-recent-item {
+  background: var(--soir-vague) right top / 72% 75% no-repeat, var(--soir-carte) !important;
+  border: 1.5px solid var(--soir-bord) !important;
+  border-radius: 16px;
+  box-shadow: var(--soir-lueur);
+  color: #fff;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-module:hover,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-memo:hover,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-shortcut:hover,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-recent-item:hover {
+  border-color: #fbbf24 !important;
+  box-shadow:
+    0 0 0 1px rgba(250, 204, 21, 0.25) inset,
+    0 0 24px 0 rgba(249, 115, 22, 0.6),
+    inset 0 0 26px -8px rgba(244, 114, 182, 0.7);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-module b,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-memo b,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-shortcut b {
+  color: #fff;
+}
+/* numéro du module : orange, avec un trait de séparation */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-num {
+  font-size: 0.85rem;
+  color: #fb923c;
+  padding-right: 0.45rem;
+  border-right: 1px solid rgba(251, 146, 60, 0.45);
+  text-shadow: 0 0 8px rgba(249, 115, 22, 0.5);
+}
+/* icônes : sans pastille, juste l'objet 3D avec son ombre */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-micon,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-memo .tssr-home-memo-icon,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-shortcut-icon:not(.is-3d) {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-micon {
+  width: 2.3rem;
+  height: 2.3rem;
+  font-size: 1.5rem;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-micon img {
+  width: 2.2rem;
+  height: 2.2rem;
+  filter: drop-shadow(0 4px 4px rgba(20, 5, 20, 0.6)) drop-shadow(0 0 8px rgba(244, 114, 182, 0.35));
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-memo .tssr-home-memo-icon img,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-shortcut-icon img {
+  filter: drop-shadow(0 4px 4px rgba(20, 5, 20, 0.6)) drop-shadow(0 0 8px rgba(244, 114, 182, 0.35));
+}
+/* badges : Terminé vert lumineux, En cours orange, dates en pastille sombre */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .tssr-statut--termine {
+  background: linear-gradient(180deg, #22c55e, #15803d);
+  box-shadow: 0 0 0 1px rgba(134, 239, 172, 0.6) inset, 0 0 10px rgba(34, 197, 94, 0.55);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .tssr-statut--en-cours {
+  background: linear-gradient(180deg, #fb923c, #ea580c);
+  box-shadow: 0 0 0 1px rgba(253, 186, 116, 0.7) inset, 0 0 12px rgba(249, 115, 22, 0.7);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .tssr-statut--verrouille {
+  background: rgba(30, 20, 40, 0.85);
+  color: #f3e8ff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-home-module.is-verrouille {
+  filter: none;
+  opacity: 1;
+}
+
+/* QCM examen : épreuves CCP en cadres néon rose → violet → cyan */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .qcm-carte {
+  border: 2px solid transparent;
+  border-radius: 22px;
+  background:
+    var(--soir-vague) right top / 60% 34% no-repeat padding-box,
+    linear-gradient(170deg, rgba(48, 18, 56, 0.94), rgba(24, 10, 36, 0.96)) padding-box,
+    linear-gradient(140deg, #f472b6, #a855f7 45%, #22d3ee) border-box;
+  box-shadow: 0 0 22px -6px rgba(168, 85, 247, 0.6), 0 0 30px -12px rgba(34, 211, 238, 0.5);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .qcm-carte h3 {
+  font-size: 1.1rem;
+  color: #fff;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .qcm-carte ul li::marker {
+  color: #fb923c;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .qcm-carte .qcm-meta,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .qcm-carte .qcm-meilleur {
+  padding: 0.45rem 0.7rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .qcm-carte .qcm-meilleur {
+  font-weight: 700;
+  background: linear-gradient(90deg, rgba(120, 70, 10, 0.45), rgba(60, 30, 10, 0.35));
+  border-color: rgba(250, 204, 21, 0.25);
+}
+
+/* boutons principaux : pilule orange lumineuse */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #f97316, #fb923c 60%, #fbbf24) !important;
+  box-shadow: 0 0 0 1px rgba(253, 230, 138, 0.6) inset, 0 0 18px -2px rgba(249, 115, 22, 0.7);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .qcm-carte .md-button--primary {
+  align-self: stretch;
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 0.6rem 1rem;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .qcm-carte .md-button--primary::after {
+  content: "  →";
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .md-button--primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 0 0 1px rgba(253, 230, 138, 0.8) inset, 0 0 26px 0 rgba(249, 115, 22, 0.8);
+}
+/* soleil du fond : disque net (taille fixe) avec un halo, comme sur la maquette */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .tssr-bg__img {
+  filter: none;
+  background:
+    radial-gradient(circle 150px at 84% 7%, #fed7aa 0, #fb923c 45%, #f43f5e 96%, transparent 100%),
+    radial-gradient(circle 280px at 84% 7%, rgba(244, 63, 94, 0.35), transparent 70%),
+    radial-gradient(ellipse 60% 6% at 50% 100%, rgba(251, 146, 60, 0.85), transparent 70%),
+    radial-gradient(ellipse 120% 35% at 50% 100%, rgba(190, 24, 93, 0.55), transparent 70%),
+    linear-gradient(180deg, #150b2b 0%, #24103f 45%, #3d1450 75%, #5a1748 100%);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .qcm-carte .md-button--primary {
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
