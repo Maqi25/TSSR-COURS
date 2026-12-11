@@ -323,3 +323,148 @@ html[data-tssr-habillage="plage"] .md-header::after {
   background: linear-gradient(90deg, transparent, #a855f7, #f472b6, #fb923c, #facc15, transparent);
   background-size: 200% 100%;
 }
+
+/* Coucher de soleil : le GIF entier (tête du promeneur jamais coupée).
+   L'image est carrée : on la cale sur toute la hauteur du bandeau, en haut à droite. */
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-hero::after {
+  background-size: auto 100%;
+  background-position: right top;
+}
+@media screen and (max-width: 60em) {
+  html[data-tssr-habillage="plage"] .md-typeset .tssr-home-hero::after {
+    left: 50%;
+    width: min(22rem, 100%);
+    transform: translateX(-50%);
+    background-size: contain;
+    background-position: center top;
+    -webkit-mask-image:
+      linear-gradient(180deg, transparent 0%, #000 8%),
+      linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image:
+      linear-gradient(180deg, transparent 0%, #000 8%),
+      linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+            mask-composite: intersect;
+  }
+}
+@media screen and (max-width: 60em) {
+  /* le GIF posé en bas du bandeau : pas de vide dessous, la tête dans la zone nette */
+  html[data-tssr-habillage="plage"] .md-typeset .tssr-home-hero::after {
+    background-position: center bottom;
+  }
+}
+@media screen and (max-width: 60em) {
+  /* zone du GIF carrée et réservée sous le texte, sans vide */
+  html[data-tssr-habillage="plage"] .md-typeset .tssr-home-hero {
+    padding-bottom: calc(min(22rem, 100%) + 0.5rem);
+  }
+  html[data-tssr-habillage="plage"] .md-typeset .tssr-home-hero::after {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* ====================================================================
+   Coucher de soleil : icônes en relief 3D, couleurs du soir
+   (raccourcis, mémos, modules, menu de gauche)
+   ==================================================================== */
+html[data-tssr-habillage="plage"] {
+  --tssr-soir-1: #fb923c;   /* orange */
+  --tssr-soir-2: #f472b6;   /* rose */
+  --tssr-soir-3: #a855f7;   /* violet */
+  --tssr-soir-4: #facc15;   /* or */
+}
+
+/* --- pastilles « bonbon » en relief : reflet en haut, ombre en bas, socle --- */
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo .tssr-home-memo-icon,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut-icon:not(.is-3d) {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.7), transparent 45%),
+    linear-gradient(155deg, var(--soir-a), var(--soir-b));
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -4px 8px rgba(80, 20, 60, 0.35),
+    0 4px 0 color-mix(in srgb, var(--soir-b) 60%, #3b0d2e),
+    0 12px 18px -8px color-mix(in srgb, var(--soir-b) 80%, transparent);
+  transform: perspective(300px) rotateX(10deg);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+/* une teinte du couchant par carte */
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut { --soir-a: #fdba74; --soir-b: #ea580c; }
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo.is-ps,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut:nth-child(4) { --soir-a: #d8b4fe; --soir-b: #9333ea; }
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo.is-bash,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut:nth-child(2) { --soir-a: #fda4af; --soir-b: #e11d48; }
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo.is-glo,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut:nth-child(3) { --soir-a: #fde68a; --soir-b: #f59e0b; }
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo.is-add  { --soir-a: #f9a8d4; --soir-b: #db2777; }
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo.is-prog,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo.is-memo { --soir-a: #c4b5fd; --soir-b: #7c3aed; }
+/* les mémos reprennent la teinte pour leur survol */
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo { --mc: var(--soir-b); }
+
+/* survol : la pastille se redresse et sort de la carte */
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo:hover .tssr-home-memo-icon,
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut:hover .tssr-home-shortcut-icon:not(.is-3d) {
+  transform: perspective(300px) rotateX(0deg) rotateY(-14deg) translateY(-4px) scale(1.08);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -4px 8px rgba(80, 20, 60, 0.35),
+    0 7px 0 color-mix(in srgb, var(--soir-b) 60%, #3b0d2e),
+    0 20px 24px -10px color-mix(in srgb, var(--soir-b) 90%, transparent);
+}
+
+/* --- icônes 3D sans pastille (« Mes cours », « Fiches ») : halo couchant --- */
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut-icon.is-3d img {
+  filter:
+    drop-shadow(0 5px 4px rgba(60, 10, 40, 0.45))
+    drop-shadow(0 0 10px rgba(251, 146, 60, 0.45));
+}
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut:hover .tssr-home-shortcut-icon.is-3d img {
+  transform: perspective(300px) rotateY(-16deg) translateY(-4px) scale(1.08);
+}
+
+/* --- icônes des modules : petite tuile en relief --- */
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-micon {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.45), transparent 50%),
+    linear-gradient(155deg, rgba(251, 146, 60, 0.45), rgba(168, 85, 247, 0.45));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -3px 5px rgba(60, 10, 40, 0.35),
+    0 3px 0 rgba(90, 30, 70, 0.6),
+    0 8px 12px -6px rgba(244, 114, 182, 0.6);
+  transform: perspective(240px) rotateX(10deg);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-micon img {
+  filter: drop-shadow(0 3px 2px rgba(60, 10, 40, 0.45));
+}
+html[data-tssr-habillage="plage"] .md-typeset .tssr-home-module:hover .tssr-home-micon {
+  transform: perspective(240px) rotateY(-16deg) translateY(-3px) scale(1.1);
+}
+
+/* --- menu de gauche : icônes 3D dorées par le soleil --- */
+html[data-tssr-habillage="plage"] .md-sidebar--primary img.tssr-nav-3d,
+html[data-tssr-habillage="plage"] .md-sidebar--primary .tssr-nav-icon {
+  filter:
+    drop-shadow(0 3px 2px rgba(60, 10, 40, 0.5))
+    drop-shadow(0 0 6px rgba(251, 146, 60, 0.35));
+}
+html[data-tssr-habillage="plage"] .md-sidebar--primary .md-nav__item--active > .md-nav__link img.tssr-nav-3d {
+  filter:
+    drop-shadow(0 3px 2px rgba(60, 10, 40, 0.5))
+    drop-shadow(0 0 10px rgba(250, 204, 21, 0.7));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-tssr-habillage="plage"] .md-typeset .tssr-home-memo-icon,
+  html[data-tssr-habillage="plage"] .md-typeset .tssr-home-shortcut-icon,
+  html[data-tssr-habillage="plage"] .md-typeset .tssr-home-micon { transition: none; }
+}

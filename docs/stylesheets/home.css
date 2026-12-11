@@ -1221,3 +1221,35 @@
 @media (prefers-reduced-motion: reduce) {
   .md-typeset .tssr-home-hero > .tssr-bandeau-btn { transition: none; }
 }
+
+/* --------------------------------------------------------------------
+   Page d'accueil : pied de page compact (« Suivant → Programme » et
+   « Made with Material for MkDocs » prennent beaucoup moins de hauteur)
+   -------------------------------------------------------------------- */
+body:has(.tssr-home) .md-footer__inner {
+  padding: 0.15rem 0.6rem;
+}
+body:has(.tssr-home) .md-footer__link {
+  margin: 0.2rem 0;
+  padding: 0.25rem 0.7rem;
+  min-height: 0;
+}
+body:has(.tssr-home) .md-footer__title {
+  font-size: 0.72rem;
+  line-height: 1.3;
+}
+body:has(.tssr-home) .md-footer__direction {
+  font-size: 0.55rem;
+  position: static;
+  margin: 0;
+  opacity: 0.75;
+}
+body:has(.tssr-home) .md-footer__button {
+  margin: 0.1rem;
+  padding: 0.2rem;
+}
+body:has(.tssr-home) .md-footer-meta__inner {
+  padding: 0.15rem 0.6rem;
+}
+body:has(.tssr-home) .md-footer-meta__inner > * { margin: 0.15rem 0.4rem; }
+body:has(.tssr-home) .md-copyright { font-size: 0.55rem; margin: 0.15rem 0.4rem; }
