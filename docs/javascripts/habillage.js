@@ -38,6 +38,11 @@
       pret: true,
     },
     {
+      id: "plage", nom: "Coucher de soleil", desc: "Plage au soleil couchant, avec un promeneur animé",
+      apercu: "url({base}/assets/images/plage-coucher-soleil.gif) center 35% / cover, #e0735f",
+      pret: true,
+    },
+    {
       id: "an2027", nom: "Nouvel an 2027", desc: "Nuit dorée, feux d'artifice et paillettes",
       apercu: "linear-gradient(160deg, #0b0a1f 0%, #312e81 55%, #facc15 100%)",
       pret: false,
