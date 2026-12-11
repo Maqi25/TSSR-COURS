@@ -1126,3 +1126,133 @@ html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .qc
   white-space: nowrap;
   font-size: 0.75rem;
 }
+
+/* Noël : arrière-plan « montagnes enneigées la nuit » (lune, sommets enneigés, sapins)
+   à la place de la forêt (foret-sapins.svg reste disponible). */
+html[data-tssr-habillage="noel"] .tssr-bg__img {
+  background: url("../assets/images/montagnes-enneigees.svg") center bottom / cover no-repeat, #0e1f45;
+}
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-hero {
+  background:
+    linear-gradient(100deg, rgba(6, 13, 36, 0.75) 0%, rgba(6, 13, 36, 0.35) 45%, rgba(6, 13, 36, 0) 75%),
+    url("../assets/images/montagnes-enneigees.svg") center 78% / cover no-repeat,
+    #0e1f45;
+}
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-hero.is-reduit {
+  background:
+    linear-gradient(100deg, rgba(6, 13, 36, 0.75) 0%, rgba(6, 13, 36, 0.35) 60%),
+    url("../assets/images/montagnes-enneigees.svg") center 45% / cover no-repeat,
+    #0e1f45;
+}
+
+/* ====================================================================
+   Coucher de soleil (thème sombre) : le même style de carte sur TOUT le site
+   (pages de cours, modules, TP, mémos…) : prune, bord orange lumineux, vague.
+   ==================================================================== */
+/* cartes des pages (modules d'un cours, sommaires…) */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-card {
+  background: var(--soir-vague) right top / 72% 75% no-repeat, var(--soir-carte) !important;
+  border: 1.5px solid var(--soir-bord) !important;
+  border-radius: 16px;
+  box-shadow: var(--soir-lueur) !important;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-card:hover {
+  border-color: #fbbf24 !important;
+  box-shadow:
+    0 0 0 1px rgba(250, 204, 21, 0.25) inset,
+    0 0 24px 0 rgba(249, 115, 22, 0.6),
+    inset 0 0 26px -8px rgba(244, 114, 182, 0.7) !important;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-card .tssr-card-title { color: #fff; }
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tssr-card .tssr-card-icon {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 2rem;
+  filter: drop-shadow(0 4px 4px rgba(20, 5, 20, 0.6)) drop-shadow(0 0 8px rgba(244, 114, 182, 0.35));
+}
+
+/* encadrés (En clair, Référentiel, À savoir…) et questions dépliables */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .admonition,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset details {
+  background: var(--soir-vague) right top / 45% 60% no-repeat, var(--soir-carte) !important;
+  border: 1.5px solid var(--soir-bord) !important;
+  border-radius: 16px;
+  box-shadow: var(--soir-lueur) !important;
+  overflow: hidden;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .admonition-title,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset summary {
+  background: linear-gradient(90deg, rgba(251, 146, 60, 0.16), rgba(244, 114, 182, 0.06)) !important;
+  border-bottom: 1px solid rgba(251, 146, 60, 0.25);
+  color: #fff;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .admonition-title::before,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset summary::before {
+  background-color: #fb923c !important;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset summary::after {
+  color: #fb923c;
+}
+/* les alertes gardent une touche de leur couleur à gauche */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset :is(.admonition, details):is(.warning, .danger, .failure, .bug) {
+  border-color: #f43f5e !important;
+}
+
+/* tableaux */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset table:not([class]) {
+  background: var(--soir-carte) !important;
+  border: 1.5px solid var(--soir-bord) !important;
+  border-radius: 14px;
+  box-shadow: var(--soir-lueur);
+  overflow: hidden;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background: linear-gradient(90deg, rgba(251, 146, 60, 0.2), rgba(244, 114, 182, 0.1)) !important;
+  color: #fff;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset table:not([class]) td {
+  border-top-color: rgba(251, 146, 60, 0.15) !important;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset table:not([class]) tr:hover {
+  background: rgba(251, 146, 60, 0.06);
+}
+
+/* onglets (contenu à onglets) */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tabbed-set {
+  background: var(--soir-carte);
+  border: 1.5px solid var(--soir-bord);
+  border-radius: 16px;
+  box-shadow: var(--soir-lueur);
+  padding: 0 0.6rem 0.4rem;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tabbed-labels > label {
+  color: rgba(255, 255, 255, 0.7);
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tabbed-set > input:checked + label,
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tabbed-labels > label:hover {
+  color: #fb923c;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset .tabbed-labels::before {
+  background: #fb923c;
+}
+
+/* sommaire de droite (« Sur cette page ») : même verre prune */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-sidebar--secondary .md-sidebar__scrollwrap {
+  background-color: rgba(22, 9, 34, 0.62) !important;
+  background-image: none !important;
+  border: 1px solid rgba(251, 146, 60, 0.35) !important;
+}
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-sidebar--secondary .md-nav--secondary > .md-nav__title {
+  background: rgba(251, 146, 60, 0.08) !important;
+}
+/* titres des pages : souligné orange */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-typeset h2::after {
+  background: linear-gradient(90deg, #f97316, #facc15);
+}
+/* pas de cadre vide à droite quand la page n'a pas de sommaire */
+html[data-tssr-habillage="plage"] [data-md-color-scheme="slate"] .md-sidebar--secondary:not(:has(.md-nav__link)) .md-sidebar__scrollwrap {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}

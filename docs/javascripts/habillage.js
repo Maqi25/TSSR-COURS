@@ -34,7 +34,7 @@
     },
     {
       id: "noel", nom: "Noël", desc: "Forêt de sapins enneigés, neige qui tombe et lumières de fête",
-      apercu: "url({base}/assets/images/foret-sapins.svg) center bottom / cover, #0c2146",
+      apercu: "url({base}/assets/images/montagnes-enneigees.svg) center 70% / cover, #0e1f45",
       pret: true,
     },
     {
