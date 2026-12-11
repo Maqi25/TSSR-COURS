@@ -1,7 +1,8 @@
 /* ==========================================================================
-   flocons.js — il neige sur tout le site pour Noël.
-   Actif uniquement en décembre 2026 : à partir du 1er janvier 2027,
-   le script ne fait plus rien (on peut alors le retirer de mkdocs.yml).
+   flocons.js — il neige sur tout le site avec l'habillage « Noël ».
+   La neige tombe seulement quand l'habillage Noël est choisi dans le
+   bouton « Personnaliser » (habillage.js) ; elle s'arrête dès qu'on
+   change d'habillage, sans recharger la page.
 
    Dessin sur un <canvas> plein écran, posé au-dessus de la page mais
    transparent aux clics. Effet de profondeur : les flocons lointains sont
@@ -11,13 +12,14 @@
 (function () {
   "use strict";
 
-  var maintenant = new Date();
-  if (maintenant.getFullYear() !== 2026 || maintenant.getMonth() !== 11) return;
+  function habillageNoel() {
+    return document.documentElement.getAttribute("data-tssr-habillage") === "noel";
+  }
 
   // Pas d'animation pour les personnes qui ont demandé moins de mouvements
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var canvas, ctx, largeur, hauteur, ratio, flocons = [], temps = 0;
+  var canvas, ctx, largeur, hauteur, ratio, flocons = [], temps = 0, actif = false;
 
   function themeClair() {
     return document.body.getAttribute("data-md-color-scheme") === "default";
@@ -59,6 +61,7 @@
   }
 
   function dessiner() {
+    if (!actif) return;
     temps++;
     ctx.clearRect(0, 0, largeur, hauteur);
 
@@ -107,7 +110,7 @@
   }
 
   function lancer() {
-    if (document.querySelector(".tssr-neige")) return;
+    if (actif || document.querySelector(".tssr-neige")) return;
     canvas = document.createElement("canvas");
     canvas.className = "tssr-neige";
     canvas.setAttribute("aria-hidden", "true");
@@ -115,6 +118,7 @@
     ctx = canvas.getContext("2d");
     if (!ctx) return;
     document.body.appendChild(canvas);
+    actif = true;
 
     var style = document.createElement("style");
     style.textContent = "@media print { .tssr-neige { display: none !important; } }";
@@ -125,9 +129,24 @@
     requestAnimationFrame(dessiner);
   }
 
+  function arreter() {
+    actif = false;
+    window.removeEventListener("resize", redimensionner);
+    if (canvas) canvas.remove();
+    canvas = null;
+    flocons = [];
+  }
+
+  function demarrer() { if (habillageNoel()) lancer(); }
+
+  // changement d'habillage dans le bouton « Personnaliser »
+  document.addEventListener("tssr-habillage", function () {
+    if (habillageNoel()) lancer(); else arreter();
+  });
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", lancer);
+    document.addEventListener("DOMContentLoaded", demarrer);
   } else {
-    lancer();
+    demarrer();
   }
 })();

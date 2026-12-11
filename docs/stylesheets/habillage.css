@@ -155,5 +155,51 @@
 /* ==========================================================================
    Les habillages
    « retro » = l'habillage actuel du site : il n'a besoin d'aucune règle ici.
-   Les règles de « noel » et « an2027 » viendront aux étapes suivantes.
+   « noel » : ci-dessous. « an2027 » viendra à l'étape suivante.
    ========================================================================== */
+
+/* --------------------------------------------------------------------
+   Habillage « Noël » : forêt de sapins enneigés la nuit
+   (image : assets/images/foret-sapins.svg ; neige : flocons.js)
+   -------------------------------------------------------------------- */
+/* fond du site : la forêt remplace la salle futuriste, la grille et les étoiles */
+html[data-tssr-habillage="noel"] .tssr-bg__img {
+  background: url("../assets/images/foret-sapins.svg") center bottom / cover no-repeat, #0c2146;
+  filter: blur(1px) saturate(105%);
+}
+html[data-tssr-habillage="noel"] .tssr-bg .tssr-retro-floor,
+html[data-tssr-habillage="noel"] .tssr-bg .tssr-retro-stars { display: none; }
+html[data-tssr-habillage="noel"] [data-md-color-scheme="slate"] .tssr-bg__img { filter: blur(1px) brightness(0.85); }
+html[data-tssr-habillage="noel"] [data-md-color-scheme="slate"] .tssr-bg__veil {
+  background: linear-gradient(180deg, rgba(4, 10, 28, 0.45) 0%, rgba(4, 10, 28, 0.2) 60%, rgba(4, 10, 28, 0.35) 100%);
+}
+html[data-tssr-habillage="noel"] [data-md-color-scheme="default"] .tssr-bg__veil {
+  background: linear-gradient(180deg, rgba(240, 246, 255, 0.45) 0%, rgba(240, 246, 255, 0.25) 60%, rgba(240, 246, 255, 0.4) 100%);
+}
+
+/* bandeau d'accueil : la forêt, sans grille ni soleil couchant */
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-hero {
+  background:
+    linear-gradient(180deg, rgba(4, 11, 31, 0.7) 0%, rgba(4, 11, 31, 0.35) 45%, rgba(4, 11, 31, 0.05) 75%),
+    url("../assets/images/foret-sapins.svg") center bottom / cover no-repeat,
+    #0c2146;
+  border-color: rgba(250, 204, 21, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+    0 18px 40px -16px rgba(220, 38, 38, 0.55),
+    0 0 60px -30px rgba(34, 197, 94, 0.8);
+}
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-hero > .tssr-retro-floor,
+html[data-tssr-habillage="noel"] .md-typeset .tssr-home-hero::after { display: none; }
+
+/* liseré de la barre du haut : rouge, vert et or */
+html[data-tssr-habillage="noel"] .md-header::after {
+  background: linear-gradient(90deg, transparent, #dc2626, #22c55e, #facc15, #dc2626, transparent);
+  background-size: 200% 100%;
+}
+
+/* message après le choix de l'admin (enregistré / erreur) */
+.tssr-hab-msg { margin: 0.4rem 0 0; font-size: 0.6rem; }
+.tssr-hab-msg:empty { display: none; }
+.tssr-hab-msg.is-ok { color: #16a34a; }
+.tssr-hab-msg.is-erreur { color: #ef4444; }

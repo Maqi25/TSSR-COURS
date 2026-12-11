@@ -42,7 +42,6 @@
     "tssr-visited-pages",
     "tssr-recent-pages",
     "tssr-theme",
-    "tssr-habillage",
     "tssr-avatar",
     "tssr-cartes",
   ];
