@@ -627,3 +627,32 @@ html[data-tssr-habillage="noel"] .md-sidebar--primary .md-nav__item--active > .m
   html[data-tssr-habillage="noel"] .md-typeset .tssr-home-shortcut-icon,
   html[data-tssr-habillage="noel"] .md-typeset .tssr-home-micon { transition: none; }
 }
+
+/* Coucher de soleil (ordinateur) : la zone du GIF fait exactement la taille de
+   l'image (carrée, toute la hauteur), avec un fondu court à gauche :
+   palmiers, rochers et plage bien visibles, plus de démarcation. */
+@media screen and (min-width: 60.0625em) {
+  html[data-tssr-habillage="plage"] .md-typeset .tssr-home-hero::after {
+    left: auto;
+    width: auto;
+    aspect-ratio: 1 / 1;
+    max-width: 60%;
+    background-size: auto 100%;
+    background-position: right top;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 9%, #000 20%);
+            mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.6) 9%, #000 20%);
+  }
+}
+/* fondu doux comme avant, mais progressif (aucun trait visible à gauche) */
+@media screen and (min-width: 60.0625em) {
+  html[data-tssr-habillage="plage"] .md-typeset .tssr-home-hero::after {
+    -webkit-mask-image: linear-gradient(90deg,
+      rgba(0,0,0,0) 0%, rgba(0,0,0,0.03) 6%, rgba(0,0,0,0.1) 12%, rgba(0,0,0,0.22) 18%,
+      rgba(0,0,0,0.4) 24%, rgba(0,0,0,0.6) 30%, rgba(0,0,0,0.78) 36%, rgba(0,0,0,0.9) 41%,
+      rgba(0,0,0,0.97) 46%, #000 50%);
+            mask-image: linear-gradient(90deg,
+      rgba(0,0,0,0) 0%, rgba(0,0,0,0.03) 6%, rgba(0,0,0,0.1) 12%, rgba(0,0,0,0.22) 18%,
+      rgba(0,0,0,0.4) 24%, rgba(0,0,0,0.6) 30%, rgba(0,0,0,0.78) 36%, rgba(0,0,0,0.9) 41%,
+      rgba(0,0,0,0.97) 46%, #000 50%);
+  }
+}

@@ -63,7 +63,7 @@ extra_css:
   - stylesheets/postit.css?v=20261127-1
   - stylesheets/acces.css?v=20261206-1
   - stylesheets/arbo.css?v=20261207-2
-  - stylesheets/habillage.css?v=20261211-13
+  - stylesheets/habillage.css?v=20261211-15
 
 extra_javascript:
   # Nouvel an : écran « Bonne année 2027 » au chargement, actif seulement les 1er et 2 janvier 2027
