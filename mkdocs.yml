@@ -63,7 +63,7 @@ extra_css:
   - stylesheets/postit.css?v=20261127-1
   - stylesheets/acces.css?v=20261206-1
   - stylesheets/arbo.css?v=20261207-2
-  - stylesheets/habillage.css?v=20261211-18
+  - stylesheets/habillage.css?v=20261211-19
 
 extra_javascript:
   # Nouvel an : écran « Bonne année 2027 » au chargement, actif seulement les 1er et 2 janvier 2027
@@ -74,7 +74,7 @@ extra_javascript:
   - javascripts/activite.js?v=20261127-1
   - javascripts/mermaid-survol.js?v=20261208-1
   - javascripts/theme.js?v=20261123-2
-  - javascripts/habillage.js?v=20261211-5
+  - javascripts/habillage.js?v=20261211-6
   - javascripts/icones.js?v=20261105-3
   - javascripts/statuts.js?v=20261204-2
   - javascripts/filter.js
@@ -94,6 +94,8 @@ extra_javascript:
   - javascripts/postit.js?v=20261127-1
   # Noël : flocons de neige, seulement avec l'habillage « Noël » (bouton Personnaliser)
   - javascripts/flocons.js?v=20261211-1
+  # Nouvel an 2027 : feux d'artifice dans le bandeau, seulement avec l'habillage « Nouvel an 2027 »
+  - javascripts/feux-artifice.js?v=20261211-1
   # en dernier : réserve les outils de révision aux inscrits
   - javascripts/acces.js?v=20261206-2
 

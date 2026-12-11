@@ -155,7 +155,7 @@
 /* ==========================================================================
    Les habillages
    « retro » = l'habillage actuel du site : il n'a besoin d'aucune règle ici.
-   « noel » : ci-dessous. « an2027 » viendra à l'étape suivante.
+   « noel », « plage » et « an2027 » : ci-dessous.
    ========================================================================== */
 
 /* --------------------------------------------------------------------
@@ -724,4 +724,207 @@ html[data-tssr-habillage="plage"] .md-sidebar--secondary .md-nav--secondary > .m
 /* bandeau haut (écran moyen) : le GIF garde toute la hauteur, sans bord en bas */
 @media screen and (min-width: 60.0625em) {
   html[data-tssr-habillage="plage"] .md-typeset .tssr-home-hero::after { max-width: none; }
+}
+
+/* ====================================================================
+   Habillage « Nouvel an 2027 » : ville de nuit, feux d'artifice, or
+   (image : assets/images/nouvel-an-2027.svg ; animation : feux-artifice.js)
+   ==================================================================== */
+html[data-tssr-habillage="an2027"] {
+  --tssr-or: #facc15;
+  --tssr-or-clair: #fde68a;
+  --tssr-nuit: rgba(10, 8, 34, 0.55);
+  --tssr-nuit-carte: rgba(255, 255, 255, 0.05);
+  --tssr-or-bord: rgba(250, 204, 21, 0.35);
+}
+html[data-tssr-habillage="an2027"] [data-md-color-scheme="default"] {
+  --tssr-nuit: rgba(255, 251, 235, 0.82);
+  --tssr-nuit-carte: rgba(255, 251, 235, 0.55);
+  --tssr-or-bord: rgba(202, 138, 4, 0.45);
+}
+
+/* fond du site */
+html[data-tssr-habillage="an2027"] .tssr-bg__img {
+  background: url("../assets/images/nouvel-an-2027.svg") center bottom / cover no-repeat, #05041a;
+  filter: blur(1px) saturate(110%);
+}
+html[data-tssr-habillage="an2027"] .tssr-bg .tssr-retro-floor,
+html[data-tssr-habillage="an2027"] .tssr-bg .tssr-retro-stars { display: none; }
+html[data-tssr-habillage="an2027"] [data-md-color-scheme="slate"] .tssr-bg__veil {
+  background: linear-gradient(180deg, rgba(5, 4, 26, 0.35) 0%, rgba(5, 4, 26, 0.15) 55%, rgba(5, 4, 26, 0.45) 100%);
+}
+html[data-tssr-habillage="an2027"] [data-md-color-scheme="default"] .tssr-bg__veil {
+  background: linear-gradient(180deg, rgba(255, 251, 235, 0.5) 0%, rgba(255, 251, 235, 0.3) 60%, rgba(255, 251, 235, 0.45) 100%);
+}
+
+/* bandeau d'accueil : la ville, les feux d'artifice animés et « 2027 » doré */
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-hero {
+  background:
+    linear-gradient(100deg, rgba(5, 4, 26, 0.88) 0%, rgba(5, 4, 26, 0.55) 45%, rgba(5, 4, 26, 0.1) 80%),
+    url("../assets/images/nouvel-an-2027.svg") center 85% / cover no-repeat,
+    #05041a;
+  border-color: rgba(250, 204, 21, 0.6);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset,
+    0 18px 40px -16px rgba(250, 204, 21, 0.45),
+    0 0 60px -28px rgba(244, 114, 182, 0.7);
+}
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-hero > .tssr-retro-floor,
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-hero > .tssr-home-buddy { display: none; }
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-hero > canvas.tssr-feux {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+/* le soleil rayé du thème rétro devient « 2027 » en lettres d'or */
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-hero::after {
+  content: "2027";
+  display: block;
+  top: auto;
+  right: 1.6rem;
+  bottom: 1.2rem;
+  left: auto;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  opacity: 1;
+  z-index: 1;
+  transform: none;
+  box-shadow: none;
+  -webkit-mask-image: none;
+          mask-image: none;
+  font: 800 clamp(3.5rem, 9vw, 7rem)/1 var(--retro-title-font, system-ui), system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  background: linear-gradient(100deg, #b45309 0%, #facc15 25%, #fff7d6 40%, #facc15 55%, #b45309 75%, #facc15 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 0 rgba(120, 53, 15, 0.8)) drop-shadow(0 0 18px rgba(250, 204, 21, 0.45));
+  animation: tssr-or-brille 5s linear infinite;
+}
+@keyframes tssr-or-brille {
+  from { background-position: 100% 0; }
+  to   { background-position: -150% 0; }
+}
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-hero.is-reduit::after { display: none; }
+@media screen and (max-width: 60em) {
+  html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-hero { padding-bottom: 6.5rem; }
+  html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-hero.is-reduit { padding-bottom: 0.7rem; }
+  html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-hero::after {
+    right: 50%;
+    transform: translateX(50%);
+    bottom: 1rem;
+    font-size: 4rem;
+  }
+}
+
+/* liseré de la barre du haut : or et paillettes */
+html[data-tssr-habillage="an2027"] .md-header::after {
+  background: linear-gradient(90deg, transparent, #b45309, #facc15, #fff7d6, #f472b6, #facc15, transparent);
+  background-size: 200% 100%;
+}
+
+/* cadres : verre de nuit avec un liseré doré */
+html[data-tssr-habillage="an2027"] .md-header,
+html[data-tssr-habillage="an2027"] .md-sidebar--primary .md-sidebar__scrollwrap,
+html[data-tssr-habillage="an2027"] .md-content,
+html[data-tssr-habillage="an2027"] .md-footer,
+html[data-tssr-habillage="an2027"] .md-footer-meta {
+  background-color: var(--tssr-nuit) !important;
+  background-image: none !important;
+  border-color: var(--tssr-or-bord);
+}
+html[data-tssr-habillage="an2027"] .md-sidebar--primary .md-sidebar__scrollwrap,
+html[data-tssr-habillage="an2027"] .md-content {
+  border: 1px solid var(--tssr-or-bord);
+}
+html[data-tssr-habillage="an2027"] .md-sidebar--primary .md-nav--primary > .md-nav__title,
+html[data-tssr-habillage="an2027"] .md-sidebar--secondary .md-nav--secondary > .md-nav__title {
+  background: rgba(250, 204, 21, 0.08) !important;
+  box-shadow: none;
+}
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-panel,
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-shortcut,
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-module,
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-memo,
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-tc,
+html[data-tssr-habillage="an2027"] .tssr-proverbe,
+html[data-tssr-habillage="an2027"] .md-footer__link {
+  background-color: var(--tssr-nuit-carte) !important;
+  border-color: var(--tssr-or-bord) !important;
+}
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-shortcut:hover,
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-module:hover,
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-memo:hover {
+  background-color: rgba(250, 204, 21, 0.1) !important;
+  border-color: rgba(250, 204, 21, 0.7) !important;
+}
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-memo { --mc: #facc15; }
+
+/* icônes : médailles dorées en relief 3D */
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-memo .tssr-home-memo-icon,
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-shortcut-icon:not(.is-3d) {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.75), transparent 42%),
+    linear-gradient(155deg, #fde68a 0%, #facc15 40%, #ca8a04 75%, #a16207 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -4px 8px rgba(120, 53, 15, 0.45),
+    0 4px 0 #78350f,
+    0 12px 18px -8px rgba(250, 204, 21, 0.7);
+  transform: perspective(300px) rotateX(10deg);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-memo:hover .tssr-home-memo-icon,
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-shortcut:hover .tssr-home-shortcut-icon:not(.is-3d) {
+  transform: perspective(300px) rotateX(0deg) rotateY(-14deg) translateY(-4px) scale(1.08);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -4px 8px rgba(120, 53, 15, 0.45),
+    0 7px 0 #78350f,
+    0 20px 24px -10px rgba(250, 204, 21, 0.85);
+}
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-shortcut-icon.is-3d img {
+  filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 10px rgba(250, 204, 21, 0.5));
+}
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-shortcut:hover .tssr-home-shortcut-icon.is-3d img {
+  transform: perspective(300px) rotateY(-16deg) translateY(-4px) scale(1.08);
+}
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-micon {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.5), transparent 50%),
+    linear-gradient(155deg, rgba(250, 204, 21, 0.55), rgba(161, 98, 7, 0.6));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.35),
+    0 3px 0 rgba(120, 53, 15, 0.7),
+    0 8px 12px -6px rgba(250, 204, 21, 0.6);
+  transform: perspective(240px) rotateX(10deg);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-module:hover .tssr-home-micon {
+  transform: perspective(240px) rotateY(-16deg) translateY(-3px) scale(1.1);
+}
+html[data-tssr-habillage="an2027"] .md-sidebar--primary img.tssr-nav-3d,
+html[data-tssr-habillage="an2027"] .md-sidebar--primary .tssr-nav-icon {
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 6px rgba(250, 204, 21, 0.4));
+}
+html[data-tssr-habillage="an2027"] .md-sidebar--primary .md-nav__item--active > .md-nav__link img.tssr-nav-3d {
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 10px rgba(250, 204, 21, 0.85));
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-hero::after { animation: none; }
+  html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-memo-icon,
+  html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-shortcut-icon,
+  html[data-tssr-habillage="an2027"] .md-typeset .tssr-home-micon { transition: none; }
 }

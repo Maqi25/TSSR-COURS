@@ -44,8 +44,8 @@
     },
     {
       id: "an2027", nom: "Nouvel an 2027", desc: "Nuit dorée, feux d'artifice et paillettes",
-      apercu: "linear-gradient(160deg, #0b0a1f 0%, #312e81 55%, #facc15 100%)",
-      pret: false,
+      apercu: "url({base}/assets/images/nouvel-an-2027.svg) center 30% / cover, #05041a",
+      pret: true,
     },
   ];
   var DEFAUT = "retro";
