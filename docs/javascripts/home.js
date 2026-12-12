@@ -272,6 +272,23 @@
       a.appendChild(icon);
       a.appendChild(text);
       a.appendChild(chev);
+      // ✕ : supprimer ce post-it sans ouvrir la page
+      if (window.TSSRPostit.supprimer) {
+        var x = document.createElement("button");
+        x.type = "button";
+        x.className = "tssr-home-postit-suppr";
+        x.textContent = "✕";
+        x.title = "Supprimer ce post-it";
+        x.setAttribute("aria-label", "Supprimer le post-it de « " + p.titre + " »");
+        x.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.TSSRPostit.supprimer(p.url);
+          a.classList.add("is-supprime");
+          setTimeout(function () { a.remove(); }, 300);
+        });
+        a.appendChild(x);
+      }
       box.insertBefore(a, box.firstChild);
     });
   }

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{#
+  Habillage du site (bouton « Personnaliser ») appliqué AVANT le premier
+  affichage : on reprend tout de suite la copie locale du dernier habillage
+  reçu (clé tssr-habillage-site, écrite par javascripts/habillage.js).
+  Sans ça, la page s'affichait d'abord avec l'ancien thème, puis changeait.
+#}
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    (function () {
+      try {
+        var h = localStorage.getItem("tssr-habillage-site");
+        if (h && /^[a-z0-9]+$/.test(h)) document.documentElement.setAttribute("data-tssr-habillage", h);
+      } catch (e) {}
+    })();
+  </script>
+{% endblock %}

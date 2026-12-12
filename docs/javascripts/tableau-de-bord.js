@@ -510,6 +510,46 @@
 
   function vide(texte) { return el("p", "tdb-vide", texte); }
 
+  // « 📌 Mes post-its » : tous les post-its collés, avec ✕ et « Tout supprimer »
+  function blocPostits() {
+    var P = window.TSSRPostit;
+    var liste = P ? P.liste() : lire("tssr-postits", []);
+    var c = carte("📌 Mes post-its", "Les endroits où tu as collé un post-it pour reprendre plus tard. ✕ pour en supprimer un.");
+    if (!liste.length) { c.appendChild(vide("Aucun post-it. Sur une page de cours, le bouton 📝 en bas à droite en colle un.")); return c; }
+    var ul = el("ul", "tdb-postits");
+    liste.forEach(function (p) {
+      var li = el("li", "tdb-postit is-" + (p.couleur || "jaune"));
+      var a = el("a", null, p.titre || p.url);
+      a.href = P ? P.lien(p) : p.url;
+      li.appendChild(a);
+      var detail = (p.note ? "« " + p.note + " »" : p.section || "") + (p.date ? (p.note || p.section ? " · " : "") + "collé le " + (P && P.date ? P.date(p.date) : fmtDate(new Date(p.date))) : "");
+      if (detail) li.appendChild(el("span", "tdb-postit-detail", detail));
+      var x = el("button", "tdb-postit-suppr", "✕");
+      x.type = "button";
+      x.title = "Supprimer ce post-it";
+      x.setAttribute("aria-label", "Supprimer le post-it de « " + (p.titre || p.url) + " »");
+      x.addEventListener("click", function () {
+        if (P && P.supprimer) P.supprimer(p.url);
+        else localStorage.setItem("tssr-postits", JSON.stringify(liste.filter(function (q) { return q.url !== p.url; })));
+        rendre();
+      });
+      li.appendChild(x);
+      ul.appendChild(li);
+    });
+    c.appendChild(ul);
+    if (liste.length > 1) {
+      var tout = el("button", "md-button tdb-postits-tout", "🗑️ Tout supprimer (" + liste.length + ")");
+      tout.type = "button";
+      tout.addEventListener("click", function () {
+        if (!confirm("Supprimer tes " + liste.length + " post-its ?")) return;
+        if (P && P.toutSupprimer) P.toutSupprimer(); else localStorage.setItem("tssr-postits", "[]");
+        rendre();
+      });
+      c.appendChild(tout);
+    }
+    return c;
+  }
+
   /* ------------------------------------------------------------------
    * Rendu de la page
    * ------------------------------------------------------------------ */
@@ -621,6 +661,9 @@
       cPts.appendChild(ol);
     }
     racine.appendChild(cPts);
+
+    /* --- 6 ter. mes post-its (postit.js) : liste complète, suppression --- */
+    racine.appendChild(blocPostits());
 
     /* --- 6 bis. cartes de révision --- */
     racine.appendChild(blocCartes(c));

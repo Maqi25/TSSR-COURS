@@ -9,6 +9,8 @@ edit_uri: edit/main/docs/
 
 theme:
   name: material
+  # overrides/main.html : applique l'habillage choisi avant le premier affichage
+  custom_dir: overrides
   language: fr
   palette:
     # Mode clair
@@ -60,7 +62,7 @@ extra_css:
   - stylesheets/methodologie.css?v=20261123-1
   - stylesheets/compte.css?v=20261209-1
   - stylesheets/tableau-de-bord.css?v=20261204-4
-  - stylesheets/postit.css?v=20261127-1
+  - stylesheets/postit.css?v=20261212-2
   - stylesheets/acces.css?v=20261206-1
   - stylesheets/arbo.css?v=20261207-2
   - stylesheets/habillage.css?v=20261211-25
@@ -72,7 +74,7 @@ extra_javascript:
   - javascripts/bonne-annee.js?v=20261210-1
   # compte en premier : il doit voir toutes les écritures des autres scripts
   - javascripts/compte-config.js?v=20261125-2
-  - javascripts/compte.js?v=20261211-2
+  - javascripts/compte.js?v=20261212-1
   - javascripts/activite.js?v=20261127-1
   - javascripts/mermaid-survol.js?v=20261208-1
   - javascripts/theme.js?v=20261123-2
@@ -85,7 +87,7 @@ extra_javascript:
   - javascripts/module-entete.js?v=20261212-2
   - javascripts/quiz-cours.js?v=20261126-1
   - javascripts/animations.js
-  - javascripts/home.js?v=20261127-1
+  - javascripts/home.js?v=20261212-1
   - javascripts/bandeau.js?v=20261211-1
   - javascripts/calculatrice-ip.js?v=20261207-1
   - javascripts/bonhomme.js?v=20261210-1
@@ -94,8 +96,8 @@ extra_javascript:
   - javascripts/menu-anime.js?v=20261123-1
   - javascripts/methodologie.js?v=20261208-1
   - javascripts/suivi-tp.js?v=20261125-1
-  - javascripts/tableau-de-bord.js?v=20261208-1
-  - javascripts/postit.js?v=20261127-1
+  - javascripts/tableau-de-bord.js?v=20261212-1
+  - javascripts/postit.js?v=20261212-1
   # Noël : flocons de neige, seulement avec l'habillage « Noël » (bouton Personnaliser)
   - javascripts/flocons.js?v=20261211-1
   # Nouvel an 2027 : feux d'artifice dans le bandeau, seulement avec l'habillage « Nouvel an 2027 »

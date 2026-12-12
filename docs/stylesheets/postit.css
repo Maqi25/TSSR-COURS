@@ -236,3 +236,109 @@
 .md-typeset .tssr-home-recent-item.is-postit .tssr-home-recent-icon {
   background: linear-gradient(135deg, #fde68a, #fbbf24);
 }
+
+/* ---------- le post-it au premier plan ----------
+   Les blocs qui suivent (cadres, encadrés, cartes) passent SOUS un élément
+   flottant et captaient le clic : le ✕ ne répondait plus. */
+.md-typeset .tssr-postit { z-index: 6; }
+.md-typeset .tssr-postit-retirer {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  top: 0.2rem;
+  right: 0.2rem;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* ---------- supprimer un post-it depuis l'accueil ---------- */
+.md-typeset .tssr-home-recent-item.is-postit { position: relative; }
+.md-typeset .tssr-home-postit-suppr {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 0.2rem;
+  border-radius: 50%;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.md-typeset .tssr-home-postit-suppr:hover,
+.md-typeset .tssr-home-postit-suppr:focus-visible { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+.md-typeset .tssr-home-recent-item.is-supprime { opacity: 0; transform: translateX(20px); transition: opacity 0.3s ease, transform 0.3s ease; }
+
+/* ---------- supprimer un post-it depuis la carte du compte ---------- */
+.tssr-compte-postits p { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
+.tssr-compte-postits-tout {
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tssr-compte-postits-tout:hover { color: #ef4444; }
+.tssr-compte-postit-ligne {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+.tssr-compte-postit-ligne:first-of-type { border-top: 0; }
+.tssr-compte-postit-ligne a { flex: 1; min-width: 0; border-top: 0 !important; }
+.tssr-compte-postit-suppr {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.2rem;
+  border-radius: 50%;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.65rem;
+  cursor: pointer;
+}
+.tssr-compte-postit-suppr:hover,
+.tssr-compte-postit-suppr:focus-visible { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+.tssr-compte-postits-plus { display: block; margin-top: 0.25rem; font-size: 0.58rem; color: var(--md-default-fg-color--light); }
+
+/* ---------- « 📌 Mes post-its » dans le tableau de bord ---------- */
+.tdb-postits { list-style: none; margin: 0.4rem 0 0.6rem; padding: 0; display: grid; gap: 0.45rem; }
+.tdb-postit {
+  --pi: #fde68a;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  margin: 0 !important;
+  padding: 0.5rem 2.4rem 0.5rem 0.8rem;
+  border-left: 5px solid var(--pi);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--pi) 14%, transparent);
+}
+.tdb-postit.is-rose { --pi: #f9a8d4; }
+.tdb-postit.is-vert { --pi: #86efac; }
+.tdb-postit.is-bleu { --pi: #93c5fd; }
+.tdb-postit a { font-weight: 700; }
+.tdb-postit-detail { font-size: 0.85em; color: var(--md-default-fg-color--light); }
+.tdb-postit-suppr {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: -0.8rem;
+  border-radius: 50%;
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+}
+.tdb-postit-suppr:hover,
+.tdb-postit-suppr:focus-visible { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+.tdb-postits-tout { font-size: 0.75em !important; }

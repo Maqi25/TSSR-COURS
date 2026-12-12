@@ -8,6 +8,9 @@
  *     colle un post-it à l'endroit qu'on est en train de lire (le titre
  *     de section le plus proche), avec une note et une couleur ;
  *   - le post-it s'affiche dans la page, à cet endroit ; ✕ pour le retirer ;
+ *   - on peut aussi le supprimer depuis l'accueil (« Reprendre »), la carte
+ *     du compte et le tableau de bord (TSSRPostit.supprimer / toutSupprimer,
+ *     événement « tssr-postits » à chaque changement) ;
  *   - un seul post-it par page (un nouveau remplace l'ancien), 30 au plus ;
  *   - liste « Mes post-its » dans la carte du compte et sur l'accueil
  *     (TSSRPostit.liste / TSSRPostit.lien) ;
@@ -72,10 +75,7 @@
     x.title = "Retirer ce post-it";
     x.setAttribute("aria-label", "Retirer ce post-it");
     x.addEventListener("click", function () {
-      ecrire(lire().filter(function (q) { return q.url !== p.url; }));
-      note.classList.add("is-decolle");
-      setTimeout(function () { note.remove(); }, 350);
-      majBouton();
+      supprimer(p.url);
     });
     note.appendChild(x);
     if (cible) cible.parentNode.insertBefore(note, cible);
@@ -191,7 +191,29 @@
     }
   }
 
-  window.TSSRPostit = { liste: lire, lien: lien };
+  /* ---------- suppression (depuis la page, l'accueil, le compte, le tableau de bord) ---------- */
+  function prevenir() {
+    try { document.dispatchEvent(new CustomEvent("tssr-postits", { detail: lire() })); } catch (e) { /* vieux navigateur */ }
+  }
+  // retire le post-it d'une page (url = chemin de la page, comme p.url)
+  function supprimer(url) {
+    ecrire(lire().filter(function (q) { return q.url !== url; }));
+    if (url === page()) {
+      var n = document.querySelector(".tssr-postit");
+      if (n) { n.classList.add("is-decolle"); setTimeout(function () { n.remove(); }, 350); }
+      majBouton();
+    }
+    prevenir();
+  }
+  function toutSupprimer() {
+    ecrire([]);
+    var n = document.querySelector(".tssr-postit");
+    if (n) { n.classList.add("is-decolle"); setTimeout(function () { n.remove(); }, 350); }
+    majBouton();
+    prevenir();
+  }
+
+  window.TSSRPostit = { liste: lire, lien: lien, supprimer: supprimer, toutSupprimer: toutSupprimer, date: fmt };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(demarrer, 0); });
   else setTimeout(demarrer, 0);

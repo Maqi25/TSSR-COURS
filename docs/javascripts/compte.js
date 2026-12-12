@@ -543,10 +543,39 @@
     if (!Array.isArray(l) || !l.length) return "";
     var esc = function (t) { var d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; };
     var lienDe = function (p) { return p.url + "?reprendre=1" + (p.ancre ? "#" + encodeURIComponent(p.ancre) : ""); };
-    return '<div class="tssr-compte-postits"><p>📌 Mes post-its (' + l.length + ")</p>" +
+    return '<div class="tssr-compte-postits" data-zone="postits"><p>📌 Mes post-its (' + l.length + ")" +
+      (l.length > 1 ? '<button type="button" class="tssr-compte-postits-tout" data-postit-tout>Tout supprimer</button>' : "") + "</p>" +
       l.slice(0, 3).map(function (p) {
-        return '<a href="' + esc(lienDe(p)) + '">' + esc(p.titre) + "<span>" + esc(p.note || p.section || "Reprendre ici") + " →</span></a>";
-      }).join("") + "</div>";
+        return '<div class="tssr-compte-postit-ligne"><a href="' + esc(lienDe(p)) + '">' + esc(p.titre) + "<span>" + esc(p.note || p.section || "Reprendre ici") + " →</span></a>" +
+          '<button type="button" class="tssr-compte-postit-suppr" data-postit-suppr="' + esc(p.url) + '" title="Supprimer ce post-it" aria-label="Supprimer le post-it de « ' + esc(p.titre) + ' »">✕</button></div>';
+      }).join("") +
+      (l.length > 3 ? '<small class="tssr-compte-postits-plus">+ ' + (l.length - 3) + " autre" + (l.length - 3 > 1 ? "s" : "") + " dans ton tableau de bord</small>" : "") +
+      "</div>";
+  }
+
+  // ✕ d'un post-it / « Tout supprimer » dans la carte du compte
+  function brancherPostits(corps) {
+    if (corps.dataset.postitsBranches) return;
+    corps.dataset.postitsBranches = "1";
+    corps.addEventListener("click", function (e) {
+      var un = e.target.closest("[data-postit-suppr]");
+      var tout = e.target.closest("[data-postit-tout]");
+      if (!un && !tout) return;
+      e.preventDefault();
+      if (tout && !confirm("Supprimer tous tes post-its ?")) return;
+      var P = window.TSSRPostit;
+      if (un) {
+        var url = un.getAttribute("data-postit-suppr");
+        if (P && P.supprimer) P.supprimer(url);
+        else localStorage.setItem("tssr-postits", JSON.stringify(lireJSON("tssr-postits", []).filter(function (q) { return q.url !== url; })));
+      } else if (P && P.toutSupprimer) P.toutSupprimer();
+      else localStorage.setItem("tssr-postits", "[]");
+      var zone = corps.querySelector('[data-zone="postits"]');
+      if (zone) {
+        var html = postitsHTML();
+        if (html) zone.outerHTML = html; else zone.remove();
+      }
+    });
   }
 
   // ---------- carte « chrome liquide » de l'administrateur (unique) ----------
@@ -635,6 +664,7 @@
       '<button type="button" class="md-button tssr-compte-sortie" data-action="sortie">Se déconnecter</button>' +
       '<p class="tssr-compte-msg"></p>';
     ui.corps.querySelector(".tssr-compte-qui strong").textContent = (s.user && s.user.email) || "connecté";
+    brancherPostits(ui.corps);
     ui.statut = ui.corps.querySelector(".tssr-compte-statut");
     ui.message = ui.corps.querySelector(".tssr-compte-msg");
     statut(etatSync.texte || "☁️ Données sauvegardées sur ton compte", etatSync.erreur);
