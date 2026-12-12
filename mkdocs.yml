@@ -64,6 +64,8 @@ extra_css:
   - stylesheets/acces.css?v=20261206-1
   - stylesheets/arbo.css?v=20261207-2
   - stylesheets/habillage.css?v=20261211-25
+  # En-tête des modules de cours (durée, schémas, exercices, quiz), Version PDF, numéros en pastille
+  - stylesheets/module-entete.css?v=20261212-2
 
 extra_javascript:
   # Nouvel an : écran « Bonne année 2027 » au chargement, actif seulement les 1er et 2 janvier 2027
@@ -79,6 +81,8 @@ extra_javascript:
   - javascripts/statuts.js?v=20261204-2
   - javascripts/filter.js
   - javascripts/quiz.js?v=20261126-1
+  # En-tête des modules de cours : étiquettes calculées, bouton Version PDF, numéros en pastille
+  - javascripts/module-entete.js?v=20261212-2
   - javascripts/quiz-cours.js?v=20261126-1
   - javascripts/animations.js
   - javascripts/home.js?v=20261127-1
