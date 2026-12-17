@@ -142,6 +142,349 @@ tags:
         - « Tout changement passe au **CAB** » : **faux**, un changement **standard** est **pré-autorisé**.
         - **Prise en charge** ou **résolution** : deux délais différents.
 
+=== "📘 Cours détaillé"
+
+    Les **14 questions guides**, une par une, avec des exemples du GLPI de **Helptech.bzh**. Dans chaque encadré « ? » : la question et la réponse courte à savoir dire à l'oral ; le détail est en dessous.
+
+    [📄 Ouvrir la version PDF (17 pages)](tp-inverse-itil4-cours.pdf){ .md-button .md-button--primary target="_blank" }
+
+    === "🅰️ Niveaux de service"
+
+        *Pratique ITIL 4 : gestion des niveaux de service (Service Level Management).*
+
+        !!! question "A1 · Qu'est-ce qu'un SLA ? Quelle différence avec un SLR, un OLA et un UC ?"
+            **SLR** = le besoin · **SLA** = la promesse au client · **OLA** = l'engagement entre équipes internes · **UC** = l'engagement d'un fournisseur externe. Le SLA ne tient que si l'OLA et l'UC sont **au moins aussi exigeants**.
+
+        | Sigle | Nom complet | Définition | Chez Helptech |
+        |---|---|---|---|
+        | **SLA** | Service Level Agreement, accord de niveau de service | Un **accord écrit entre le fournisseur de service (la DSI) et le client**. Il fixe ce qui est promis et comment on le mesure | « Un incident Internet est résolu en 4 heures ouvrées. » |
+        | **SLR** | Service Level Requirement, exigence de niveau de service | Ce que **le client demande** avant la signature. C'est le **besoin** ; le SLA est la **promesse** négociée | « La compta veut que le logiciel comptable soit réparé en moins de 8 h. » |
+        | **OLA** | Operational Level Agreement, accord de niveau opérationnel | Un accord **interne**, entre deux équipes de la même entreprise, pour pouvoir tenir le SLA | Le N2 Serveurs et Réseau s'engage auprès du N1 à prendre un ticket escaladé en moins d'1 heure |
+        | **UC** | Underpinning Contract, contrat de sous-traitance | Un contrat avec un **fournisseur externe** qui aide à tenir le SLA | Opérateur Internet (fibre rétablie en 4 h), Dell (PC remplacé sous J+1) |
+
+        ```mermaid
+        flowchart LR
+            C["Client<br/>Service comptabilité"] <-->|SLA| F["Fournisseur<br/>DSI Helptech"]
+            F -->|OLA| I["Équipe interne<br/>N2 Serveurs et Réseau"]
+            F -->|UC| E["Fournisseur externe<br/>Opérateur, Dell"]
+        ```
+
+        ---
+
+        !!! question "A2 · Que contient un SLA ? Exemples d'indicateurs (KPI) mesurables"
+            Un bon KPI est un **chiffre** et une **cible**. Il suit la règle **SMART** : **S**pécifique, **M**esurable, **A**tteignable, **R**éaliste, **T**emporellement défini.
+
+        **Contenu type d'un SLA**
+
+        | Rubrique | Exemple |
+        |---|---|
+        | **Description du service** couvert | Messagerie, accès Internet, poste de travail |
+        | **Les parties** | Le fournisseur (DSI) et le client (service compta…) |
+        | **Les horaires de service** | Du lundi au vendredi, de 7h30 à 19h, hors jours fériés (calendrier `Cal_Helptech.bzh`) |
+        | **Les engagements chiffrés** | Délais de prise en charge et de résolution, disponibilité |
+        | **Les priorités** | Comment on classe un ticket (impact × urgence) |
+        | **Les responsabilités** de chacun | L'utilisateur doit décrire précisément son problème |
+        | **La mesure et le reporting** | Quels indicateurs, à quelle fréquence (rapport mensuel) |
+        | **Les pénalités** | Actions prévues si l'engagement n'est pas tenu |
+        | **La durée de l'accord** | Date de révision |
+
+        **Exemples de KPI**
+
+        | Cible | Ce qu'on mesure |
+        |---|---|
+        | **95 %** | Incidents résolus dans le délai (respect du **TTR**) |
+        | **< 30 min** | Délai moyen de prise en charge (**TTO**) |
+        | **99,5 %** | Disponibilité d'un service par mois (≈ 3 h 40 d'arrêt maximum) |
+        | **70 %** | Résolution au premier contact (N1) |
+        | **< 5 %** | Tickets rouverts |
+        | **> 4 / 5** | Satisfaction des utilisateurs (enquête de satisfaction GLPI) |
+
+        ---
+
+        !!! question "A3 · Temps de prise en charge, temps de résolution, heures ouvrées et non ouvrées"
+            **TTO** = délai de prise en charge (**réactivité**) · **TTR** = délai de résolution (**efficacité**). Le SLA se compte en **heures ouvrées**, selon le calendrier.
+
+        | Délai | De… à… | Ce que ça dit à l'utilisateur |
+        |---|---|---|
+        | **TTO** (Time To Own) | de l'**ouverture** du ticket au moment où un technicien **s'en occupe** (il se l'attribue et répond) | « On a vu ton problème » |
+        | **TTR** (Time To Resolve) | de l'**ouverture** du ticket au passage en **Résolu** (la solution est apportée) | « Ton problème est réglé » |
+
+        ```mermaid
+        flowchart LR
+            O["Ouverture"] -->|TTO| P["Prise en charge"] -->|suite du TTR| R["Résolu"]
+            O -->|"TTR (total)"| R
+        ```
+
+        !!! example "Chez Helptech"
+            Ticket 29 « Pas d'accès à Internet », ouvert le jeudi 17/12 à 20h16 : Lars se l'attribue et répond à 20h25, soit un **TTO de 9 minutes**. Pour le TTR, GLPI calcule l'échéance avec le calendrier : la nuit ne compte pas, le chrono ne repart que le vendredi à 7h30.
+
+        | Heures | Définition | Le chrono du SLA |
+        |---|---|---|
+        | **Ouvrées (HO)** | Celles où le service fonctionne, définies dans le calendrier. Helptech : lundi au vendredi, 7h30 à 19h, hors jours fériés | **tourne** |
+        | **Non ouvrées (HNO)** | Tout le reste : nuits, week-ends, jours fériés | **en pause**, sauf astreinte prévue au SLA |
+
+        **Exemple de calcul : TTR de 4 heures ouvrées**
+
+        | Jour | Heures comptées | Cumul |
+        |---|---|---|
+        | Vendredi, ticket créé à 17h30 | 17h30 → 19h00 = 1h30 | 1h30 |
+        | Samedi et dimanche | 0 h (heures non ouvrées) | 1h30 |
+        | Lundi | 7h30 → 10h00 = 2h30 | **4h00** |
+
+        L'échéance tombe **lundi à 10h00**, et non vendredi à 21h30.
+
+        ---
+
+        !!! question "A4 · Comment un outil comme GLPI permet-il de suivre le respect des SLA ?"
+            GLPI **calcule** l'échéance (SLA + calendrier), **alerte et escalade** automatiquement (niveaux d'escalade + cron) et **mesure** le respect des engagements (colonnes, statistiques).
+
+        Tout cela se met en place dans le [TP 07 - Paramétrage avancé de l'assistance](tp-07-parametrage-avance-assistance.md).
+
+        **1. Configurer**
+
+        - **Calendrier** (Configuration > Calendriers) : heures ouvrées et jours fériés.
+        - **Niveaux de services** (Configuration > Niveaux de services) : un SLA avec ses délais TTO et TTR, rattaché au calendrier.
+        - **Niveaux d'escalade** : des actions automatiques **avant l'échéance** (à -2 h, on monte l'urgence et on ajoute le groupe N2 ; à l'échéance, on ajoute un responsable en observateur).
+        - **Règles métier** : elles posent automatiquement le bon SLA selon la catégorie du ticket.
+
+        **2. Suivre au quotidien**
+
+        - Dans chaque ticket, le bloc **Niveaux de services** affiche l'échéance du TTO et du TTR, et le prochain niveau d'escalade.
+        - Dans la liste des tickets, la colonne **TTR + Progression** montre une barre : 🟢 verte, puis 🟠 orange, puis 🔴 **rouge à 100 % = SLA dépassé**.
+        - Le **cron** (Configuration > Actions automatiques > `slaticket`) déclenche les escalades tout seul.
+
+        **3. Mesurer**
+
+        - **Assistance > Statistiques** : délais moyens de prise en charge et de résolution, nombre de tickets en retard.
+        - La **recherche** filtrée sur « TTR dépassé » liste les tickets hors délai, pour le reporting mensuel.
+
+    === "🅱️ Incidents"
+
+        *Pratique ITIL 4 : gestion des incidents (Incident Management).*
+
+        !!! question "B1 · Comment ITIL 4 définit-il un incident ? Quelle différence avec un événement, une demande de service et un problème ?"
+            **Événement** : « il se passe quelque chose » · **Incident** : « ça ne marche plus » · **Demande** : « j'ai besoin de quelque chose » · **Problème** : « pourquoi ça casse ? »
+
+        | Terme | Définition | Chez Helptech |
+        |---|---|---|
+        | **Incident** | Une **interruption non planifiée** d'un service, ou une **baisse de sa qualité** | Ticket 29 « Pas d'accès à Internet » : quelque chose qui marchait ne marche plus |
+        | **Événement** | Tout **changement d'état** détecté sur un équipement ou un service. Pas forcément grave | Une sonde signale « disque du serveur à 85 % ». À 100 %, si le serveur plante, l'événement devient un incident |
+        | **Demande de service** | Une demande **normale et prévue** de l'utilisateur, où **rien n'est cassé** | « Je voudrais un 2e écran », « créer un compte pour un nouvel arrivant ». Dans GLPI : type **Demande** |
+        | **Problème** | La **cause** (souvent inconnue) d'un ou de plusieurs incidents | Les 10 tickets Outlook du [TP 06](tp-06-decouverte-assistance.md), liés au ticket 5 : 10 incidents, une seule cause = 1 problème |
+
+        L'incident, on le **répare vite** (contournement) ; le problème, on l'**analyse** pour qu'il ne revienne plus.
+
+        ---
+
+        !!! question "B2 · Comment détermine-t-on la priorité d'un incident ? La matrice de priorité"
+            **Priorité = Impact × Urgence.** On ne choisit jamais la priorité « au feeling » : on la **calcule**, pour que tout le monde classe les tickets de la même façon.
+
+        - **Impact** : **combien** de personnes ou de services sont touchés.
+        - **Urgence** : **à quelle vitesse** il faut agir (l'activité peut-elle attendre ?).
+
+        | Impact \ Urgence | Basse | Moyenne | Haute |
+        |---|---|---|---|
+        | **Haut** (toute l'entreprise) | 🟡 P3 Moyenne | 🟠 P2 Haute | 🔴 **P1 Très haute** |
+        | **Moyen** (un service) | 🟢 P4 Basse | 🟡 P3 Moyenne | 🟠 P2 Haute |
+        | **Bas** (1 personne) | 🟢 P5 Très basse | 🟢 P4 Basse | 🟡 P3 Moyenne |
+
+        | Exemple | Priorité |
+        |---|---|
+        | Le serveur DHCP ne distribue plus d'adresses : tout le monde est touché et bloqué | **P1** |
+        | Plus d'Internet pour le service commercial | **P2 ou P3** |
+        | La souris d'un utilisateur fonctionne mal, il en a une de secours | **P5** |
+
+        !!! example "Chez Helptech"
+            Dans GLPI, cette matrice se trouve dans **Configuration > Générale > Assistance**. C'est elle qui sert quand une règle dit « Priorité / **Recalculer** ».
+
+        ---
+
+        !!! question "B3 · Qu'est-ce qu'une escalade ? Fonctionnelle, hiérarchique, et niveaux de support (0 à 3)"
+            **Fonctionnelle** = vers plus **compétent** · **Hiérarchique** = vers plus **haut placé**. Les niveaux d'escalade SLA du TP 07 font les deux.
+
+        **Escalade** : on transfère ou on signale un ticket parce que le niveau actuel **ne peut pas** le résoudre ou **ne tiendra pas** le délai.
+
+        | Escalade | Ce qu'on fait | Exemple |
+        |---|---|---|
+        | **Fonctionnelle** (horizontale) | On passe le ticket à une équipe **plus compétente** techniquement | Le N1 ne trouve pas la panne DHCP, il transfère au **N2 Serveurs et Réseau** |
+        | **Hiérarchique** (verticale) | On **prévient un responsable**, parce que le délai est menacé ou la situation grave. Il peut décider, débloquer des moyens, informer la direction | À l'échéance du SLA, la règle ajoute **Ji-Yeon Kim** (la responsable) en observatrice |
+
+        | Niveau | Qui | Rôle |
+        |---|---|---|
+        | **N3** | **Experts ou administrateurs**, éditeur ou constructeur (Helptech : `GLPI_Helptech_N3-Administrateurs`) | Cas complexes et problèmes de fond |
+        | **N2** | **Techniciens spécialisés** (poste de travail, serveurs et réseau) | Cas plus techniques, parfois sur site |
+        | **N1** | **Premier contact** : centre de services ou helpdesk (Helptech : Lars Muller, Ana Costa) | Enregistre, qualifie et résout les cas simples, souvent à distance, en suivant des procédures |
+        | **N0** | **Autodépannage** : l'utilisateur se débrouille seul | FAQ, base de connaissances, portail (réinitialiser son mot de passe, par exemple) |
+
+        !!! info "N0 : deux définitions circulent"
+            Ici, **N0 = autodépannage**. Le corrigé reconstitué (onglet précédent) décrit le N0 comme la **prise d'appel et l'enregistrement**, et place les administrateurs au **N2**. Le découpage change d'une entreprise à l'autre : à l'oral, **précise la définition que tu utilises**.
+
+        ---
+
+        !!! question "B4 · Qu'est-ce qu'un incident majeur et comment est-il traité ?"
+            Incident majeur = **priorité maximale**, **équipe dédiée**, **communication renforcée**, **revue après coup**.
+
+        Un incident au **plus haut niveau de priorité**, avec un **impact très fort sur l'activité** de l'entreprise.
+
+        !!! example "Chez Helptech"
+            La messagerie est en panne pour tout le monde, le serveur de fichiers est inaccessible, l'ERP de la compta est arrêté en pleine clôture, ou un virus (ransomware) chiffre les postes.
+
+        **Un traitement spécial, hors du circuit normal**
+
+        1. **Détection et déclaration** : le N1 reconnaît l'incident majeur (souvent beaucoup de tickets identiques en même temps) et le déclare.
+        2. **Équipe dédiée** : un **responsable de l'incident majeur** est nommé, et les bons experts (N2, N3, fournisseurs) sont mobilisés tout de suite. On saute les étapes.
+        3. **Communication régulière** : les utilisateurs et la direction sont informés (mail, message sur le portail GLPI, point toutes les 30 min). Le N1 répond « incident connu, en cours ».
+        4. **Rétablissement** au plus vite, même avec une solution de contournement.
+        5. **Lien des tickets** : tous les tickets des utilisateurs sont liés au ticket principal (comme les tickets Outlook liés au ticket 5).
+        6. **Après l'incident** : une **revue** (retour d'expérience) pour savoir ce qui s'est passé et ce qu'on améliore, et souvent l'ouverture d'un **problème** pour traiter la cause.
+
+        ---
+
+        !!! question "B5 · Quelles sont les grandes étapes du traitement d'un incident ?"
+            Astuce mémo : **E**nregistrer, **C**atégoriser, **P**rioriser, **D**iagnostiquer, **E**scalader, **R**ésoudre, **C**lore.
+
+        ```mermaid
+        flowchart TD
+            A["1 · Détection et<br/>enregistrement"] --> B["2 · Catégorisation"] --> C["3 · Priorisation"] --> D["4 · Diagnostic<br/>initial (N1)"]
+            D -->|"N1 bloqué ou délai menacé"| E["5 · Escalade"] --> F["6 · Investigation<br/>et diagnostic"] --> G["7 · Résolution et<br/>rétablissement"]
+            D -->|"N1 a la solution"| G
+            G --> H["8 · Clôture"]
+        ```
+
+        | Étape | Ce qu'on fait (exemples : tickets 29 à 31) |
+        |---|---|
+        | **1. Détection et enregistrement** | L'utilisateur signale le souci par le portail, un e-mail ou le téléphone, et un **ticket** est créé (le ticket 30 est arrivé par e-mail) |
+        | **2. Catégorisation** | On choisit la bonne catégorie (Internet, Téléphonie…). Le changement de catégorie du ticket 30 a déclenché la bonne règle |
+        | **3. Priorisation** | Impact × urgence = priorité, et le SLA s'applique |
+        | **4. Diagnostic initial (N1)** | Le technicien s'attribue le ticket, répond à l'utilisateur (« Prise en charge ») et cherche une solution dans la base de connaissances |
+        | **5. Escalade si besoin** | Vers le N2 ou le N3 (fonctionnelle), ou un responsable (hiérarchique) |
+        | **6. Investigation et diagnostic** | Tâches, appel téléphonique, prise en main à distance, intervention sur site |
+        | **7. Résolution et rétablissement** | On applique la solution, et le ticket passe en **Résolu** |
+        | **8. Clôture** | L'utilisateur **approuve** la solution, ou le ticket se clôt tout seul (au bout de 7 jours chez Helptech). Le ticket passe en **Clos** |
+
+    === "🔄 Changements"
+
+        *Pratique ITIL 4 : habilitation des changements (Change Enablement).*
+
+        !!! question "C1 · Comment ITIL 4 définit-il un changement ? Pourquoi parle-t-on d'« habilitation des changements » ?"
+            Changement = **ajouter, modifier ou supprimer** quelque chose qui touche un service. « Habilitation » = **faciliter les changements tout en maîtrisant les risques**, plutôt que les freiner.
+
+        **Définition :** l'**ajout, la modification ou la suppression** de quelque chose qui peut avoir un effet sur les services informatiques.
+
+        !!! example "Chez Helptech"
+            Mettre à jour Windows sur les postes, remplacer un switch, ajouter un serveur, modifier une règle du pare-feu, migrer la messagerie.
+
+        | ITIL v3 : gestion des changements | ITIL 4 : habilitation des changements |
+        |---|---|
+        | Un processus lourd, où un comité **contrôlait et freinait** chaque modification | *Change enablement* : **permettre** de faire un maximum de changements **réussis**, rapidement, en gardant le risque sous contrôle |
+
+        - On **autorise vite** les changements à faible risque (voire automatiquement).
+        - On réserve l'analyse poussée aux changements risqués.
+
+        Le but n'est plus de bloquer, mais d'**habiliter** (donner le feu vert) **au bon niveau**, pour suivre le rythme des entreprises modernes (Agile, DevOps).
+
+        ---
+
+        !!! question "C2 · Quels sont les trois types de changements ? Un exemple concret de chacun"
+            **Standard** = pré-autorisé (routine) · **Normal** = évalué puis autorisé (planifié) · **Urgent** = autorisé en accéléré (on ne peut pas attendre).
+
+        | Type | Principe | Exemples |
+        |---|---|---|
+        | 🟢 **Standard** | Faible risque, **déjà connu et documenté**, avec une procédure toute prête. Il est **pré-autorisé** : pas besoin de demander l'accord à chaque fois | Installer un logiciel du catalogue, ajouter de la RAM, créer une boîte mail. Souvent déclenché par une simple demande de service |
+        | 🟣 **Normal** | Il doit être **évalué puis autorisé** avant d'être fait. Le niveau d'autorisation dépend du risque : un chef d'équipe pour un petit risque, le CAB pour un gros | Remplacer le switch principal de la compta, migrer le serveur de fichiers, passer à une nouvelle version de GLPI |
+        | 🔴 **Urgent** | À faire **le plus vite possible**, souvent pour corriger un incident grave ou une faille de sécurité. Évaluation accélérée, autorité réduite (ECAB) | Installer en urgence un correctif contre une faille exploitée, remplacer un serveur en panne pendant un incident majeur |
+
+        ---
+
+        !!! question "C3 · Qu'est-ce qu'une RFC, une autorité de changement, un CAB ? Qui autorise un changement urgent ?"
+            **RFC** = la demande · **Autorité** = qui dit oui · **CAB** = le comité des changements normaux · **ECAB** = l'autorisation express des changements urgents.
+
+        | Terme | Nom complet | Rôle |
+        |---|---|---|
+        | **RFC** | Request For Change, demande de changement | Le **document ou ticket** qui décrit le changement voulu : **quoi**, **pourquoi**, **quand**, **qui**, les **risques**, le **plan de retour arrière** et les **services touchés** |
+        | **Autorité** | Autorité de changement | La **personne ou le groupe qui a le droit de dire oui** à un changement. Elle varie selon le risque |
+        | **CAB** | Change Advisory Board, comité consultatif des changements | Une **réunion régulière** (par exemple hebdomadaire) avec les représentants techniques, métiers et sécurité. Ils **évaluent** les changements normaux importants et **conseillent** l'autorité |
+        | **ECAB** | Emergency CAB, CAB d'urgence | Un **petit groupe** joignable tout de suite (responsable DSI, expert technique, sécurité). **C'est lui qui autorise un changement urgent**, sans attendre le CAB. La documentation complète se fait après |
+
+        | Risque du changement | Qui autorise |
+        |---|---|
+        | 🟢 Faible | le chef d'équipe technique |
+        | 🟡 Moyen | le responsable de la DSI |
+        | 🔴 Gros | le CAB, voire la direction |
+
+        !!! example "Chez Helptech"
+            La RFC se crée dans GLPI : **Assistance > Changements > Ajouter**. Des onglets servent à l'analyse d'impact, au plan de déploiement et au plan de retour arrière.
+
+        !!! warning "Attention aux contenus ITIL v3"
+            Beaucoup de pages web parlent encore de « gestion des changements » et de CAB obligatoire : **ITIL 4 parle d'habilitation des changements et n'impose plus le CAB**.
+
+        ---
+
+        !!! question "C4 · Comment évalue-t-on le risque d'un changement ?"
+            **Risque = Probabilité × Impact.** Plus le risque est élevé, plus l'autorisation est haute et les précautions nombreuses (tests, rollback, créneau).
+
+        - **Probabilité** que ça se passe mal : changement déjà fait souvent ? testé ? technologie connue ?
+        - **Impact** si ça se passe mal : combien d'utilisateurs ou de services coupés ? combien de temps ? argent ou données perdus ?
+
+        | Probabilité \ Impact | Faible | Moyen | Élevé |
+        |---|---|---|---|
+        | **Forte** | 🟡 Moyen | 🟠 Élevé | 🔴 Élevé |
+        | **Moyenne** | 🟢 Faible | 🟡 Moyen | 🟠 **Élevé ★** |
+        | **Faible** | 🟢 Faible | 🟢 Faible | 🟡 Moyen |
+
+        ★ = le remplacement du switch de la compta (exemple ci-dessous).
+
+        **Questions à se poser** (souvent un questionnaire dans la RFC)
+
+        - Quels services et quels utilisateurs sont touchés ? (GLPI : onglet **Analyse d'impact**, grâce aux liens entre éléments du parc)
+        - Le changement a-t-il été **testé** (en préproduction) ?
+        - Existe-t-il un **plan de retour arrière** (rollback) testé ?
+        - Faut-il une **coupure de service** ? Peut-on la faire hors heures ouvrées ?
+        - Quelle est l'**expérience** de l'équipe sur ce type de changement ?
+
+        **Résultat** : un niveau **faible, moyen ou élevé**, qui décide **qui autorise** (chef d'équipe, CAB…) et **quand** le faire (le soir, le week-end).
+
+        !!! example "Chez Helptech"
+            Remplacer le switch Catalyst de la compta : probabilité moyenne (nouvelle configuration), impact élevé (tout le service sans réseau) → **risque élevé** : passage au CAB, intervention le samedi, ancien switch gardé prêt pour un retour arrière.
+
+        ---
+
+        !!! question "C5 · À quoi sert une matrice RACI ? Un petit exemple"
+            C'est un tableau qui dit **qui fait quoi** dans un processus, pour éviter le « je croyais que c'était toi ». Elle clarifie les rôles et évite les oublis comme les doublons.
+
+        | Lettre | Rôle | Ce que ça veut dire |
+        |---|---|---|
+        | **R** | Responsable (*Responsible*) | Celui qui **réalise** la tâche |
+        | **A** | Approbateur (*Accountable*) | Celui qui **rend des comptes** et valide. **Un seul** par tâche |
+        | **C** | Consulté (*Consulted*) | On lui **demande son avis** avant (dans les deux sens) |
+        | **I** | Informé (*Informed*) | On le **prévient** du résultat (sens unique) |
+
+        **Exemple : remplacer le switch de la compta**
+
+        | Tâche | Technicien N2 Réseau | Resp. DSI | CAB | Resp. compta | Utilisateurs |
+        |---|---|---|---|---|---|
+        | Rédiger la RFC | **R** | **A** | - | C | - |
+        | Évaluer le risque | **R** | **A** | C | C | - |
+        | Autoriser le changement | - | **A** | C | I | - |
+        | Réaliser le changement | **R** | **A** | - | - | I |
+        | Informer de la coupure | **R** | **A** | - | C | I |
+        | Vérifier et clore | **R** | **A** | - | C | I |
+
+        Sur la ligne « Autoriser », il n'y a pas de **R** : le responsable DSI prend lui-même la décision, il est donc à la fois **A** et **R**.
+
+    === "📚 Sources et PDF"
+
+        **Sources**
+
+        - **AXELOS**, *ITIL Foundation, ITIL 4 Edition*, TSO, 2019 : définitions d'incident, problème, événement, demande de service, changement, SLA.
+        - **PeopleCert / AXELOS**, *ITIL 4 Practice Guides* : Service Level Management, Incident Management, Change Enablement (anciennement Change Control).
+        - **Teclib'**, [documentation utilisateur de GLPI](https://glpi-user-documentation.readthedocs.io) : niveaux de services, calendriers, règles métier, changements.
+        - **ENI École Informatique**, module « Sensibilisation ITIL et Gestion de Parc » : TP05 à TP08, maquette GLPI Helptech.bzh.
+
+        **Le document complet**
+
+        <iframe class="tssr-pdf-frame" src="../tp-inverse-itil4-cours.pdf" title="ITIL 4 : niveaux de service, incidents, changements (PDF)" loading="lazy"></iframe>
+
 === "🧠 À retenir"
 
     | Notion | À retenir |

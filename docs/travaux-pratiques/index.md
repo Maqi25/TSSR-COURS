@@ -451,7 +451,7 @@ Tous tes TP, rangés par **cours** puis par **module**. Utilise la recherche ou 
   },
   {
     "title": "TP inversé - Recherches sur les SLA, les incidents et les changements",
-    "description": "Recherche documentaire en groupe puis restitution : SLA / OLA / UC, incidents, priorité, escalades, types de changements, CAB, risque et RACI.",
+    "description": "Recherche documentaire en groupe puis restitution : SLA / OLA / UC, incidents, priorité, escalades, types de changements, CAB, risque et RACI. Cours détaillé des 14 questions et version PDF.",
     "course": "Cours 6 - Sensibilisation ITIL et gestion de parc",
     "courseHref": "../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/",
     "module": "Module 6 : Les publications centrales - Exploitation des services",
