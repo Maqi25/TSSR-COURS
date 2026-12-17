@@ -10,10 +10,10 @@ tags:
 
 *Rattaché au cours [Cours 6 - Sensibilisation ITIL et gestion de parc, Module 6 : Les publications centrales - Exploitation des services](../../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-6-les-publications-centrales-exploitation-des-services/index.md).*
 
-*TP inversé · 2 h de recherche + 10 min de restitution par groupe · Internet et bibliothèque en ligne ENI · à faire **avant** le cours ITIL sur ces pratiques.*
+*TP inversé · 2 h de recherche + 10 min de restitution par groupe · Internet et bibliothèque en ligne du centre de formation · à faire **avant** le cours ITIL sur ces pratiques.*
 
 !!! warning "Énoncé et corrigé reconstitués"
-    ENI indique que l'**énoncé** et la **solution** ont été **rédigés lors de la migration** (le planning prévoyait ce TP sans en fournir le contenu) : **à valider par un formateur**.
+    Le support indique que l'**énoncé** et la **solution** ont été **rédigés lors de la migration** (le planning prévoyait ce TP sans en fournir le contenu) : **à valider par un formateur**.
 
 === "📋 Ce qui est demandé"
 
@@ -63,7 +63,7 @@ tags:
     | Source | Pourquoi |
     |---|---|
     | Publications officielles **ITIL 4** (PeopleCert / Axelos) | la **référence** des définitions |
-    | Bibliothèque en ligne **ENI** | ouvrages datés et en français |
+    | Bibliothèque en ligne du **centre de formation** | ouvrages datés et en français |
     | Norme **ISO/IEC 20000** | gestion des services, vocabulaire normé |
     | Documentation **GLPI** | SLA, OLA, TTO, TTR, niveaux d'escalade |
 
@@ -479,7 +479,7 @@ tags:
         - **AXELOS**, *ITIL Foundation, ITIL 4 Edition*, TSO, 2019 : définitions d'incident, problème, événement, demande de service, changement, SLA.
         - **PeopleCert / AXELOS**, *ITIL 4 Practice Guides* : Service Level Management, Incident Management, Change Enablement (anciennement Change Control).
         - **Teclib'**, [documentation utilisateur de GLPI](https://glpi-user-documentation.readthedocs.io) : niveaux de services, calendriers, règles métier, changements.
-        - **ENI École Informatique**, module « Sensibilisation ITIL et Gestion de Parc » : TP05 à TP08, maquette GLPI Helptech.bzh.
+        - **Support de cours**, module « Sensibilisation ITIL et Gestion de Parc » : TP05 à TP08, maquette GLPI Helptech.bzh.
 
         **Le document complet**
 
