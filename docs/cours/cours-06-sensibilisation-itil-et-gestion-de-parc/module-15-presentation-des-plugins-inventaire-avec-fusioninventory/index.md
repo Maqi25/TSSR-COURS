@@ -12,8 +12,8 @@
 !!! warning "FusionInventory est obsolète"
     Le titre du module vient de l'ancien programme. **Depuis GLPI 10**, l'inventaire est **intégré** (« **GLPI Native Inventory** ») et l'agent s'appelle **GLPI Agent**, un **fork** de l'agent FusionInventory. Le **plugin FusionInventory** n'est **plus maintenu** pour les versions récentes de GLPI : on ne l'installe plus.
 
-!!! note "Source : nouveau support ENI RES24_0070B"
-    Ce module reprend le **module 6 (GLPI) : gestion de parc avancée et inventaire** et la partie **plugins complémentaires** du **module 12 (GLPI)**, dont les diapositives ont été **reconstituées par ENI et sont à valider par un formateur**. TP associés : [TP 05 - Gestion de parc avancée et inventaire](../../../travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-05-gestion-de-parc-avancee-inventaire.md) et [TP 09 - Création de nouvelles entités](../../../travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-09-entites-plugins.md).
+!!! note "Source : nouveau support de cours RES24_0070B"
+    Ce module reprend le **module 6 (GLPI) : gestion de parc avancée et inventaire** et la partie **plugins complémentaires** du **module 12 (GLPI)**, dont les diapositives ont été **reconstituées par les auteurs du support et sont à valider par un formateur**. TP associés : [TP 05 - Gestion de parc avancée et inventaire](../../../travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-05-gestion-de-parc-avancee-inventaire.md) et [TP 09 - Création de nouvelles entités](../../../travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-09-entites-plugins.md).
 
 ## 🗺️ L'essentiel en schémas
 

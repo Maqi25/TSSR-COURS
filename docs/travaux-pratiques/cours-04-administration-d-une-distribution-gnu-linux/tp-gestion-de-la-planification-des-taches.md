@@ -8,11 +8,11 @@ tags:
 
 *Rattaché au cours [Cours 4 - Administration d'une distribution GNU/Linux, Module 12 : Maintenance d'un système en production](../../cours/cours-04-administration-d-une-distribution-gnu-linux/module-12-maintenance-d-un-systeme-en-production/index.md).*
 
-*TP M12TP02 (ENI) + TP guidé du formateur, réunis · Debian 12 sans interface graphique · utilise le compte **francois** (TP du module 10) et le répertoire **/srv/depot** ([TP Gestion des permissions](tp-gestion-des-permissions.md)).*
+*TP M12TP02 + TP guidé du formateur, réunis · Debian 12 sans interface graphique · utilise le compte **francois** (TP du module 10) et le répertoire **/srv/depot** ([TP Gestion des permissions](tp-gestion-des-permissions.md)).*
 
 === "📋 Ce qui est demandé"
 
-    **Partie I · Le TP ENI**
+    **Partie I · Le TP du support**
 
     | # | Table | Quand ? | Quoi ? |
     |---|---|---|---|
@@ -147,7 +147,7 @@ tags:
     | **`-f`** | le fichier archive |
     | **`-C /`** | se place d'abord à la racine : l'archive contient `home/francois/…` (chemin **relatif**, restaurable n'importe où) |
 
-    Le corrigé ENI écrit `cd / ; tar -uvf …` : ça marche, mais **`-v`** affiche chaque fichier, et cron envoie toute sortie **par mail** (ou la jette, voir les pièges). Dans une tâche planifiée, on évite les sorties inutiles. Le `cd /` est remplacé par **`-C /`**, qui fait la même chose.
+    Le corrigé officiel écrit `cd / ; tar -uvf …` : ça marche, mais **`-v`** affiche chaque fichier, et cron envoie toute sortie **par mail** (ou la jette, voir les pièges). Dans une tâche planifiée, on évite les sorties inutiles. Le `cd /` est remplacé par **`-C /`**, qui fait la même chose.
 
     **N° 2 · La compression du samedi** (`0 10 * * 6` : 10 h 00 le samedi)
 
@@ -165,7 +165,7 @@ tags:
     | **`ps faux`** | tous les processus en **arborescence** : **f** (*forest*) arbre, **a** tous les utilisateurs, **u** colonnes USER / **%CPU** / **%MEM**, **x** aussi les démons sans terminal |
     | **`>>`** | **ajoute** à la fin du fichier (« de façon durable ») ; `>` effacerait le relevé précédent |
 
-    `ps faux` est en syntaxe **BSD**, **sans tiret**. Le corrigé ENI écrit `ps -faux` : Debian affiche alors un **avertissement** (*bad ps syntax, perhaps a bogus '-'?*) avant de deviner ce qu'on voulait.
+    `ps faux` est en syntaxe **BSD**, **sans tiret**. Le corrigé officiel écrit `ps -faux` : Debian affiche alors un **avertissement** (*bad ps syntax, perhaps a bogus '-'?*) avant de deviner ce qu'on voulait.
 
     ---
 

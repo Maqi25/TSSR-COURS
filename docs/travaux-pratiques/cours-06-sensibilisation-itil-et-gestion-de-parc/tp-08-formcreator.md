@@ -12,7 +12,7 @@ tags:
 *TP08 · durée estimée : 3 h · GLPI 10 + plugin Formcreator · suite du [TP 07](tp-07-parametrage-avance-assistance.md) (catégories ITIL, gabarits, règles métier).*
 
 !!! warning "Corrigé reconstitué"
-    ENI indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. L'énoncé source contenait des incohérences dans les conditions du formulaire « Incident Imprimante », corrigées par ENI.
+    Le support indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. L'énoncé source contenait des incohérences dans les conditions du formulaire « Incident Imprimante », corrigées par les auteurs du support.
 
 !!! info "Formcreator et GLPI 11"
     Avec **GLPI 11**, les **formulaires sont natifs** et remplacent Formcreator : ce TP serait à **réécrire** avec les formulaires intégrés. La logique (questions, conditions, ticket cible) reste la même.

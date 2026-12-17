@@ -11,7 +11,7 @@ tags:
 *TP02 · durée estimée : 2 h · navigateur sur CLIENT1, GLPI 10.0.x · suite du [TP 01](tp-01-deploiement-infrastructure.md).*
 
 !!! warning "Corrigé en partie reconstitué"
-    Les valeurs chiffrées viennent du corrigé ENI sur la maquette fournie. Les réponses marquées **(complété)** étaient vides dans le corrigé d'origine : elles sont **à valider par un formateur**.
+    Les valeurs chiffrées viennent du corrigé officiel sur la maquette fournie. Les réponses marquées **(complété)** étaient vides dans le corrigé d'origine : elles sont **à valider par un formateur**.
 
 === "📋 Ce qui est demandé"
 
@@ -98,7 +98,7 @@ tags:
 
 === "✅ Corrigé expliqué"
 
-    **Étape 2 : recherches dans le Parc** *(valeurs de la maquette ENI)*
+    **Étape 2 : recherches dans le Parc** *(valeurs de la maquette du support)*
 
     | Recherche | Critère(s) | Résultat | Enregistrement |
     |---|---|---|---|

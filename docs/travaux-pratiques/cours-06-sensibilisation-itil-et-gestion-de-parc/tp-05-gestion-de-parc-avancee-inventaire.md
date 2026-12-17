@@ -13,7 +13,7 @@ tags:
 *TP05 · durée estimée : 3 h · GLPI + plugin Data Injection + GLPI Agent · suite du [TP 04](tp-04-decouverte-gestion-de-parc.md).*
 
 !!! warning "Corrigé reconstitué"
-    ENI indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**.
+    Le support indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**.
 
 !!! info "FusionInventory → inventaire natif"
     Depuis **GLPI 10**, l'inventaire est **intégré** (« GLPI Native Inventory ») et l'agent s'appelle **GLPI Agent**. Le plugin **FusionInventory**, cité dans le titre du module, est **obsolète**.

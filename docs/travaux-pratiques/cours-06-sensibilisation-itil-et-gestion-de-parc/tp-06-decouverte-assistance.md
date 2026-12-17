@@ -13,7 +13,7 @@ tags:
 *TP06 · durée estimée : 4 h · GLPI, en se connectant tour à tour avec chaque compte · suite du [TP 05](tp-05-gestion-de-parc-avancee-inventaire.md).*
 
 !!! warning "Corrigé reconstitué"
-    ENI indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. Les **comptages** de tickets dépendent du jeu de données : relève-les sur ta maquette.
+    Le support indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. Les **comptages** de tickets dépendent du jeu de données : relève-les sur ta maquette.
 
 === "📋 Ce qui est demandé"
 

@@ -9,8 +9,8 @@ Gérer **qui** se connecte à GLPI et **ce qu'il a le droit d'y faire** : compte
 !!! abstract "En clair"
     Les comptes viennent de l'**AD** (on ne retape pas 300 utilisateurs). Ensuite, **une habilitation = un profil (les droits) + une entité (le périmètre) + la récursivité (ou non)**. Pour ne pas attribuer les droits à la main, une **règle** les calcule à chaque connexion.
 
-!!! note "Source : nouveau support ENI RES24_0070B"
-    Ce module reprend le **module 3 (GLPI) : gestion des utilisateurs et des groupes**, et la partie entités du **module 12** (contenu que l'ENI signale comme **reconstitué**, à valider par un formateur).
+!!! note "Source : nouveau support de cours RES24_0070B"
+    Ce module reprend le **module 3 (GLPI) : gestion des utilisateurs et des groupes**, et la partie entités du **module 12** (contenu que le support signale comme **reconstitué**, à valider par un formateur).
 
 ## 🗺️ L'essentiel en schémas
 

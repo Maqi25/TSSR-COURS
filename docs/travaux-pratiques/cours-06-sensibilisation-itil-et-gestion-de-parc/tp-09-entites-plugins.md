@@ -13,7 +13,7 @@ tags:
 *TP09 · durée estimée : 2 h · GLPI + AD + webmail · fichier « M09_TP09 - Fichier_01 - BAL des utilisateurs.pdf » · suite du [TP 08](tp-08-formcreator.md).*
 
 !!! warning "Corrigé reconstitué"
-    ENI indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. Le tableau de visibilité dépend des habilitations réellement en place : **ajuste-le à ce que tu constates**, c'est le but de l'exercice.
+    Le support indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. Le tableau de visibilité dépend des habilitations réellement en place : **ajuste-le à ce que tu constates**, c'est le but de l'exercice.
 
 === "📋 Ce qui est demandé"
 

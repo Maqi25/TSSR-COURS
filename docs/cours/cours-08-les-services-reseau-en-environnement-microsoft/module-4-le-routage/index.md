@@ -95,7 +95,7 @@ flowchart LR
 | En TP seulement | Désactiver **« Block private networks »** sur le WAN (le WAN du labo est lui-même un réseau privé) |
 | Routes statiques | **System → Routing** : déclarer la **passerelle** (l'autre pfSense), puis la **route statique** vers son LAN |
 
-⚠️ Dans la démonstration ENI, une règle **WAN « Any → Any »** est créée pour simplifier le TP. En entreprise, c'est **interdit** : on n'ouvre que les flux nécessaires (cours 16).
+⚠️ Dans la démonstration du cours, une règle **WAN « Any → Any »** est créée pour simplifier le TP. En entreprise, c'est **interdit** : on n'ouvre que les flux nécessaires (cours 16).
 
 ### 5. Les commandes côté Windows
 

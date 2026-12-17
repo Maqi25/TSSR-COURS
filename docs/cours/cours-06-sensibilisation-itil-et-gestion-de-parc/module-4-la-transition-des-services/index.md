@@ -103,7 +103,7 @@ But : donner **la bonne information**, au **bon niveau de détail**, à la **bon
 
 📌 Une base de connaissances **utilisée** vaut mieux qu'une base énorme que personne ne lit.
 
-### 6. 📚 Le détail du support ENI
+### 6. 📚 Le détail du support de cours
 
 #### La transition : objectif et rôle
 

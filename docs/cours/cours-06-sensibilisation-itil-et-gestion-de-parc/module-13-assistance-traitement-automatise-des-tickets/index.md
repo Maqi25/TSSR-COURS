@@ -9,7 +9,7 @@ Faire travailler GLPI **à la place du technicien** : des **gabarits** et des **
 !!! abstract "En clair"
     Au [module 9](../module-9-assistance-avec-glpi/index.md), on traitait les tickets **à la main**, dans l'ordre d'arrivée. Ici, on paramètre GLPI pour qu'un ticket arrive **déjà catégorisé**, **attribué au bon groupe**, avec une **priorité** et une **échéance** calculées, et qu'il **s'escalade tout seul** si le délai approche. Sans **cron**, rien de tout cela ne s'exécute.
 
-!!! note "Source : nouveau support ENI RES24_0070B"
+!!! note "Source : nouveau support de cours RES24_0070B"
     Ce module reprend le **module 8 (GLPI) : règles métier et statistiques**, le **module 9 (GLPI) : paramétrage avancé de l'assistance** et le **module 11 (GLPI) : formulaires avec Formcreator**. TP associés : [TP 07 - Paramétrage avancé de l'assistance](../../../travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-07-parametrage-avance-assistance.md) et [TP 08 - Formcreator](../../../travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-08-formcreator.md).
 
 ## 🗺️ L'essentiel en schémas

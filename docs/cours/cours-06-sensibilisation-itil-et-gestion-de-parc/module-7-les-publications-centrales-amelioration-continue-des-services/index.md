@@ -69,7 +69,7 @@ Analyser les **tendances**, mener des **enquêtes de satisfaction** et des **aud
 | **Check** | Mesurer | Taux de résolution en N1 le mois suivant |
 | **Act** | Corriger, généraliser | Ajouter les articles manquants, former l'équipe |
 
-### 5. 📚 Le détail du support ENI : la cale sous la roue
+### 5. 📚 Le détail du support de cours : la cale sous la roue
 
 Dans le schéma du support, la roue de Deming **monte une pente** : chaque tour fait progresser la qualité. Sous la roue, il y a une **cale**.
 

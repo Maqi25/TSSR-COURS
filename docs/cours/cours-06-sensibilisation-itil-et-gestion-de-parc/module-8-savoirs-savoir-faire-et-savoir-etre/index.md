@@ -78,7 +78,7 @@ Entre ce que je pense, ce que je dis, ce que l'autre entend et ce qu'il comprend
 
 Dans un ticket ou un mail : **un sujet clair**, des **phrases courtes**, **les étapes** numérotées, **sans jargon** pour l'utilisateur, **sans faute**, et un ton **courtois**. Le ticket doit permettre à **un collègue** de reprendre le travail sans te poser de question.
 
-### 7. 📚 Le détail du support ENI
+### 7. 📚 Le détail du support de cours
 
 #### Savoir, savoir-faire, savoir-être, compétence : les définitions
 

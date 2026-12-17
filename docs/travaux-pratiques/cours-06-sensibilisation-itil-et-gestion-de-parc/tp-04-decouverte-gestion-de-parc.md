@@ -13,7 +13,7 @@ tags:
 *TP04 · durée estimée : 3 h · GLPI · fichier « M04_TP04 - Fichier_01 - Liste du matériel Utilisateurs.pdf » · suite du [TP 03](tp-03-gestion-des-utilisateurs.md).*
 
 !!! warning "Corrigé reconstitué"
-    ENI indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**.
+    Le support indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**.
 
 === "📋 Ce qui est demandé"
 

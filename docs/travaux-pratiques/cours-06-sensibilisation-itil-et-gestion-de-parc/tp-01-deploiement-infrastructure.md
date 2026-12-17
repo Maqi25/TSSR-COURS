@@ -9,10 +9,10 @@ tags:
 
 *Rattaché au cours [Cours 6 - Sensibilisation ITIL et gestion de parc, Module 10 : Présentation de l'environnement - Installation de GLPI](../../cours/cours-06-sensibilisation-itil-et-gestion-de-parc/module-10-presentation-de-l-environnement-installation-de-glpi/index.md).*
 
-*TP01 · durée estimée : 1 h · VMware Workstation, bundle de VM « RES24_0070B - Gestion de parc » · support ENI GLPI 10.0.x.*
+*TP01 · durée estimée : 1 h · VMware Workstation, bundle de VM « RES24_0070B - Gestion de parc » · support de cours GLPI 10.0.x.*
 
 !!! warning "Corrigé reconstitué"
-    ENI indique que la solution de ce TP a été **rédigée lors de la migration du support** (pas de corrigé d'origine) : elle est **à valider par un formateur**.
+    Le support indique que la solution de ce TP a été **rédigée lors de la migration du support** (pas de corrigé d'origine) : elle est **à valider par un formateur**.
 
 === "📋 Ce qui est demandé"
 
@@ -60,7 +60,7 @@ tags:
     - Au démarrage : **« I copied it »**. La VM est généralisée (**Sysprep**) : créer un compte local.
     - Adressage IP conforme au schéma ; renommer en **CLIENT1**, redémarrer, puis joindre le domaine **HELPTECH.BZH**.
 
-    **Proxy des sites ENI (étape 7)**
+    **Proxy des sites du centre de formation (étape 7)**
 
     | Site | Adresse IP | Port |
     |---|---|---|

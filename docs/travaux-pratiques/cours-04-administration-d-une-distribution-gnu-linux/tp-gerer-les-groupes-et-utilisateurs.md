@@ -89,7 +89,7 @@ tags:
 
     Sans `-g`, Debian crée un **groupe personnel** du même nom (`gid=…(frederic)`) qui devient son groupe principal.
     **`passwd -e frederic`** (*expire*) annule tout de suite la validité du mot de passe : à la prochaine connexion, il doit le changer. Test avec **`su - frederic`** : *« Vous devez changer votre mot de passe immédiatement »*. On annule avec **Ctrl+C**.
-    Le corrigé ENI met `-d /home/fred` : l'énoncé demande **`/home/frederic`**, c'est cette valeur qu'il faut utiliser.
+    Le corrigé officiel met `-d /home/fred` : l'énoncé demande **`/home/frederic`**, c'est cette valeur qu'il faut utiliser.
 
     **3. Fabrice**
 

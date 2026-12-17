@@ -9,7 +9,7 @@ Saisir et suivre le **parc** dans GLPI : préparer des **conventions**, créer d
 !!! abstract "En clair"
     Le menu **Parc** de GLPI joue le rôle de **CMDB** : chaque ordinateur, écran, imprimante ou logiciel y a sa fiche. Avant de saisir quoi que ce soit, on fixe des **règles de nommage** ; ensuite, les **gabarits** font gagner du temps et gardent un parc propre.
 
-!!! note "Source : nouveau support ENI RES24_0070B"
+!!! note "Source : nouveau support de cours RES24_0070B"
     Ce module reprend le **module 5 (GLPI) : découverte de la gestion de parc** et la fin du **module 7 (ITIL) : gestion des actifs et de la configuration**. Dans les fichiers de TP, ce module porte encore le numéro **04** (TP04, démonstration M04D01).
 
 ## 🗺️ L'essentiel en schémas

@@ -9,7 +9,7 @@ Comprendre le rôle de la **base de données** derrière GLPI, savoir **installe
 !!! abstract "En clair"
     GLPI n'est qu'une **application web** (PHP) : **tout** ce que tu saisis (ordinateurs, tickets, utilisateurs, paramètres) est stocké dans une **base MariaDB**. Si la base est perdue, GLPI est **vide**. Le technicien doit donc savoir la **créer**, lui donner un compte avec **juste les droits nécessaires**, la **consulter** et la **sauvegarder**.
 
-!!! note "Complément : pas de module dédié dans le nouveau support ENI"
+!!! note "Complément : pas de module dédié dans le nouveau support de cours"
     Le support **RES24_0070B** n'a plus de module « MySQL/MariaDB » : les commandes de base de données apparaissent dans l'**annexe d'installation de GLPI 10 sous Debian 12** du [TP 01](../../../travaux-pratiques/cours-06-sensibilisation-itil-et-gestion-de-parc/tp-01-deploiement-infrastructure.md) et dans le paramétrage des **fuseaux horaires**. Ce module reprend ces éléments et les complète avec les **bases du SQL** et la **sauvegarde**, utiles en exploitation. Commandes testées pour **Debian 12** (MariaDB 10.11), en **root** (`su -`).
 
 ## 🗺️ L'essentiel en schémas
@@ -77,7 +77,7 @@ systemctl status mariadb          # actif et démarré au boot ?
 mysql_secure_installation
 ```
 
-Réponses à `mysql_secure_installation` dans la procédure ENI :
+Réponses à `mysql_secure_installation` dans la procédure du support :
 
 | Question | Réponse | Pourquoi |
 |---|---|---|
@@ -120,7 +120,7 @@ FLUSH PRIVILEGES;
 SHOW GRANTS FOR 'glpiadmin'@'localhost';
 ```
 
-La procédure ENI regroupe création et droits en une ligne (syntaxe acceptée par MariaDB) :
+La procédure du support regroupe création et droits en une ligne (syntaxe acceptée par MariaDB) :
 
 ```sql
 GRANT ALL PRIVILEGES ON glpidata.* TO 'glpiadmin'@'localhost' IDENTIFIED BY 'mot_de_passe';
@@ -383,7 +383,7 @@ mysql -u root -p glpidata < /root/glpidata-2026-12-08.sql
     "explanation": "La base contient les données, mais la configuration, les documents joints, les photos et les plugins sont des fichiers sur le disque."
   },
   {
-    "question": "Dans quel fichier GLPI garde-t-il ses paramètres de connexion à la base (installation ENI) ?",
+    "question": "Dans quel fichier GLPI garde-t-il ses paramètres de connexion à la base (installation du support de cours) ?",
     "options": [
       "/etc/glpi/config_db.php",
       "/etc/mysql/my.cnf",

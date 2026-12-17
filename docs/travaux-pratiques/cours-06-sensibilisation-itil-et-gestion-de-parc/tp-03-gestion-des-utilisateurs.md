@@ -13,7 +13,7 @@ tags:
 *TP03 · durée estimée : 2 h · GLPI + contrôleur de domaine helptech.bzh · suite du [TP 02](tp-02-decouverte-configuration-generale-glpi.md).*
 
 !!! warning "Corrigé reconstitué"
-    ENI indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. En séance, la liaison AD (étape 2) et la **première règle** (étape 7) se font en **TD** avec le formateur.
+    Le support indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. En séance, la liaison AD (étape 2) et la **première règle** (étape 7) se font en **TD** avec le formateur.
 
 === "📋 Ce qui est demandé"
 
@@ -189,7 +189,7 @@ tags:
     | Service informatique | Ji-Yeon Kim, Elena Garcia, Pierre Pichon, techniciens | S321, locaux de la DSI, S338 = atelier informatique |
     | Comptabilité | Claire Bouchard, Maxime Gagnon, comptables | **pas de lieu** pour l'instant (S111, S121, S131 plus tard) |
 
-    *Le tableau du corrigé ENI est mal mis en page : la répartition exacte des bureaux des services généraux et de la DSI est à vérifier sur le plan du siège.*
+    *Le tableau du corrigé officiel est mal mis en page : la répartition exacte des bureaux des services généraux et de la DSI est à vérifier sur le plan du siège.*
 
     **12. Tickets** : ouvrir chaque ticket → **Acteurs** → ajouter le demandeur et, dans **Attribué à**, le groupe. Plus rapide : sélectionner plusieurs tickets ayant le même demandeur ou le même groupe → **Actions > Ajouter un acteur**.
 

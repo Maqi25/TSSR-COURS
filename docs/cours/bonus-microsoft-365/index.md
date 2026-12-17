@@ -1,7 +1,7 @@
 # Bonus - Microsoft 365
 
 !!! abstract "Informations pratiques"
-    **Support :** cours ENI « Outils collaboratifs : Microsoft 365 » (module d'introduction du programme)
+    **Support :** cours « Outils collaboratifs : Microsoft 365 » (module d'introduction du programme)
 
     **Lieu :** En ligne (Campus en ligne)
 

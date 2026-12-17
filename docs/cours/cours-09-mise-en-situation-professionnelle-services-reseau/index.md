@@ -53,7 +53,7 @@ flowchart TD
 flowchart LR
     C["💻 Client"] -->|"toutes ses questions"| D["DNS de l'étape 3<br/>zone prenomD.infra.tld"]
     D -->|"prenomD.domaine.tssr<br/>(redirecteur conditionnel)"| AD["Serveur Windows 1<br/>DNS de la zone AD"]
-    D -->|"tout le reste<br/>(redirecteur inconditionnel)"| ENI["DNS de l'école"]
+    D -->|"tout le reste<br/>(redirecteur inconditionnel)"| ECOLE["DNS de l'école"]
 ```
 
 ## 🖼️ Résumé visuel
@@ -79,7 +79,7 @@ La société **« Support-Terre »** fait du support informatique pour les PME. 
 
 ### Étape 1 · Plan d'adressage et préparation
 
-**Le calcul** (D = dernier octet de l'IP de ton poste ENI) : ton réseau est **192.168.(4 × D).0/22**, découpé en **4 sous-réseaux /24**. Le **premier** /24 = **LAN Clients**, le **dernier** /24 = **LAN Serveurs**.
+**Le calcul** (D = dernier octet de l'IP de ton poste de formation) : ton réseau est **192.168.(4 × D).0/22**, découpé en **4 sous-réseaux /24**. Le **premier** /24 = **LAN Clients**, le **dernier** /24 = **LAN Serveurs**.
 
 > Exemple de l'énoncé : D = 13 → 4 × 13 = 52 → **192.168.52.0/22**. Un /22 couvre 4 valeurs du 3ᵉ octet (52 à 55) : LAN Clients **192.168.52.0/24**, LAN Serveurs **192.168.55.0/24** ([cours 1 · module 3](../cours-01-bases-des-reseaux/module-3-l-adressage-ipv4/index.md)).
 
@@ -233,7 +233,7 @@ _À compléter par toi : difficultés rencontrées, ce que tu referais différem
 <script type="application/json" id="quiz-cours-09-msp-services-reseau-data">
 [
   {
-    "question": "Le dernier octet de ton poste ENI est 13. Quel réseau /22 t'est attribué ?",
+    "question": "Le dernier octet de ton poste de formation est 13. Quel réseau /22 t'est attribué ?",
     "options": ["192.168.13.0/22", "192.168.52.0/22", "192.168.130.0/22", "192.168.40.0/22"],
     "correctIndex": 1,
     "explanation": "4 × D = 4 × 13 = 52 → 192.168.52.0/22."

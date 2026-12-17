@@ -13,7 +13,7 @@ tags:
 *TP07 · durée estimée : 8 h · GLPI + collecteur `support@helptech.bzh` + webmail `mail.helptech.bzh` + **cron GLPI fonctionnel** · suite du [TP 06](tp-06-decouverte-assistance.md).*
 
 !!! warning "Corrigé reconstitué"
-    ENI indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. Les tableaux des niveaux d'escalade sont mal mis en page dans le PDF : la répartition ci-dessous suit la logique du corrigé (escalade progressive), **à vérifier**.
+    Le support indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. Les tableaux des niveaux d'escalade sont mal mis en page dans le PDF : la répartition ci-dessous suit la logique du corrigé (escalade progressive), **à vérifier**.
 
 === "📋 Ce qui est demandé"
 

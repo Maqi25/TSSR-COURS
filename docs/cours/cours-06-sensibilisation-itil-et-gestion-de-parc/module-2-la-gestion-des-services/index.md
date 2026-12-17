@@ -62,7 +62,7 @@ flowchart LR
 
 Dans le support, l'**amélioration continue** est dessinée comme une **barre verticale reliée aux 4 étapes** : elle agit partout, pas seulement à la fin. Et une flèche **FEEDBACK** repart de l'exploitation vers la conception.
 
-| Étape | Ce qui s'y passe (support ENI) |
+| Étape | Ce qui s'y passe (support de cours) |
 |---|---|
 | **Stratégie** | Une **idée** exprimant un besoin |
 | **Conception** | **Étude**, conception et définition des besoins |
@@ -233,7 +233,7 @@ Pour chaque activité, on dit qui est :
 
 **Exemple (arrivée d'un salarié)** : les RH accueillent (R) · le centre de services crée le compte (R) · l'équipe serveurs intervient si besoin (C) · les RH testent et sont informées (I).
 
-!!! warning "Ce que dit précisément le support ENI (à retenir pour l'examen)"
+!!! warning "Ce que dit précisément le support de cours (à retenir pour l'examen)"
     | Lettre | Traduction du support | Détail | Combien ? |
     |---|---|---|---|
     | **R** · *Responsible* | **Réalise et reporte**, chargé de faire | En charge de la réalisation (il peut y en avoir **plusieurs**), **sous-traitant de A** | **Au moins 1** par action |
@@ -241,7 +241,7 @@ Pour chaque activité, on dit qui est :
     | **C** · *Consulted* | **Est consulté** | Fournit un **avis**, qui **doit être pris en compte** par celui qui l'a demandé | **Au moins 1** par action |
     | **I** · *Informed* | **Est informé** | Prend connaissance de l'action, de son avancement et de son **résultat** | **Au moins 1** par action |
 
-    Le tableau plus haut indique « 0 ou plus » pour C et I : c'est l'usage courant en entreprise. **Le support ENI demande au moins 1 C et au moins 1 I par action** : à l'examen, réponds avec la règle du support.
+    Le tableau plus haut indique « 0 ou plus » pour C et I : c'est l'usage courant en entreprise. **Le support de cours demande au moins 1 C et au moins 1 I par action** : à l'examen, réponds avec la règle du support.
 
 **La matrice RACI du support** (4 activités, 3 processus, 3 services) :
 
@@ -276,7 +276,7 @@ Pour chaque activité, on dit qui est :
 - Une **fonction** est une équipe ; un **processus** est une suite d'activités.
 - Utilité = **OU** (performance **ou** contraintes) · garantie = **ET** (capacité **et** disponibilité **et** continuité **et** sécurité).
 - L'utilisateur **remonte ses exigences au client**, pas au propriétaire du service.
-- Selon le support ENI : **au moins 1 R, 1 C et 1 I**, et **un seul A** par action.
+- Selon le support de cours : **au moins 1 R, 1 C et 1 I**, et **un seul A** par action.
 - Le **propriétaire de service** suit **un** service ; le **gestionnaire de service** pilote **toute la démarche ITIL** (position hiérarchique élevée).
 
 ### ✏️ Entraîne-toi (clique pour voir la correction)
@@ -426,7 +426,7 @@ Pour chaque activité, on dit qui est :
     "explanation": "Le gestionnaire de service met en place la démarche ITIL ; il a une position hiérarchique élevée pour être légitime."
   },
   {
-    "question": "Selon le support ENI, combien de « C » (Consulted) faut-il au minimum par action dans une RACI ?",
+    "question": "Selon le support de cours, combien de « C » (Consulted) faut-il au minimum par action dans une RACI ?",
     "options": [
       "Aucun",
       "Au moins 1",

@@ -89,7 +89,7 @@ Tous tes TP, rangés par **cours** puis par **module**. Utilise la recherche ou 
   },
   {
     "title": "TP - Gestion de la planification des tâches (cron)",
-    "description": "TP ENI et TP guidé réunis : crontab utilisateur (archive tar, df, ps, journal chaque minute), /etc/crontab (processus, mémoire), exercice en autonomie corrigé.",
+    "description": "TP du support et TP guidé réunis : crontab utilisateur (archive tar, df, ps, journal chaque minute), /etc/crontab (processus, mémoire), exercice en autonomie corrigé.",
     "course": "Cours 4 - Administration d'une distribution GNU/Linux",
     "courseHref": "../cours/cours-04-administration-d-une-distribution-gnu-linux/",
     "module": "Module 12 : Maintenance d'un système en production",

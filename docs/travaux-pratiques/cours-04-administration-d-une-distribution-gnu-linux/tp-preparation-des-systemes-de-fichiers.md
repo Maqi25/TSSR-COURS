@@ -86,7 +86,7 @@ tags:
     | **Montage temporaire** sur `/mnt/var` | On ne peut pas copier /var « sur lui-même » : on monte le nouveau LV ailleurs le temps de la copie |
     | **`cp -rpv`** | **`-r`** récursif, **`-p`** préserve droits, propriétaires et dates, **`-v`** affiche la progression |
     | **`umount`** puis **`mount … /var`** | Le LV prend la place de /var. L'ancien contenu reste caché **dessous**, sur la partition racine |
-    | **`isolate graphical.target`** | On relance l'interface et on vérifie que les logs s'écrivent : `journalctl -n 4` sur Debian 12 (pas de rsyslog, donc pas de `/var/log/auth.log` ; le corrigé ENI utilise `tail /var/log/auth.log`) |
+    | **`isolate graphical.target`** | On relance l'interface et on vérifie que les logs s'écrivent : `journalctl -n 4` sur Debian 12 (pas de rsyslog, donc pas de `/var/log/auth.log` ; le corrigé officiel utilise `tail /var/log/auth.log`) |
 
     !!! tip "Copie plus sûre"
         `cp -rpv /var/*` **oublie les fichiers cachés** (qui commencent par un point) à la racine de /var. Une copie complète : **`cp -a /var/. /mnt/var/`** (`-a` = récursif + tout préserver, y compris les liens) ou **`rsync -aAX /var/ /mnt/var/`**.
@@ -100,9 +100,9 @@ tags:
     | Quoi | `LABEL=VAR` | le FS à monter (ou `/dev/mapper/vgsystem-lvvar`, ou `UUID=…`) |
     | Où | `/var` | le point de montage |
     | Type | `ext4` | le système de fichiers |
-    | Options | `defaults` | options standards (le corrigé ENI met `auto`, qui fonctionne aussi) |
+    | Options | `defaults` | options standards (le corrigé officiel met `auto`, qui fonctionne aussi) |
     | dump | `0` | pas de sauvegarde par `dump` |
-    | pass | `2` | ordre de vérification `fsck` au démarrage (1 = racine, 2 = les autres, 0 = jamais) — le corrigé ENI met 0 |
+    | pass | `2` | ordre de vérification `fsck` au démarrage (1 = racine, 2 = les autres, 0 = jamais) — le corrigé officiel met 0 |
 
     **Toujours tester avant de redémarrer** : en mode rescue, `umount /var` puis **`mount /var`** sans autre argument. mount va lire fstab : s'il n'y a pas d'erreur, la ligne est bonne. Une erreur dans fstab peut **empêcher le démarrage**, d'où le test et le snapshot.
 

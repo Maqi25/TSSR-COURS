@@ -86,7 +86,7 @@ Un ticket doit contenir au minimum : le **demandeur**, la **description** claire
 - Gestion des **révisions**, **validation** avant publication, liens avec les **tickets** et le **parc**.
 - La **FAQ** (publique) évite la création de tickets : l'utilisateur trouve la réponse seul.
 
-### 5. 📚 Le détail du support ENI
+### 5. 📚 Le détail du support de cours
 
 #### Les 3 flux d'entrée, en détail
 

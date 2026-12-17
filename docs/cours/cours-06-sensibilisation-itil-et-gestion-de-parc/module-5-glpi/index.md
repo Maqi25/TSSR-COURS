@@ -84,7 +84,7 @@ Inventaire **matériel** (vue détaillée, connexions), **composants** internes,
 - **Modification massive** : on cherche, on coche les résultats, on applique **la même action** à tous (changer le lieu, le statut, l'utilisateur…).
 - **Fiche d'un élément** : tous ses onglets (composants, logiciels, réseau, historique, tickets liés…).
 
-### 6. 📚 Le détail du support ENI
+### 6. 📚 Le détail du support de cours
 
 **Les 10 fonctionnalités de gestion de parc** citées par le support :
 

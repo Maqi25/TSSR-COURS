@@ -9,7 +9,7 @@ Savoir **de quoi est fait un serveur GLPI**, l'**installer** sur Debian 12, puis
 !!! abstract "En clair"
     GLPI est une **application web** : un serveur **Apache** la publie, **PHP** l'exécute et **MariaDB** stocke ses données. Une fois installée, tout se fait depuis le navigateur avec **six menus** : Parc, Assistance, Gestion, Outils, Administration, Configuration.
 
-!!! note "Source : nouveau support ENI RES24_0070B (GLPI 10.0.x)"
+!!! note "Source : nouveau support de cours RES24_0070B (GLPI 10.0.x)"
     Ce module reprend le **préambule** et les **modules 1 et 2 (GLPI)** du support « Sensibilisation ITIL et Gestion de Parc », ainsi que l'**annexe d'installation** de la solution du TP01. Le cours est construit sur **GLPI 10.0.16**. **GLPI 11**, sorti fin 2025, change certains menus et remplace le plugin Formcreator par des **formulaires natifs**.
 
 ## 🗺️ L'essentiel en schémas

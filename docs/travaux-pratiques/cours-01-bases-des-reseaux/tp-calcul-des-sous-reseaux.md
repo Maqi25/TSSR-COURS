@@ -147,7 +147,7 @@ tags:
     | 6 · 216.121.44.0 (C) | 12 seg. × 12 | **255.255.255.240** (/28) | 16 | 14 |
     | 7 · 134.119.0.0 (B) | 50 seg. × 600 | **255.255.252.0** (/22) | 64 | 1 022 |
 
-    !!! warning "Écart avec le corrigé ENI"
+    !!! warning "Écart avec le corrigé officiel"
         Le corrigé PDF de la partie C emprunte **un bit de trop** à chaque scénario (ex. scénario 1 : /28 → 14 hôtes, alors qu'il en faut 25). Ses réponses ne respectent pas le nombre d'hôtes demandé.
         La règle : prendre **le minimum de bits** pour les segments, puis **vérifier** que les hôtes restants suffisent.
         Scénarios 4 et 5 : /21 et /25 marchent aussi (plus de sous-réseaux, toujours assez d'hôtes).

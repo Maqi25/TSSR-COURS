@@ -123,5 +123,5 @@ tags:
 
     **12-15.** Voir l'onglet commandes. Pour la 14, mets bien le texte demandé par l'énoncé.
 
-    !!! note "Écart avec le corrigé ENI"
+    !!! note "Écart avec le corrigé officiel"
         Le PDF met la description « Compte générique administrateur de secours » : l'énoncé demande **« Compte générique avec privilèges d'administration »**.

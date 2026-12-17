@@ -130,7 +130,7 @@ tags:
 
     **10. Dépôts écrits à la main**
 
-    On remplace le contenu de `sources.list` par les **3 lignes `deb`** : dépôt principal, `-updates` et `-security` (dans la capture ENI c'est encore **Bullseye** → on écrit **Bookworm**, le nom de la version Debian 12).
+    On remplace le contenu de `sources.list` par les **3 lignes `deb`** : dépôt principal, `-updates` et `-security` (dans la capture du support c'est encore **Bullseye** → on écrit **Bookworm**, le nom de la version Debian 12).
 
     **11. Mises à jour**
 

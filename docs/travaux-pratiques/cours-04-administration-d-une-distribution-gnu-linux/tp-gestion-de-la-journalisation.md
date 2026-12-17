@@ -64,7 +64,7 @@ tags:
 
     **1. Les ouvertures de session**
 
-    Sur **Debian 12**, les messages sont dans **journald**, lu avec **`journalctl`** (qui affiche tout le journal, du plus ancien au plus récent). Sur les versions précédentes, ou avec rsyslog installé, on les trouve aussi en texte dans **`/var/log/auth.log`**, le journal des **authentifications** (le corrigé ENI le repère avec `ls -lrt /var/log`, qui trie les fichiers par date).
+    Sur **Debian 12**, les messages sont dans **journald**, lu avec **`journalctl`** (qui affiche tout le journal, du plus ancien au plus récent). Sur les versions précédentes, ou avec rsyslog installé, on les trouve aussi en texte dans **`/var/log/auth.log`**, le journal des **authentifications** (le corrigé officiel le repère avec `ls -lrt /var/log`, qui trie les fichiers par date).
 
     | Étape | Rôle |
     |---|---|
@@ -114,7 +114,7 @@ tags:
     | `cron.warning` | ✅ | ✅ | vérifie **les deux** règles d'un coup |
     | `cron.info` | ✅ | ❌ | info n'est pas warning |
 
-    Le corrigé ENI utilise `logger -p kern.warn` : un programme ordinaire **ne peut pas** écrire en facility `kern` (réservée au noyau), le message est classé en `user`. Il arrive quand même dans warnings.log, mais `user.warning` est plus juste. Il nomme aussi le fichier `warning.log` alors que l'énoncé demande **`warnings.log`**.
+    Le corrigé officiel utilise `logger -p kern.warn` : un programme ordinaire **ne peut pas** écrire en facility `kern` (réservée au noyau), le message est classé en `user`. Il arrive quand même dans warnings.log, mais `user.warning` est plus juste. Il nomme aussi le fichier `warning.log` alors que l'énoncé demande **`warnings.log`**.
 
 === "🔧 Pannes à réparer"
 

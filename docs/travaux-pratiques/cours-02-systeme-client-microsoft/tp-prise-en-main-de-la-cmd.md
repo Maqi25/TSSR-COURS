@@ -55,7 +55,7 @@ tags:
 
     **8. Copier** — **`copy c:\CommandList\InternalCommands.txt c:\users\<login>\Desktop`**, où `<login>` est le compte créé à l'installation. On peut aussi utiliser `xcopy` ou `robocopy`.
 
-    !!! note "Coquille du corrigé ENI"
+    !!! note "Coquille du corrigé officiel"
         Le corrigé PDF écrit `InternalList.txt` : le bon nom est **InternalCommands.txt**.
 
     **9. Lister trié** — **`dir /A /OS c:\users\<login>\Desktop`** : **`/A`** affiche aussi les fichiers cachés et système, **`/OS`** trie par taille (*Order Size*), du plus petit au plus grand (`/O-S` pour l'inverse).

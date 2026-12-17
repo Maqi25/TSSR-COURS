@@ -111,7 +111,7 @@ tags:
     **13.** `Get-Volume` montre les volumes ; ceux avec un nom ont une colonne *FriendlyName* remplie (sur Discovery : Informatique, Achat-Ventes, Compta). Pour les afficher sans les nommer un par un :
     `Get-Volume | Where-Object FileSystemLabel | Select-Object DriveLetter, FileSystemLabel, Size`
 
-    !!! note "Coquille du corrigé ENI"
+    !!! note "Coquille du corrigé officiel"
         Le PDF écrit `Select DriveLetter, FileSystem,LabelSize` : il faut **`FileSystemLabel, Size`** (deux propriétés distinctes).
 
     **14.** **`Set-Volume -DriveLetter C -NewFileSystemLabel "System"`**.

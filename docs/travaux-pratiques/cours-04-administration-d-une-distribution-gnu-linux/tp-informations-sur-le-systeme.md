@@ -94,7 +94,7 @@ tags:
 
     La colonne **`libre`** est trompeuse : Linux se sert de la RAM inutilisée comme **cache disque** (`tamp/cache`), qu'il rend dès qu'un programme en a besoin. La mémoire réellement utilisable est la colonne **`disponible`** (*available*), qui en tient compte.
 
-    !!! warning "Erreur dans le corrigé ENI"
+    !!! warning "Erreur dans le corrigé officiel"
         Le corrigé dit que « 975 Mo de swap sont utilisés » : 975 Mo est la **taille totale** du swap, **0** est utilisé. Une machine qui utilise beaucoup de swap manque de RAM.
 
     **2. Processeur et mémoire**
@@ -113,7 +113,7 @@ tags:
     | **`grep 'd$'`** | garde les noms dont la **fin de ligne** (`$`) est précédée d'un **d** |
     | **`grep -c`** | **compte** les lignes au lieu de les afficher (comme `\| wc -l`) |
 
-    Le corrigé ENI part de `ps -ef | grep -e 'd ' -e 'd$'` : ce filtre cherche un « d » **n'importe où** dans la ligne (dans les arguments aussi) et attrape la commande **`grep` elle-même**, d'où le `grep -v grep`. Filtrer **uniquement la colonne du nom** évite ces faux positifs. Le compte inclut aussi des processus du noyau comme `kthreadd` : c'est normal. Attention, `comm` coupe les noms à **15 caractères** : `systemd-journald` devient `systemd-journal` et échappe au filtre.
+    Le corrigé officiel part de `ps -ef | grep -e 'd ' -e 'd$'` : ce filtre cherche un « d » **n'importe où** dans la ligne (dans les arguments aussi) et attrape la commande **`grep` elle-même**, d'où le `grep -v grep`. Filtrer **uniquement la colonne du nom** évite ces faux positifs. Le compte inclut aussi des processus du noyau comme `kthreadd` : c'est normal. Attention, `comm` coupe les noms à **15 caractères** : `systemd-journald` devient `systemd-journal` et échappe au filtre.
 
     **4. Mes processus**
 

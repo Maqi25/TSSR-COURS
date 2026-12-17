@@ -50,7 +50,7 @@ tags:
 
     # 4. documentation : lecture pour tous, écriture pour le groupe + SetGID
     mkdir /srv/documentation
-    chown :documentation /srv/documentation   # indispensable (oublié dans le corrigé ENI)
+    chown :documentation /srv/documentation   # indispensable (oublié dans le corrigé officiel)
     chmod 2775 /srv/documentation             # ou : chmod g+ws /srv/documentation
     ls -ld /srv/documentation                 # drwxrwsr-x root documentation
 
@@ -107,7 +107,7 @@ tags:
 
     Même chose que public, plus le **sticky bit** (`t`, valeur **1000**) : dans ce répertoire, un fichier ne peut être supprimé ou renommé **que par son propriétaire** (ou par le propriétaire du répertoire, ou root).
     Il se voit à la place du dernier `x` : **`drwxrwxrwt`**. C'est exactement le réglage de **`/tmp`**.
-    Le corrigé ENI fait `chmod o+wt` : les **autres** peuvent écrire, mais le **groupe** reste en `r-x`. Ça fonctionne ici, car le groupe propriétaire est root, mais `1777` est plus clair.
+    Le corrigé officiel fait `chmod o+wt` : les **autres** peuvent écrire, mais le **groupe** reste en `r-x`. Ça fonctionne ici, car le groupe propriétaire est root, mais `1777` est plus clair.
 
     **3. admin → `770` et groupe admin**
 
@@ -128,7 +128,7 @@ tags:
 
     On le voit à la place du `x` du groupe : **`drwxrwsr-x`**. Sans SetGID, un fichier créé par francois appartiendrait au groupe **admin** (son groupe principal) et ses collègues de la documentation ne pourraient pas forcément le modifier.
 
-    !!! warning "Erreur dans le corrigé ENI"
+    !!! warning "Erreur dans le corrigé officiel"
         Le corrigé fait seulement `chmod g+ws /srv/documentation` : le résultat est **`drwxrwsr-x root root`**. Le groupe propriétaire est resté **root**, donc les fichiers héritent du groupe root et le groupe documentation **ne peut pas écrire**. Il manque **`chown :documentation /srv/documentation`**.
 
     **Les droits spéciaux en résumé**
