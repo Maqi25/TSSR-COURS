@@ -26,6 +26,16 @@ tags:
 
     **Fichiers fournis :** « M05_TP05 - Fichier_01 - Liste lieux Compta.csv », « M05_TP05 - Fichier_02 - Liste Moniteurs Compta.csv », « M04_TP04 - Fichier_01 - Liste du matériel Utilisateurs.pdf », photos du modèle.
 
+    **Objectifs (énoncé officiel)**
+
+    - Découvrir l'utilisation des **plugins**.
+    - Ajouter des éléments **en lot** avec le plugin « **Data Injection** ».
+    - Découvrir l'**inventaire intégré**.
+    - Installer l'**agent d'inventaire** sur les postes.
+    - Effectuer l'inventaire et **gérer l'intégration des postes à l'aide des règles**.
+
+    **Prérequis :** avoir terminé les TP précédents ; les photos du modèle d'ordinateur se trouvent dans le dossier `Documents\Images GLPI` de la maquette.
+
     **Les 15 parties**
 
     | # | Partie | Consigne |
@@ -89,6 +99,22 @@ tags:
     - Téléphones : **6 en stock** (3 dans **Stock 27**, 3 dans **Stock 28**) à renommer + **2 à créer** : `Cisco IP Phone 7811-Dir_Comp` et `Cisco IP Phone 7811-Sec_Comp`.
     - Directeur comptable : **1 XPS 17**, 1 moniteur, 1 téléphone, 1 **dock WD19S** (eth02 du téléphone).
     - Secrétaire comptable : **1 Optiplex 3090** (eth02 du téléphone), 1 moniteur, 1 téléphone.
+
+    **Détail des parties 2, 7, 9 et 10 dans l'énoncé**
+
+    - **Partie 2** : choisir le fichier modèle « M05_TP05 - Fichier_01 - Liste lieux Compta.csv », faire la correspondance colonne → champ de la table **Lieu**, sauvegarder ; **ne pas modifier les autres paramètres**.
+    - **Partie 4** : les prises murales suivent la **nomenclature du fichier de matériel** (PDF du TP04).
+    - **Partie 7** : photos **face avant** et **face arrière** du modèle `Mod_Inspiron_3030`.
+    - **Partie 9** : modèle « Import Moniteurs » construit **sur le même principe** que « Import Lieux » ; **compléter la colonne « Numéro d'inventaire »** du CSV avant l'import, puis vérifier.
+    - **Partie 10**, imprimante du service, dans l'ordre :
+        1. affecter l'imprimante **en stock** « LaserJet Pro Color Pro 4302 » (IMP-2407-0002) ;
+        2. la renommer **« LaserJet Pro Color Pro 4302-comp »** ;
+        3. ajouter les **toners** ;
+        4. ajouter le **groupe d'utilisateurs** des comptables ;
+        5. modifier le **lieu**, le **statut** et le **réseau** ;
+        6. la brancher à la **prise murale** et au **switch** (voir le PDF du TP04), avec **adresse IP**, **domaine** et **VLAN** ;
+        7. la connecter au **serveur d'impression**.
+    - **Partie 11**, pour chaque ordinateur : choisir un comptable (**l'ordinateur peut être renommé**), connecter un **moniteur**, l'**imprimante du service** et un **téléphone**, modifier **lieu** et **statut**, puis câbler (ordinateur → eth02 du téléphone avec IP et nom de domaine ; téléphone → eth01 → prise murale → port du switch, **vérifier le VLAN**).
 
 === "⌨️ Les commandes"
 

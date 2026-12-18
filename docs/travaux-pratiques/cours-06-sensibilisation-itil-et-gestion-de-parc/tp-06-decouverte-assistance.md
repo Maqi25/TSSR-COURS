@@ -21,6 +21,13 @@ tags:
 
     **Le contexte :** après la gestion de parc, tu découvres l'**assistance** : création de tickets, **cycle de vie** d'un ticket, **base de connaissances**. Des tickets existent déjà.
 
+    **Objectifs (énoncé officiel)** : découvrir la **création** de tickets, connaître le **cycle de vie** d'un ticket, découvrir et utiliser la **base de connaissances**.
+
+    **Prérequis**
+
+    - Avoir terminé les TP précédents (**TP01 à TP05**).
+    - Le **jeu de données Helptech** : tickets déjà créés et article de la base de connaissances sur les **raccourcis Office** (il sert à l'étape 15).
+
     **Les comptes utilisés**
 
     | Compte | Rôle dans le TP |
@@ -54,6 +61,35 @@ tags:
     | 20 | Pierre Pichon | **Solution** « L'enregistrement de fichiers vidéo n'est pas autorisé… », **enregistrée dans la base de connaissances** (catégorie Serveurs, **pas** dans la FAQ, cible **Centre de services**) |
     | 21 | Sophie Laurent | Commentaire « Merci pour cette information. » + **approbation** |
     | 22 | François Dubois | Tickets **Outlook** : **lier** en « **Duplique** » du ticket **5**, solution commune, **clôturer** tous les tickets |
+
+    **Les deux tickets à créer : champs exacts de l'énoncé**
+
+    | Champ | Étape 7 (Maxime Gagnon) | Étape 18 (Sophie Laurent) |
+    |---|---|---|
+    | Type | Demande | Demande |
+    | Catégorie | Word | Serveurs de fichiers |
+    | Urgence | Basse | Basse |
+    | Lieu | Secrétariat Comptable | Secrétaire Commercial |
+    | Mes éléments | son ordinateur | son ordinateur |
+    | Titre | Informations sur les raccourcis Word | Sauvegarde de vidéos sur les serveurs |
+    | Description | « Je galère sous Word, pouvez-vous me donner la liste des raccourcis Word pour survivre ? » | « Je souhaite enregistrer des vidéos de formation sur les serveurs de fichiers » |
+
+    **Les messages à saisir (textes exacts)**
+
+    | Étape | Compte | Type | Message |
+    |---|---|---|---|
+    | 8 | Thierry Nguyen | suivi **public** | « Je prends en charge votre ticket » |
+    | 10 | Thierry Nguyen | suivi **privé** | « Escalade du ticket vers le support N2 » |
+    | 12 | François Dubois | **tâche** À faire, 0h30 | « Recherche d'informations sur les raccourcis Word sur internet » |
+    | 18 | Ana Costa | suivi **privé** | « Les prérogatives du support N1 ne permettent pas d'apporter une réponse » |
+    | 18 | Ana Costa | suivi **public** | « Transfert vers l'équipe de support N2 Serveur. » |
+    | 19 | Manon Chevallier | suivi **privé** | « Les prérogatives du support N2 ne permettent pas d'apporter une réponse. » |
+    | 19 | Manon Chevallier | suivi **public** | « Transfert vers l'équipe de support N3-Administrateurs. » |
+    | 20 | Pierre Pichon | **solution** | « L'enregistrement de fichiers vidéo n'est pas autorisé sur les serveurs de l'entreprise. » (article : sujet « Enregistrement de fichiers vidéo sur les serveurs ») |
+    | 21 | Sophie Laurent | commentaire | « Merci pour cette information. » |
+    | 22 | François Dubois | **solution** commune (ticket 5, **pas** dans la base de connaissances) | « Les serveurs de messagerie subissaient une mise à jour qui a demandé un redémarrage. Les serveurs sont de nouveau fonctionnels. » |
+
+    **Étape 22 en détail (énoncé)** : trier les tickets Outlook par **ID** → tout sélectionner → **Actions > Lier des tickets** → **Duplique** : ticket ID **5** → **Envoyer**. Éditer le ticket **5**, replier les blocs « Ticket » puis « Acteurs » : la liste apparaît dans **Tickets liés**. Ajouter la solution, puis **clôturer tous les tickets**.
 
 === "⌨️ Les commandes"
 

@@ -23,6 +23,21 @@ tags:
 
     **Fichiers fournis :** « Active Directory » (OU, comptes, groupes), « Procédure de création de son compte AD Helptech », « Plan du siège » (numéros de bureaux), fiche des mots de passe (compte **GLPI_connect_AD**).
 
+    **Objectifs (énoncé officiel)**
+
+    - Connaître les **profils** des utilisateurs et le principe des **habilitations**.
+    - Créer des utilisateurs dans la **base locale**.
+    - Découvrir l'utilisation des **règles**.
+    - Mettre en place l'**authentification centralisée** avec l'Active Directory.
+    - Affecter les utilisateurs à leurs **lieux de travail**.
+
+    **Précisions de l'énoncé**
+
+    - Comptes de test des étapes 3 et 4 : `jkim` et `egarcia`, mot de passe `Pa$$w0rd`.
+    - Étape 6 : **sauvegarder** chaque profil **avant de passer au suivant**.
+    - Étape 11 : les modifications **en lot** sont possibles.
+    - Étape 13 : on ne conserve **que les comptes et les groupes de l'AD**.
+
     **Les 13 étapes**
 
     | # | Consigne |

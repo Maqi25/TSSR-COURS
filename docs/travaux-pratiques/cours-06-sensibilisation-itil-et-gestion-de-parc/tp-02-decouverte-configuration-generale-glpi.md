@@ -21,6 +21,8 @@ tags:
 
     **Objectifs :** paramétrage général, menu **Configuration > Générale**, **Marketplace**.
 
+    **Prérequis (énoncé officiel) :** avoir réalisé le **TP01** et disposer d'un **compte sur le site GLPI Network** (compte campus), indispensable à l'étape 12.
+
     **Les 12 étapes**
 
     | # | Consigne |
@@ -52,6 +54,16 @@ tags:
     - Vue **par défaut** des ordinateurs : Nom, Numéro d'inventaire, Utilisateur, Statut, Lieu, Type.
     - Vue **personnelle de glpi** : Nom, Numéro d'inventaire, Lieu, Numéro de pièce.
     - Connecté en **emilie** (profil Technician) : quelle vue s'affiche ? quelles recherches enregistrées sont visibles ?
+    - Toujours en **emilie** : rechercher les ordinateurs **de bureau en stock** et enregistrer cette recherche **pour Emilie uniquement**.
+
+    **Détail des étapes 6, 7, 9 et 12 (énoncé)**
+
+    - **Étape 6** : le texte de la page d'authentification est en **titre de niveau 2, centré** : « Bienvenue sur l'instance GLPI de la société HELPTECH » et « Société bretonne d'informatique ».
+    - **Étape 7** : se déconnecter et vérifier le message ; puis, en glpi : combien d'ordinateurs **peuvent être réservés** ? peut-on encore chercher via « **Éléments visualisés** » ? le champ de **recherche globale** est-il encore à côté du nom de l'utilisateur ?
+    - **Étape 8** : la connexion SSH se fait **depuis la machine AD** avec le compte `user` (`Pa$$w0rd`) ; passer root, vérifier qu'on est dans `/root`, lancer le menu, touche <kbd>T</kbd>, se déconnecter.
+    - **Étape 9** : dans **Assistance > Tickets**, que remarques-tu dans la colonne « **Date d'ouverture** » ? dans la colonne « **Demandeur** » ? Ticket **n° 7**, onglet **Ticket** : que permet le **menu déroulant du bouton « Réponse »** ?
+    - **Étape 11** : le format des dates a-t-il changé ? Le menu déroulant du ticket n° 7 est-il toujours là, avec quels éléments ? Pour Emilie, la couleur **OK reste verte** (inchangée).
+    - **Étape 12** : sur `https://services.glpi-network.com`, s'enregistrer et se connecter avec le **compte campus** → menu **Enregistrement** → **Copier la clef** ; dans GLPI (glpi) : **Configuration > Générale** → onglet **GLPI Network** → coller dans « **Clé d'enregistrement** » → Sauvegarder.
 
     **Détail de l'étape 10 : valeurs par défaut**
 

@@ -21,6 +21,20 @@ tags:
 
     **Le contexte :** au TP06, beaucoup de champs étaient vides et **aucune priorisation** n'existait : les tickets étaient traités **dans l'ordre d'arrivée**. Tu mets en place gabarits, catégories, calendriers, **SLA** et **règles** pour automatiser la gestion des tickets.
 
+    **Objectifs (énoncé officiel)**
+
+    - Créer différents **gabarits** (tâches, suivis, solutions, tickets) pour aider les techniciens.
+    - **Lier** les catégories ITIL et les gabarits de tickets.
+    - Découvrir et utiliser la **base de connaissances**.
+    - Créer des **calendriers**.
+    - Créer des **SLA** et des **règles de tickets** pour automatiser la gestion des tickets dans le respect des SLA.
+
+    **Prérequis**
+
+    - Avoir terminé les TP précédents, notamment le **TP06**.
+    - Un **collecteur** qui relève la boîte `support@helptech.bzh` et le webmail `mail.helptech.bzh` de la maquette Helptech.
+    - Le **cron de GLPI** fonctionnel (dernière diapo du module) : sans lui, **les escalades ne s'exécutent pas**.
+
     **Les 19 étapes**
 
     | # | Thème | Consigne |
@@ -111,6 +125,27 @@ tags:
     | Helptech_Inc_Serveurs | Incident ; sous Serveurs | Haute / Haut | SLA_Inc_Helptech_Serveurs |
     | Helptech_Inc_Téléphonie | Incident ; sous Téléphonie | Basse / Bas | SLA_Inc_Helptech_Téléphonie |
 
+    !!! note "Précision de l'énoncé d'origine"
+        Pour **SLA_Inc_Helptech_Serveurs**, l'énoncé d'origine demande aussi « **Fin de jour ouvré : Oui** ». Cette option n'apparaît pas pour une durée en heures (voir l'onglet « ✅ Corrigé expliqué »).
+
+    **Les tickets de test (étapes 17 à 19) : textes exacts de l'énoncé**
+
+    | Étape | Qui crée | Comment | Titre / objet | Description |
+    |---|---|---|---|---|
+    | 17 | **Olivier Dupont** | interface GLPI ; indiquer le **lieu** ; **son ordinateur** en élément associé | Pas d'accès à Internet | « Quand je démarre mon navigateur, j'ai la page Google qui apparaît et quand j'effectue ma recherche, j'ai un message d'erreur qui apparaît : "This site can't be reached". J'ai créé le ticket à partir de l'ordinateur de mon collègue, car je n'ai pas pu accéder au site GLPI. » |
+    | 18 | **Sylvie Tremblay** | e-mail à `support@helptech.bzh` | Plus d'accès Logiciel Comptable | voir le message complet dans l'onglet « ⌨️ Les commandes » |
+    | 19 | **Maxime Gagnon** | interface GLPI ; indiquer le **lieu** ; **son téléphone** en élément associé | Mon téléphone semble ne plus fonctionner | « Quand j'essaye de passer un appel, cela ne marche pas. J'ai fait un test pour recevoir un appel et c'est pareil. » |
+
+    **Ce que le technicien relève pour chaque ticket** (Lars Muller pour les étapes 17-18, Ana Costa pour l'étape 19) :
+
+    - [ ] la **catégorie** (étape 18 : le ticket arrive par e-mail) ;
+    - [ ] le **statut**, l'**urgence**, l'**impact**, la **priorité** ;
+    - [ ] le **demandeur** et **à qui** le ticket est attribué ;
+    - [ ] le contenu du **TTR** ;
+    - [ ] la **règle** appliquée au ticket, s'il y en a une ;
+    - [ ] **étape 18 seulement** : passer la catégorie en `Applicatifs > Comptabilité`, puis **tout relever à nouveau** ;
+    - [ ] **résoudre** le ticket et **noter les étapes** suivies.
+
 === "⌨️ Les commandes"
 
     **Les chemins GLPI de ce TP**
@@ -188,6 +223,142 @@ tags:
     | Non-réponse de l'utilisateur | nous n'avons **pas pu vous joindre** ; le ticket est en pause |
 
     **Le ticket par e-mail (étape 18)** : webmail `mail.helptech.bzh`, compte `stremblay@comptabilite.helptech.bzh` / `Pa$$w0rd`, destinataire `support@helptech.bzh`, objet « Plus d'accès Logiciel Comptable ».
+
+    ```text
+    Bonjour,
+    Je vous informe que je n'ai plus accès au logiciel de comptabilité. Quand je
+    saisis mon login et mon mot de passe, ma session ne s'ouvre pas et j'ai un
+    message d'erreur m'indiquant que mon login et/ou mon mot de passe ne sont
+    pas valides. Pouvez-vous m'aider ?
+    Sylvie Tremblay.
+    ```
+
+    **Textes complets des gabarits de solution (étape 8), à copier-coller**
+
+    ```text
+    === Solution définitive proposée (type : Solution définitive) ===
+    Bonjour,
+    Nous vous demandons de tester la solution proposée présente à la fin de ce
+    message ou dans un fichier en pièce jointe.
+    Suivez toutes les étapes de la solution.
+    Merci d'approuver ou de refuser la solution ; sans réponse de votre part, le
+    ticket sera clôturé au bout de 7 jours.
+    Bien cordialement,
+    Le centre de services
+    Solution proposée :
+
+    === Solution temporaire proposée (type : Solution temporaire) ===
+    Bonjour,
+    Nous vous demandons de tester la solution proposée présente à la fin de ce
+    message ou dans un fichier en pièce jointe.
+    Nous vous informons que l'incident peut se reproduire.
+    La prochaine fois, essayez de nous donner le maximum d'informations pour que le
+    centre de services puisse améliorer la solution proposée.
+    Merci d'approuver ou de refuser la solution ; sans réponse de votre part, le
+    ticket sera clôturé au bout de 7 jours.
+    Bien cordialement,
+    Le centre de services
+    Solution proposée :
+
+    === Pas de solution (type : Sans solution) ===
+    Bonjour,
+    Nous avons le regret de vous informer que votre incident ne peut pas être
+    corrigé pour l'instant.
+    Nous vous informons que l'incident peut se reproduire.
+    La prochaine fois, essayez de nous donner le maximum d'informations pour que le
+    centre de services puisse vous proposer une solution pérenne.
+    Merci d'approuver la solution ; sans réponse de votre part, le ticket sera
+    clôturé au bout de 7 jours.
+    Bien cordialement,
+    Le centre de services
+
+    === Renouvellement de matériels (type : Changement de matériels) ===
+    Bonjour,
+    Pour résoudre votre incident, nous allons procéder au changement de votre
+    matériel.
+    Vous avez 7 jours pour tester avant la clôture automatique de votre ticket.
+    Si l'incident persiste, refusez la solution et donnez le maximum d'informations.
+    Bien cordialement,
+    Le centre de services
+
+    === Clôture du ticket (type : Clôture du ticket) ===
+    Bonjour,
+    Nous vous informons que votre ticket vient d'être clôturé,
+    - soit par manque de réponse de votre part après plusieurs sollicitations,
+    - soit par manque de constatation de l'incident.
+    Bien cordialement,
+    Le centre de services
+    ```
+
+    **Textes complets des gabarits de suivi (étape 9, source Helpdesk)**
+
+    ```text
+    === Prise en charge d'un ticket ===
+    Bonjour,
+    Nous vous informons qu'un technicien a pris en charge votre ticket.
+    Bien cordialement,
+    Le centre de services
+
+    === En attente d'informations ===
+    Bonjour,
+    Nous vous informons que nous sommes en attente d'informations pour traiter au
+    mieux votre ticket.
+    Bien cordialement,
+    Le centre de services
+
+    === Escalade du ticket ===
+    Bonjour,
+    Nous vous informons que votre ticket va désormais être traité par les équipes de
+    niveau 2 du centre de services.
+    Bien cordialement,
+    Le centre de services
+
+    === Attente actions de l'utilisateur ===
+    Bonjour,
+    Pour avoir plus de précisions, nous vous demandons d'exécuter les tâches
+    détaillées sous ce message ou contenues dans le fichier en pièce jointe.
+    Dans l'attente de votre réponse, le ticket est en pause.
+    Bien cordialement,
+    Le centre de services
+    Liste des tâches à effectuer :
+
+    === Attente intervention ===
+    Bonjour,
+    Nous vous informons qu'une intervention sur votre matériel est prévue.
+    Un technicien prendra contact avec vous pour programmer cette intervention.
+    Bien cordialement,
+    Le centre de services
+
+    === Non-réponse de l'utilisateur ===
+    Bonjour,
+    Nous avons essayé de vous contacter sans y parvenir.
+    Veuillez contacter le centre de services dès que possible.
+    Dans l'attente de votre réponse, le ticket est en pause.
+    Bien cordialement,
+    Le centre de services
+    ```
+
+    **Contenu des gabarits de tâches (étape 6)**
+
+    ```text
+    === Appel téléphonique ===
+    Personne à contacter :
+    Numéro de téléphone :
+    Pourquoi ?
+
+    === Envoi d'un mail ===
+    Personne contactée :
+    Contenu du mail :
+
+    === Demande d'une intervention à distance ===
+    Personne à contacter :
+    Type d'intervention :
+
+    === Demande d'une intervention sur site ===
+    Personne à contacter :
+    Adresse IP :
+    Type d'intervention :
+    ```
 
 === "✅ Corrigé expliqué"
 

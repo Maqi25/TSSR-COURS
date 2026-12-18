@@ -23,6 +23,13 @@ tags:
     - Préparer l'infrastructure de VM utilisée pour tous les TP de la semaine.
     - Identifier le **rôle** de chaque machine et **dans quels TP** elle sert.
 
+    **Prérequis (énoncé officiel)**
+
+    - Avoir suivi le **module 1** ; **VMware Workstation** installé sur le poste.
+    - Le bundle de VM du cours et une **VM cliente Windows** préinstallée, disponibles sur Distrib.
+    - Les procédures fournies : « Procédure de création de son compte AD Helptech », « Procédure d'ajout d'un client Windows au domaine Helptech », « Configuration du proxy dans GLPI », « Installation et paramétrage de GLPI 10 sous Debian 12 ».
+    - La **fiche des mots de passe** de la plateforme, fournie avec le bundle.
+
     **L'infrastructure**
 
     | Machine | Système | Rôle |
@@ -59,6 +66,13 @@ tags:
     - **Avant le premier démarrage** : carte réseau en **Host-only** (et non Bridged).
     - Au démarrage : **« I copied it »**. La VM est généralisée (**Sysprep**) : créer un compte local.
     - Adressage IP conforme au schéma ; renommer en **CLIENT1**, redémarrer, puis joindre le domaine **HELPTECH.BZH**.
+    - Précisions de l'énoncé : le `.vmx` se trouve dans le dossier extrait (ex. `W10-21H2-Base.vmx`), **afficher les extensions** pour le repérer. Avant de joindre le domaine, le poste doit **au moins joindre l'AD et pfSense** (la passerelle).
+    - Jonction : **Paramètres avancés du système** → onglet **Nom de l'ordinateur** → **Modifier** → **Membre d'un domaine** : `HELPTECH.BZH` → compte **Administrateur** / `Pa$$w0rd` → message de bienvenue → redémarrer.
+    - Après le redémarrage : **« Autre utilisateur »** pour ouvrir une session avec **ton compte du domaine** (celui de l'étape 3), qui sert aux tests de l'étape 5.
+
+    **Détail de l'étape 3 (complément)** : dans l'OU des techniciens serveurs et réseau, on trouve les comptes **actifs** de **Manon Chevallier** et d'**Emilie Rousseau** et le modèle désactivé ; tu y entres ton **nom et prénom**, puis **Suivant → Terminer**.
+
+    **Étape 7, où ?** **Configuration > Générale** → onglet **Système** → zone « **Configuration du proxy pour vérifier les mises à jour** ».
 
     **Proxy des sites du centre de formation (étape 7)**
 

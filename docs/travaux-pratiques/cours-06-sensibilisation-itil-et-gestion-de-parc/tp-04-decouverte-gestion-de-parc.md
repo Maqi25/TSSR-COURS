@@ -23,6 +23,12 @@ tags:
 
     **Objectifs :** utilisateurs et matériels, modifications **en masse**, **gabarits** et **composants**, gestion des **logiciels**.
 
+    **Prérequis (énoncé officiel)**
+
+    - Avoir terminé les TP précédents, **en particulier** la liaison avec l'Active Directory et l'**import des utilisateurs** (TP03).
+    - Fichier fourni : « M04_TP04 - Fichier_01 - Liste du matériel Utilisateurs.pdf ».
+    - Photos du modèle d'ordinateur dans le dossier `\documents\images GLPI` de la maquette (partie 9).
+
     **Les 13 parties**
 
     | # | Partie | Consigne |
@@ -98,6 +104,7 @@ tags:
     | Gabarit | Nom **MSOffice**, gabarit **Gab_MSOffice**, lieu `Helptech.bzh > DSI > Administrateurs > Logiciels`, éditeur Microsoft, associable à un ticket **Oui**, groupe GLPI_Helptech_N2-Poste de travail, catégorie **Bureautique** |
     | Version | **Office 365**, Microsoft Windows, En production |
     | Licence 1 | **365 Business Basic**, Abonnement annuel, Microsoft, version Office 365, nombre **8**, En production, n° `<LOG-\y\m-####>` |
+    | Licence 1 (suite, énoncé) | lieu `Helptech.bzh > DSI > Administrateurs > Logiciels`, groupe responsable **GLPI_Helptech_N2-Poste de travail**, version d'achat **Office 365** ; dans le n° d'inventaire, année et mois sur **2 caractères** |
     | Licence 2 | **365 Business Standard**, mêmes valeurs, nombre **35** |
     | Business Basic pour | directeurs commercial, général, financier, **Bureau01**, **Bureau02**, service **Livraison** |
     | Business Standard pour | **tous les autres** ordinateurs |
