@@ -19,6 +19,13 @@ tags:
 
     **Le contexte :** les services **comptable** et **commercial** veulent des **contrats de services différents** du reste de l'entreprise. Tu crées une **entité** pour chacun : c'est l'entrée dans la gestion **multiclient**. *Sois méthodique et organisé.*
 
+    **Objectifs (énoncé officiel) :** découvrir le **but des entités** et des **plugins complémentaires**.
+
+    **Prérequis**
+
+    - Avoir terminé les TP précédents, dont le **TP08** (Formcreator) : le formulaire « Incident Imprimante » sert au ticket n°2.
+    - Fichier fourni : « M09_TP09 - Fichier_01 - BAL des utilisateurs.pdf » (adresses e-mail et comptes des utilisateurs par service).
+
     **Les 25 étapes, regroupées**
 
     | # | Thème | Consigne |
@@ -70,6 +77,52 @@ tags:
     **Étape 17 : les questions de l'enquête** : Qualité de l'intervention ? Respect du temps ? Respect des heures d'intervention ? Respect du délai d'intervention ? Professionnalisme du technicien ? Les échanges avec le technicien ? Note globale de la prestation ? + **Commentaire sur la prestation ?** (texte).
 
     **Étape 19 : le formulaire de Maxime Gagnon** : personne impactée Maxime Gagnon, **7** personnes, imprimante **Laser Pro 4002-Comp**, allumée **Oui**, message d'erreur **Oui** : « **Toner vide** ».
+
+    **Précisions de l'énoncé officiel**
+
+    - **Depuis l'entité racine** : la récursivité (étape 3), le déplacement des lieux (étape 8), la préparation du transfert et le transfert (étapes 9-10), pour **les deux services**.
+    - **Étape 10** : la liste de transfert doit contenir **tout** le matériel : ordinateurs, écrans, périphériques **et** l'imprimante.
+    - **Étape 12** : dans **Service Commercial**, les cartouches sont aussi **installées** dans l'imprimante ; dans **Service Comptable**, on les ajoute seulement. Pour chaque logiciel, créer les licences nécessaires dans l'entité et les **affecter aux ordinateurs**.
+    - **Étape 15** : le but du plugin VIP est que les **tickets de la direction ressortent** dans l'assistance. Importer le groupe dans GLPI et **vérifier ses membres**.
+    - **Étape 17** : activer **et paramétrer** le plugin ; enquête **active**.
+    - **Étape 23** : créer des tickets par e-mail depuis des utilisateurs **des trois entités** (adresses dans le fichier « BAL des utilisateurs »).
+
+    **Les e-mails des tickets n°1 et n°3 (textes exacts, destinataire : Support)**
+
+    ```text
+    === Ticket n°1 - De : Lambert Julien - Objet : VPN HS ===
+    Bonjour Support,
+    Je n'arrive plus à accéder à l'entreprise avec mon poste. J'ai l'impression
+    que l'icône du VPN ne s'affiche jamais en vert.
+    Pouvez-vous m'aider.
+    Merci.
+    Lambert Julien
+    Commercial
+
+    === Ticket n°3 - De : Patel Maya - Objet : Demande de devis pour l'achat ou la location d'un photocopieur ===
+    Bonjour Support,
+    J'envisage l'achat ou la location d'un photocopieur. Pouvez-vous contacter
+    différents prestataires afin d'obtenir des devis détaillés aussi bien sur le
+    matériel, les consommables et la maintenance.
+    Merci de faire le nécessaire.
+    Patel Maya
+    Directrice générale
+    ```
+
+    **Étapes 21 et 24 : le tableau à remplir** (une croix quand le technicien N1 voit le ticket ; à remplir **deux fois**, avant et après les règles de l'étape 22)
+
+    | Visible par | Ticket n°1 | Ticket n°2 | Ticket n°3 |
+    |---|---|---|---|
+    | Costa Ana | | | |
+    | Muller Lars | | | |
+    | Nguyen Thierry | | | |
+
+    **Questions de l'étape 21 :**
+
+    - [ ] Les techniciens ont-ils accès à **tous** les tickets ?
+    - [ ] Faire en sorte qu'**Ana** accède aux tickets de **toutes les entités** : comment as-tu procédé ?
+    - [ ] La désigner **responsable de l'équipe support** : comment as-tu procédé ?
+    - [ ] Le plugin **VIP** a-t-il correctement fonctionné ?
 
 === "⌨️ Les commandes"
 

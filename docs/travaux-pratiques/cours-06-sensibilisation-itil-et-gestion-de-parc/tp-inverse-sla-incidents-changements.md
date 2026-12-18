@@ -23,6 +23,16 @@ tags:
 
     **Le contexte :** tu vas rejoindre le service informatique d'une entreprise d'environ **300 utilisateurs sur 3 sites**, qui veut structurer son support avec **ITIL 4** et **GLPI**. Ton responsable te demande une présentation de sensibilisation pour l'équipe.
 
+    **Objectif (énoncé officiel) :** préparer, par une **recherche documentaire autonome**, le cours sur les pratiques ITIL de **gestion des niveaux de service**, de **gestion des incidents** et d'**habilitation des changements**, puis **restituer** ces recherches au reste du groupe.
+
+    **Organisation dans le temps :** **2 h de recherche** en fin de journée du **lundi de la semaine 2**, puis **10 min de restitution** par groupe le **mardi matin**, **avant** le cours ITIL sur ces pratiques.
+
+    **Prérequis**
+
+    - Avoir suivi les modules ITIL précédents : **concepts clés**, **système de valeur des services**, **chaîne de valeur**, **dimensions**.
+    - Un accès à **Internet** et à la **bibliothèque en ligne** du centre de formation.
+    - Un **outil de présentation** (diaporama, tableau blanc ou simple document partagé).
+
     **Les étapes**
 
     | # | Consigne |

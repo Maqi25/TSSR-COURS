@@ -21,6 +21,10 @@ tags:
 
     **Le contexte :** améliorer la **qualité des informations** remontées par les utilisateurs grâce à des **formulaires** qui leur **posent des questions**, puis mettre en place un **catalogue de services**.
 
+    **Objectifs (énoncé officiel) :** découvrir l'utilisation du plugin **Formcreator**, **créer des formulaires**, mettre en place un **catalogue de services**.
+
+    **Prérequis :** avoir terminé les TP précédents, notamment les **catégories ITIL**, les gabarits **Gab_Tick_Demande** et **Gab_Tick_Incident** et les **règles métier** des tickets (TP07).
+
     **Les 6 étapes**
 
     | # | Consigne |
@@ -84,6 +88,50 @@ tags:
     **Cible** : « Ticket Incident Imprimante » → gabarit **Gab_Tick_Incident**, type **Incident**, catégorie `Matériels > Imprimantes`, **Associated elements = égal à la réponse** de « Quelle est l'imprimante concernée ? ».
 
     **Étape 5 : le catalogue** (entité racine, onglet **Formulaires**) : tester **Mode d'assistance**, **Mode des formulaires par défaut**, Base de connaissance = **Entrée de menu distincte**, **Tableau de bord de compteurs**, **Message d'entête**, **Recherche de demande d'assistance**, **Page d'accueil du catalogue**, **Apparence des tuiles** ; en-tête « Bienvenue dans le catalogue de service de l'entreprise Helptech » (Titre 1, gras, centré).
+
+    **Compléments de l'énoncé officiel**
+
+    - **Les deux formulaires** : langage **Français**, actif **Oui**, accès direct depuis la page d'accueil **Oui**, visible **Oui**, couleur de l'icône et couleur du fond **au choix**.
+    - **Étape 2** : commencer par **renommer la section existante** en « Demande de modification de l'état civil ». Pour toutes les questions : **aucune valeur par défaut**.
+    - **Étape 3** : commencer par **renommer la section existante** en « Personne impactée ».
+    - **Cibles** : type **Ticket cible**, entité de destination **par défaut du demandeur**, et **ne pas modifier les autres paramètres**.
+
+    **En-tête du formulaire « Incident Imprimante »** (il diffère de celui de l'étape 2 : « votre **incident** » au lieu de « votre demande »)
+
+    ```text
+    Bonjour,
+    Afin de permettre à la DSI de traiter au mieux votre incident, merci de
+    renseigner les informations contenues dans ce formulaire.
+    Le centre de services
+    ```
+
+    **Descriptions exactes des questions**
+
+    | Formulaire | Question | Description à saisir |
+    |---|---|---|
+    | Patronyme | Identification du demandeur | Sélectionner votre nom dans la liste ci-dessous : |
+    | Patronyme | Origine de la demande | Veuillez préciser le déclencheur du changement de nom : |
+    | Patronyme | Autre origine | Veuillez indiquer l'origine du changement de nom |
+    | Patronyme | Date du changement | Veuillez préciser la date effective du changement de nom |
+    | Patronyme | Document justificatif | Veuillez fournir une copie d'un document justificatif |
+    | Imprimante | Qui est le demandeur ? | Sélectionnez la personne impactée dans la liste ci-dessous |
+    | Imprimante | Nombre de personnes impactées ? | Indiquez le nombre de personnes impactées ? |
+    | Imprimante | Quelle est l'imprimante concernée ? | Sélectionnez l'imprimante concernée |
+    | Imprimante | L'imprimante est-elle allumée ? | Indiquez si l'imprimante est allumée |
+    | Imprimante | Message d'erreur (×2) | Est-ce qu'un message d'erreur est affiché sur l'écran ? |
+    | Imprimante | Saisie du message d'erreur (×2) | Saisissez le message d'erreur |
+    | Imprimante | Voyants visibles (×2) | Des voyants sont-ils visibles et allumés sur l'imprimante ? |
+    | Imprimante | Voyants imprimante (×2) | Saisissez le nom des voyants, leurs couleurs et leur état |
+    | Imprimante | Imprimante branchée | L'imprimante est-elle branchée sur le secteur ? |
+    | Imprimante | Décrivez l'incident | Veuillez décrire l'incident ? |
+
+    **Étape 5 : les questions auxquelles répondre**
+
+    | Option (entité racine, onglet Formulaires) | Question posée |
+    |---|---|
+    | Mode d'assistance | tester les différentes options : quelles différences ? |
+    | Mode des formulaires par défaut | tester les deux options : retrouves-tu **tous** tes formulaires à chaque fois ? |
+    | Tableau de bord de compteurs, Message d'entête, Recherche de demande d'assistance, Page d'accueil du catalogue, Apparence des tuiles | tester les deux options de chacune : quelle différence ? |
 
 === "⌨️ Les commandes"
 
