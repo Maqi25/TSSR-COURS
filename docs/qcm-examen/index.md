@@ -25,6 +25,9 @@ Un **examen blanc** calqué sur le [référentiel TSSR 2026](../referentiel/inde
 !!! warning "À savoir"
     Le nombre de questions est un choix du site pour s'entraîner au rythme de l'épreuve. Le vrai questionnaire professionnel peut aussi contenir des **questions ouvertes** : entraîne-toi à justifier tes réponses à voix haute.
 
+!!! tip "Évaluations de fin de cours corrigées"
+    - [📝 Cours 6 · ITIL et GLPI](evaluation-cours-06.md) : 30 questions, énoncé, corrigé expliqué et analyse des erreurs.
+
 <div id="qcm-examen"></div>
 
 <noscript>Active JavaScript pour lancer le QCM.</noscript>

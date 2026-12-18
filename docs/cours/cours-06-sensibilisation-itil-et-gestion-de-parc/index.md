@@ -11,6 +11,9 @@
 
 Retrouve ici l'ensemble des modules de ce cours.
 
+!!! tip "Évaluation de fin de cours"
+    [📝 Évaluation du cours 6 (30 questions) : énoncé, corrigé expliqué et analyse des erreurs](../../qcm-examen/evaluation-cours-06.md)
+
 <div class="tssr-grid">
   <a class="tssr-card" href="module-1-presentation-d-itil-et-gestion-de-parc/">
     <span class="tssr-card-icon">📗</span>

@@ -194,6 +194,7 @@ nav:
   - QCM examen:
       - qcm-examen/index.md
       - "Tableau de bord des profils": qcm-examen/tableau-de-bord.md
+      - "Évaluation du cours 6 · ITIL et GLPI": qcm-examen/evaluation-cours-06.md
   - Cours:
       - cours/index.md
       - "Cours 1 · Bases des réseaux":
