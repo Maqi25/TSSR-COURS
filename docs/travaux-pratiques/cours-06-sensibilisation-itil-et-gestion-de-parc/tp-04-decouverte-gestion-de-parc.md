@@ -15,6 +15,8 @@ tags:
 !!! warning "Corrigé reconstitué"
     Le support indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**.
 
+    **Complété par un récapitulatif de séance** (décembre 2026) : noms exacts des groupes, groupes des imprimantes, adressage des postes des directeurs, ordre de suppression d'un port et pièges (fin de l'onglet « ✅ Corrigé expliqué »).
+
 === "📋 Ce qui est demandé"
 
     **Le contexte :** la liaison AD est en place. Tu ne gardes que les comptes importés, tu **lies le matériel** existant à ses utilisateurs, tu crées un **gabarit** d'ordinateur complet et tu gères un **logiciel** avec ses **licences**.
@@ -179,6 +181,58 @@ tags:
     - Sur chaque licence, onglet **Éléments** : **6** ordinateurs pour Business Basic (8 disponibles), les autres pour Business Standard.
     - Onglet **Résumé** de chaque licence : **aucun dépassement** de quota.
 
+    ---
+
+    **📝 Compléments du récapitulatif de séance**
+
+    **Partie 2, les noms exacts des groupes** *(l'énoncé les abrège)*
+
+    | Groupe responsable | Objets |
+    |---|---|
+    | `GLPI_Helptech_N2-Poste de travail` | ordinateurs **non serveurs**, moniteurs **sauf Dell_FPM185**, périphériques, imprimantes, cartouches, téléphones |
+    | `GLPI_Helptech_N2-Serveurs et Reseau` | moniteur **Dell_FPM185**, matériels réseau, baies, équipements passifs, PDU |
+    | `GLPI_Helptech_N3-Administrateurs` | **serveurs** (Parc > Ordinateurs, Type = Serveur) |
+
+    Dans chaque liste : afficher **assez de lignes**, filtrer, tout cocher, **Actions > Modifier > Groupe responsable**. Puis ouvrir les **gabarits** un par un.
+
+    **Partie 3, les groupes d'utilisateurs des imprimantes**
+
+    | Service | Groupe (champ **Groupe** de l'imprimante) |
+    |---|---|
+    | DSI | `GG_Departement_Informatique` |
+    | Direction | `GG_Direction` |
+    | Commercial | `GG_Commerciaux` |
+    | Services généraux (dont l'**Epson DFX-9000-Liv**) | `GG_Services_Generaux` |
+    | **LaserJet Color 4302 en stock** | **aucun groupe** |
+
+    **Partie 4** : laisser le champ **Nom** du gabarit **vide**, et garder le masque d'inventaire **dynamique** (`<Portable-\y\m-####>`) pour qu'il donne un numéro **différent** à chaque objet.
+
+    **Partie 11, l'adressage des postes des directeurs** *(d'après le Fichier_01)*
+
+    | Poste / utilisateur | IP / VLAN | Prise · switch - port |
+    |---|---|---|
+    | Dir_Info · Ji-Yeon Kim | 192.168.30.11 · VLAN **30** | P311-01 · 9300-01 - 01 |
+    | Dir_G · Maya Patel | 192.168.10.11 · VLAN **10** | P011-01 · 9200-01 - 01 |
+    | Dir_F · Alexandre Martinez | 192.168.10.21 · VLAN **10** | P031-01 · 9200-01 - 02 |
+    | Dir_Com · Paul Dubois | 192.168.20.11 · VLAN **20** | P211-01 · 9200-01 - 10 |
+    | Dir_Comp · Claire Bouchard | 192.168.50.11 · VLAN **50** | P111-01 · 9200-02 - 10 (**XPS 17 déjà présent**, rien à remettre en stock) |
+
+    - Port du XPS 17 : **Ports réseau > Port Ethernet > Ajouter**, nom **Via Dock**, numéro **1**. Puis **Actions > Associer un VLAN**, et sur la fiche du port le **nom réseau** et l'**IP**.
+
+    !!! danger "Erreur « Élément à supprimer en premier »"
+        Le port « Via Dock » du XPS 15 refuse d'être supprimé tant qu'il a des **dépendances**. Ordre à suivre : **Actions > Dissocier un VLAN**, puis supprimer le **nom réseau** (et l'IP) si besoin, et **enfin** **Actions > Supprimer définitivement** le port.
+
+    **Les pièges à éviter**
+
+    - Ne pas confondre **Groupe responsable** (l'équipe qui gère) et **Groupe** (les utilisateurs d'une imprimante). L'imprimante **en stock** reste sans groupe.
+    - Les modifications en masse **ne touchent pas les gabarits** : les ouvrir un par un.
+    - **Exclure les serveurs** du lot N2 Poste de travail ; serveurs → N3 ; Dell_FPM185 → N2 Serveurs et Réseau.
+    - Masque d'inventaire **dynamique**, nom de gabarit **vide** ; après création, vérifier stock, statut, utilisateur et éléments **hérités**.
+    - Déconnecter les anciens périphériques du XPS 15 **avant** de les relier au XPS 17.
+    - Le XPS 17 de **Dir_Comp** existe déjà : pas de XPS 15 à chercher pour ce poste.
+
+    **Contrôle final** : relire les affectations dans les **fiches utilisateurs** (Éléments utilisés), les groupes dans les **listes** (colonne Groupe responsable), puis les **versions et installations** du logiciel.
+
 === "🧠 À retenir"
 
     | Notion | À retenir |
@@ -189,3 +243,5 @@ tags:
     | **Groupe responsable** | l'équipe technique qui **gère** l'objet (≠ **Groupe** = utilisateurs qui s'en **servent**) |
     | Remplacer un matériel | ancien : déconnecter, supprimer le port, **En stock** · nouveau : **En utilisation**, connexions, port, IP |
     | Logiciel | **Logiciel → Version → Licences** ; installation sur l'ordinateur, puis **affectation** de la licence |
+    | Supprimer un port réseau | **VLAN** dissocié d'abord, puis nom réseau / IP, **enfin** le port |
+    | Imprimante en stock | **aucun** groupe d'utilisateurs |

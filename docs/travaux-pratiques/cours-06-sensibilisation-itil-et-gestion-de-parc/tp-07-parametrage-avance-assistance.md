@@ -15,6 +15,8 @@ tags:
 !!! warning "Corrigé reconstitué"
     Le support indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. Les tableaux des niveaux d'escalade sont mal mis en page dans le PDF : la répartition ci-dessous suit la logique du corrigé (escalade progressive), **à vérifier**.
 
+    **Complété par un corrigé de séance** (décembre 2026) : la répartition des niveaux d'escalade ci-dessous y est **confirmée**. On y trouve aussi les 12 pièges, les échéances calculées des tickets de test et une fiche de révision (fin de l'onglet « ✅ Corrigé expliqué »).
+
 === "📋 Ce qui est demandé"
 
     **Le contexte :** au TP06, beaucoup de champs étaient vides et **aucune priorisation** n'existait : les tickets étaient traités **dans l'ordre d'arrivée**. Tu mets en place gabarits, catégories, calendriers, **SLA** et **règles** pour automatiser la gestion des tickets.
@@ -256,6 +258,103 @@ tags:
     5. **Solution** avec un gabarit (« Solution définitive proposée », « Renouvellement de matériels » pour le téléphone…).
     6. L'utilisateur **approuve**, ou le ticket est **clos automatiquement**.
 
+    ---
+
+    **📝 Compléments du corrigé de séance**
+
+    **Étapes 1-2** : après **+ Ajouter**, GLPI réaffiche un formulaire **vide** : ne rien remplir, **ouvrir** le gabarit créé (lien vert du message « Élément ajouté »). Contrôle dans l'onglet **Prévisualisation** : étoiles rouges sur Titre et Description, texte prérempli, plus d'Urgence ni d'Impact. Sur la maquette : Gab_Tick_Incident = **ID 2**, Gab_Tick_Demande = **ID 3** (au départ, seul le gabarit **Default** existe).
+
+    **Étape 4** : mettre **50 lignes par page** pour cocher les **26 catégories** d'un coup. Masquer Matériels et Logiciels **oblige** l'utilisateur à choisir une sous-catégorie précise : le ticket arrive mieux classé, donc mieux routé par les règles.
+
+    **Étape 9** : gabarits de suivi en **Privé = Non** (l'utilisateur doit les voir) et **Source = Helpdesk**.
+
+    **Étape 11** : journées ouvrées = retirer **samedi** et **dimanche** (petite ×). Un jour férié par fiche, **Début = Fin**, Récurrent **Oui**. Cal_Helptech.bzh compte **9 plages** : 2 par jour du lundi au jeudi, **une seule** le vendredi (09:00-13:00).
+
+    **Étape 12** : valeurs d'origine « **24 heures sur 24, 7 jours sur 7** » et clôture « **Jamais** », remplacées par Cal_Helptech.bzh et **15 jours**.
+
+    **Étape 13** : l'exécution « **TTR** » (l'échéance elle-même) est plus bas dans la liste que les « - X heures ». On passe d'un niveau au suivant avec la flèche **>** en haut à droite. Les relances et escalades exigent l'action automatique active (**Configuration > Actions automatiques**) et le **cron**.
+
+    **Étape 14** : chaque règle d'incident a **2 critères et 6 actions** ; Helptech_Demande a **1 critère et 6 actions**. Une règle ne touche que les tickets créés ou modifiés **après** sa création, d'où l'étape 15.
+
+    **Étape 15, la méthode qui marche** : la modification en masse **ne propose pas** le champ SLA TTR, et la case TTR d'un ticket est **grisée**. On change la **catégorie** pour une autre → Sauvegarder → on remet la bonne → Sauvegarder : la règle (**Ajouter / Mettre à jour**) **rejoue** et pose le SLA. Inconvénient : la **tâche d'ouverture** est ajoutée **à chaque rejeu** → supprimer les doublons. Les barres rouges à **100 %** dans la colonne TTR + Progression sont normales pour des tickets du 10/12.
+
+    **Étapes 17 à 19, les échéances observées** *(tickets créés le jeudi 17/12 en soirée, après la fermeture de 18:00)*
+
+    | Ticket | SLA | Échéance affichée | Le décompte |
+    |---|---|---|---|
+    | 29 Internet | SLA_Inc_Helptech_Internet, **4 h** ouvrées | lundi 21/12 **08:30** | vendredi 09:00-13:00 = 4 h : délai épuisé à la fin de la plage, affiché à la **reprise suivante** |
+    | 30 e-mail, après catégorie | SLA_Inc_Helptech_Logiciels, **8 h** ouvrées | lundi 21/12 **12:30** | 4 h le vendredi + 4 h le lundi matin |
+    | 31 Téléphonie | SLA_Inc_Helptech_Téléphonie, **12 h** ouvrées | mardi 22/12 **08:30** | 4 h le vendredi + 8 h le lundi (fin à 18:00), affiché à la reprise du mardi |
+
+    Le calcul suit **Cal_Helptech.bzh** : la nuit et le week-end ne comptent pas. Le ticket 31 passe de **Basse** à **Très basse** sans intervention : c'est le niveau **Téléphonie_-12heures**, déclenché dès l'ouverture sur un SLA de 12 h. C'est la **preuve** que le SLA et le cron fonctionnent.
+
+    - **Ticket 30** : ouvrir `mail.helptech.bzh` dans **un nouvel onglet** (le portail GLPI n'est pas la boîte mail) ; puis **Configuration > Collecteurs > Mail.helptech.bzh > Récupérer maintenant**. Sur la maquette, la catégorie s'appelle **Applicatifs > Comptables** (l'énoncé dit « Comptabilité ») : adapter au lab. Solution : réinitialisation du mot de passe.
+    - **Ticket 31** : sur le portail, **Signaler un incident** (pas « Demander un service »), urgence **laissée vide** ; solution « **Renouvellement de matériels** ».
+
+    **Les 12 pièges de ce TP**
+
+    | Piège | Ce qu'il faut retenir |
+    |---|---|
+    | Ordre des listes d'action | les 3 listes se lisent **champ → action → valeur** : « Impact / Assigner / Haut », pas « Assigner / Impact » |
+    | Niveau d'escalade inactif | « Activé » est sur **Non** par défaut : un niveau inactif ne se déclenche **jamais** |
+    | Critères oubliés | un niveau sans critères s'applique à **tous** les tickets du SLA : vérifier l'onglet « **Critères 2** » |
+    | « est » au lieu de « sous » | « Catégorie **est** Logiciels » ignore Bureautique, Word, Excel… ; « **sous** » inclut toutes les sous-catégories |
+    | Priorité assignée | la priorité se **recalcule** (matrice urgence × impact), elle ne s'assigne pas |
+    | Règle sur « Ajouter » seul | choisir **« Ajouter / Mettre à jour »**, sinon la règle ne rejoue pas quand on change la catégorie |
+    | Critère rempli, non ajouté | remplir les listes ne suffit pas : cliquer sur le **bouton orange Ajouter** (parfois hors écran à droite) |
+    | SLA en masse | non proposé : rejouer la règle en changeant la catégorie, puis supprimer les **tâches en double** |
+    | « Demander un service » | ce formulaire du portail crée une **Demande** (règle Helptech_Demande, Très basse, SLA_Dem). Pour un incident : **« Signaler un incident »**. Correction : Type = Incident → **Sauvegarder** |
+    | Webmail « non sécurisé » | certificat **auto-signé** du lab : **Paramètres avancés > Continuer vers le site** |
+    | Nom de catégorie | l'énoncé dit « Comptabilité », la maquette « Applicatifs > Comptables » : adapter |
+    | Petits champs oubliés | source du suivi vide, « Suivis avant la résolution automatique » désactivé, vendredi saisi en 2 plages : **relire chaque formulaire** avant Ajouter |
+
+    D'autres erreurs vues en séance : **Laser** rangée sous **MultiFonction A4** en voulant déplacer cette dernière (GLPI refuse de ranger une catégorie sous sa propre fille : remonter Laser d'abord, puis redescendre MultiFonction A4) ; **Catégories ITIL** (Intitulés > Assistance) confondues avec **Catégories de la base de connaissances** (Intitulés > Outils) : regarder le **fil d'Ariane** ; action « TTR / Supprimer » choisie au lieu de « Observateur / Ajouter / Ji-Yeon Kim ».
+
+    **Reste à faire après la séance**
+
+    1. Créer les catégories de base de connaissances manquantes (Ordinateurs > Fixes, Ordinateurs > Portables, sous-catégories de Serveurs…) et les lier dans **chaque** catégorie ITIL.
+    2. Vérifier que la catégorie de base de connaissances Multifonction A4 est bien sous **Matériels > Imprimantes > Laser**.
+    3. Supprimer les **tâches d'ouverture en double** des tickets de l'étape 15.
+
+    **Fiche de révision : la chaîne mise en place**
+
+    ```mermaid
+    flowchart LR
+      A["Ticket<br/>(portail, e-mail)"] --> B["Gabarit<br/>guide l'utilisateur"]
+      B --> C["Catégorie ITIL"]
+      C --> D["Règle métier<br/>groupe N1, urgence, impact,<br/>priorité, SLA, tâche"]
+      D --> E["Calendrier<br/>calcule l'échéance"]
+      E --> F["Niveaux d'escalade<br/>avant l'échéance"]
+      F --> G["Technicien<br/>gabarits de suivi,<br/>tâche, solution"]
+    ```
+
+    | Terme | Définition |
+    |---|---|
+    | Gabarit de ticket | formulaire préparé : champs **obligatoires**, **prédéfinis**, **masqués** ; lié à une catégorie ITIL |
+    | Catégorie ITIL | classement des tickets ; porte le **groupe responsable**, les **gabarits**, la **visibilité** et le lien vers la base de connaissances |
+    | Niveau de services | contrat (Helptech.bzh) qui **regroupe les SLA**, avec un calendrier |
+    | SLA / OLA | engagement envers le **client** / engagement **interne** entre équipes |
+    | TTO / TTR | Time To Own (**prise en charge**) / Time To Resolve (**résolution**) |
+    | Niveau d'escalade | action automatique **avant ou à** l'échéance (- 2 heures, TTR…) |
+    | Règle métier | **si** critères (ET / OU) **alors** actions, à la création et / ou à la mise à jour |
+    | Priorité | calculée par la **matrice Urgence × Impact** (**Configuration > Générale > Assistance**) |
+    | Collecteur | relève une boîte mail et transforme les e-mails en tickets (**Incident** par défaut) |
+
+    **Auto-test**
+
+    | Question | Réponse |
+    |---|---|
+    | Pourquoi masquer Urgence et Impact ? | l'utilisateur **surestime** son urgence ; c'est le centre de services (les règles) qui évalue |
+    | « Catégorie est Logiciels » ou « sous Logiciels » ? | **sous** : inclut toutes les sous-catégories |
+    | Comment se lit une ligne d'action ? | **Champ / Action / Valeur** (ex. Impact / Assigner / Haut) |
+    | Priorité : Assigner ou Recalculer ? | **Recalculer**, à partir de l'urgence et de l'impact |
+    | Pourquoi « Ajouter / Mettre à jour » ? | pour que la règle **rejoue** quand on modifie le ticket |
+    | Pourquoi le ticket e-mail n'a subi aucune règle ? | **pas de catégorie**, et il est de type Incident |
+    | Comment donner un SLA à un ancien ticket ? | changer puis **remettre** la catégorie (attention aux tâches en double) |
+    | Pourquoi le ticket 31 est-il passé en Très basse ? | escalade **Téléphonie_-12heures**, déclenchée dès l'ouverture |
+    | Niveau d'escalade sans critères ? | il s'applique à **tous** les tickets qui ont ce SLA |
+    | Que faut-il pour que escalades et relances tournent ? | le **cron** de GLPI et les **actions automatiques** actives |
+
 === "🧠 À retenir"
 
     | Notion | À retenir |
@@ -268,3 +367,6 @@ tags:
     | **Règle métier** | à la création / mise à jour : urgence, impact, **priorité recalculée**, SLA, groupe, tâche |
     | Ticket par e-mail | arrive **sans catégorie** → aucune règle tant qu'on ne le catégorise pas |
     | **Cron** | sans lui, **pas d'escalade** ni de relance |
+    | Ligne d'action (règle, escalade) | se lit **champ → action → valeur** ; la priorité se **recalcule** |
+    | Critère « **sous** » | inclut **toutes les sous-catégories** (« est » ne prend que la catégorie elle-même) |
+    | Donner un SLA à un ancien ticket | changer puis **remettre** la catégorie : la règle **rejoue** |

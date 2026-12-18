@@ -13,6 +13,8 @@ tags:
 !!! warning "Corrigé en partie reconstitué"
     Les valeurs chiffrées viennent du corrigé officiel sur la maquette fournie. Les réponses marquées **(complété)** étaient vides dans le corrigé d'origine : elles sont **à valider par un formateur**.
 
+    **Complété par un compte rendu de séance corrigé** (décembre 2026) : résultat de l'import des tickets, commandes expliquées, corrigé en version courte et questions d'examen (fin de l'onglet « ✅ Corrigé expliqué »).
+
 === "📋 Ce qui est demandé"
 
     **Le contexte :** le précédent stagiaire a installé GLPI, créé la majorité du matériel, saisi **seulement le personnel informatique** et lui a attribué son matériel. Tu découvres la **configuration générale** avant d'aller plus loin.
@@ -73,6 +75,18 @@ tags:
     ```
 
     Le corrigé source cite à la place `python3 insert_csv.py` : utilise ce qui est présent dans `/root` sur ta maquette.
+
+    **Les commandes expliquées** *(depuis un terminal PowerShell de la machine AD)*
+
+    | Commande | Ce qu'elle fait |
+    |---|---|
+    | `ssh user@glpi.helptech.bzh` | ouvre une session **SSH chiffrée** sur SRV-GLPI avec le compte distant `user` ; le nom se résout en **192.168.10.16** |
+    | `su -` | devient **root** avec une **session de connexion** : le tiret charge l'environnement de root et place dans `/root` |
+    | `pwd` | affiche le répertoire courant : vérifier **`/root`** avant de lancer le script |
+    | `./glpi_menu.sh` | exécute le script **du répertoire courant** (`./` = « dans ce dossier ») ; il doit être exécutable. Le choix **T** importe les tickets CSV (via `insert_csv.py`) |
+
+    !!! tip "Bon réflexe"
+        Limiter les commandes root au nécessaire, **vérifier le répertoire** et **lire l'option du menu** avant de lancer une opération qui modifie la base.
 
     **Texte de la page de connexion (étape 6)**, à saisir dans le **code source HTML** de l'éditeur :
 
@@ -156,6 +170,44 @@ tags:
 
     **Étape 12 : Marketplace** → clé collée dans **Configuration > Générale > GLPI Network** → le statut d'enregistrement s'affiche et **Configuration > Plugins** donne accès au Marketplace. Si le site impose un **proxy**, il doit avoir été renseigné avant (onglet **Système**, TP01).
 
+    ---
+
+    **📝 Compléments du compte rendu de séance corrigé**
+
+    - **Étape 8, résultat de l'import** : **25 tickets** importés, soit **21 nouveaux**, **1 attribué**, **2 résolus** et **1 clos**. Les captures montrent `ssh user@glpi.helptech.bzh`, le menu GLPI, puis le choix **T**.
+    - **Étapes 2.2 à 2.4, paramètres d'enregistrement** : entité **racine**, sous-entités **Oui**, compteur **Auto**. « Ordinateurs en stock » est **publique**, les deux autres sont **privées**.
+    - **Étape 2.11, statut « réservable »** : visible pour les **ordinateurs** seulement. On retrouve le portable par **Outils > Réservations** ou par le critère Statut **est** « réservable ».
+    - **Étapes 2.7 à 2.10** : le corrigé ne donne **ni la liste complète ni le nombre** des fabricants. Ils sont propres à la maquette : relève-les sur ton instance, sans les deviner.
+    - **Étape 12** : remplacer l'**ancienne clé** par celle de **ton** compte GLPI Network. GLPI affiche **« La clé d'enregistrement est valide »** et une souscription **« Enregistré »**. Ne **jamais** recopier la clé dans un compte rendu.
+
+    **Le corrigé en version courte**
+
+    | Étapes | Réponse / résultat clé |
+    |---|---|
+    | 2.1 à 2.4 | **37** ordinateurs ; **7** en stock ; **5** fixes ; **2** portables. Recherche « stock » **publique**, recherches fixes / portables **privées** à glpi |
+    | 2.5 et 2.6 | **4** imprimantes de la DSI, dont **2** LaserJet Pro 4002 |
+    | 2.7 à 2.12 | examiner les intitulés de la maquette ; XPS-15 = statut **réservable**, réservation autorisée → **1** matériel réservable |
+    | 3 et 4 | Technician et Hotliner : **Lecture** des recherches publiques sauvegardées |
+    | 5 | Emilie : vue **globale** ; voit la recherche publique, **pas** les recherches privées de glpi ; sa recherche « fixes » renvoie **5** |
+    | 6 et 7 | **30** résultats ; « Éléments visualisés » et recherche globale **désactivés** ; « Se souvenir de moi » **2 jours** ; message d'accueil visible |
+    | 8 et 9 | **25** tickets importés ; date d'ouverture = date de l'import ; demandeur **vide** ; actions : suivi, tâche, solution, document, validation |
+    | 10 et 11 | valeurs par défaut de l'énoncé ; dates au **format français** ; boutons d'action **séparés** ; préférences d'Emilie personnalisées |
+    | 12 | clé **valide**, souscription **enregistrée**, Marketplace **accessible** |
+
+    **Questions d'examen (oral TSSR)**
+
+    | Question | Réponse |
+    |---|---|
+    | Différence entre `su` et `su -` ? | `su` change d'utilisateur mais peut **garder l'environnement courant** ; `su -` ouvre une **session de connexion** et charge l'environnement de l'utilisateur cible |
+    | À quoi sert `./` ? | à exécuter un fichier **du répertoire courant**, sans le chercher dans les répertoires du **PATH** |
+    | Recherche publique ou privée ? | publique : accessible aux autres **si leur profil le permet** ; privée : réservée à son **propriétaire** |
+    | Pourquoi Emilie ne voit-elle pas les recherches « fixes » et « portables » ? | elles sont **privées** à glpi : le droit de lecture des recherches **publiques** ne donne pas accès aux recherches privées d'un autre compte |
+    | Pourquoi le demandeur des tickets importés est-il vide ? | les utilisateurs correspondants ne sont **pas encore importés** (ce sera fait au TP03) |
+    | Effet de « Éléments visualisés » = Non ? | ce **critère de recherche** n'est plus proposé |
+    | Que fait l'agencement « Divisé » ? | il présente **séparément** les actions suivi, tâche, solution, document et validation, au lieu d'un **menu déroulant unique** |
+    | Valeurs par défaut ou préférences personnelles : qui gagne ? | les **préférences de l'utilisateur** priment sur les valeurs par défaut globales |
+    | Que vérifier après l'enregistrement d'une clé GLPI Network ? | le message de **validité**, l'état **Enregistré** de la souscription et l'accès au **Marketplace** ; ne pas diffuser la clé |
+
 === "🧠 À retenir"
 
     | Notion | À retenir |
@@ -166,3 +218,5 @@ tags:
     | **Intitulés** | statuts, types, fabricants, modèles… : **Configuration > Intitulés** (ou **+** depuis une fiche) |
     | **Valeurs par défaut** vs **Mes préférences** | les préférences personnelles **priment** sur les valeurs par défaut |
     | Marketplace | clé **GLPI Network** + **proxy** si nécessaire |
+    | `su` ou `su -` | `su -` charge l'**environnement** de root et place dans `/root` |
+    | Import des tickets du TP | **25** tickets (21 nouveaux, 1 attribué, 2 résolus, 1 clos), demandeurs **vides** jusqu'au TP03 |

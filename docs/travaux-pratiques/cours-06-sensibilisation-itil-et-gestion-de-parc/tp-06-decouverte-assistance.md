@@ -15,6 +15,8 @@ tags:
 !!! warning "Corrigé reconstitué"
     Le support indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**. Les **comptages** de tickets dépendent du jeu de données : relève-les sur ta maquette.
 
+    **Complété par un corrigé de séance** (décembre 2026) : comptages relevés, modes opératoires des tickets 27 et 28, les 7 pièges et une fiche de révision (fin de l'onglet « ✅ Corrigé expliqué »).
+
 === "📋 Ce qui est demandé"
 
     **Le contexte :** après la gestion de parc, tu découvres l'**assistance** : création de tickets, **cycle de vie** d'un ticket, **base de connaissances**. Des tickets existent déjà.
@@ -130,6 +132,96 @@ tags:
     4. **Solution** (disquette **non** cochée) : le ticket 5 **et tous ses doublons** passent en **Résolu** (la solution est **propagée**).
     5. Clôture : approbation par les demandeurs, ou **Actions > Modifier > Statut = Clos** sur les tickets résolus.
 
+    ---
+
+    **📝 Compléments du corrigé de séance**
+
+    **Étape 3, les valeurs relevées sur la maquette** *(avec le ticket test n° 26 « Écran qui ne s'allume plus » de l'étape 2)*
+
+    | Question | Réponse |
+    |---|---|
+    | Nombre total de tickets | **26** (« De 1 à 26 sur 26 lignes », **sans** le filtre par défaut) |
+    | Nouveau / En attente | **0** / **0** |
+    | Attribués (En cours (Attribué)) | **23**, dont le ticket 26 |
+    | Résolus | **2** (n° 4 et n° 17) |
+    | Clos | **1** (n° 3) |
+    | Top 3 des catégories | « **sans** » catégorie (**12**) ; Matériels > Imprimantes (**5**) ; Serveurs > Serveur DHCP (**3**) |
+    | Top 3 des demandeurs | **Sophie Laurent** (6) ; **Cindy Martineau** (4) ; **Alexandre Martin** (3) |
+
+    Avec le filtre par défaut « Statut **est** Non résolu », la liste n'affiche que **23** tickets : les résolus et le clos sont **cachés**.
+
+    **Étapes 4-5** : catégorie de base de connaissances **Logiciels > Bureautique > Outlook** ; catégorie ITIL **Outlook** (ID 24 sur la maquette), enfant de Logiciels > Bureautique, visible dans l'interface simplifiée, pour un incident et pour une demande. Une catégorie **ITIL** classe les **tickets**, une catégorie de **base de connaissances** classe les **articles** : grâce au lien, un ticket Outlook propose d'abord les articles Outlook.
+
+    **Étape 7, le ticket 27 de Maxime Gagnon** : interface simplifiée (Accueil, Catalogue de services, Tickets, Réservations, FAQ) ; Type **Demande**, Urgence **Basse**, catégorie Logiciels > Bureautique > Word, matériel **Optiplex 3090-Sec_Comp**, lieu Service Comptabilité > Secrétariat Comptable.
+
+    **Étape 15** : l'article utilisé s'intitule **« Liste des raccourcis Excel, Word, Office365 »** (bouton **Utiliser cet article**). À l'étape 16, Maxime le voit dans sa **FAQ** : il y est publié et visible pour lui.
+
+    **Étape 17** : « Refuser » aurait **rouvert** le ticket ; « Approuver » le passe en **Clos** avec une date de fermeture.
+
+    **Étape 18** : le ticket 28 de Sophie Laurent est une **Demande**, catégorie **Serveurs > Serveurs de fichiers**, urgence Basse, lieu Service Commercial > Secrétariat Commercial.
+
+    **Étape 20, si l'article n'a pas été créé** : le formulaire prérempli n'a pas été **validé jusqu'au bout**. Rattrapage : **Outils > Base de connaissances > + Ajouter**, catégorie Serveurs, FAQ **Non**, sujet et contenu, cible **Groupe Centre de services**, puis lier l'article au ticket 28 depuis l'onglet **Éléments** de l'article. Contrôle : rechercher « vidéo » dans la base de connaissances.
+
+    **Étape 22, le nom réel de l'action** : dans cette version de GLPI, « Lier des tickets » s'appelle **« Associer objet ITIL »** (type Ticket, ticket **5**, lien **Duplique**). Le message **« Objet ITIL inconnu »** vient du ticket 5 lié à **lui-même** : sans conséquence (on peut décocher le 5 avant). Résultat : **10 tickets** Outlook, le ticket 5 affiche **9 lignes « Dupliqué par »** dans le bloc **Liaisons**. Solution commune : « Les serveurs de messagerie subissaient une mise à jour qui a demandé un redémarrage. Les serveurs sont de nouveau fonctionnels. » Puis **Actions > Modifier > Caractéristiques - Statut > Clos** sur les 10 tickets.
+
+    **Les 7 pièges de ce TP**
+
+    | Piège | Ce qu'il faut retenir |
+    |---|---|
+    | Filtre par défaut | la liste cache les **résolus et clos** (« Non résolu ») : retirer le critère **avant de compter** |
+    | Action massive | elle s'applique à **tout ce qui est coché** : le ticket test 26 s'est retrouvé en Outlook (12 au lieu de 11). Relire la liste avant **Envoyer**, puis remettre le 26 en **Matériels > Moniteurs** |
+    | Profil actif | un même compte peut avoir **plusieurs profils** (François Dubois, Ana Costa) : vérifier le profil en haut à droite. En Self-Service, pas de bouton **Tâche** → **menu utilisateur > Profils** → Technician / Hotliner |
+    | Public / privé | interrupteur **œil barré** = privé (bordure en **pointillés**) : le demandeur ne voit **jamais** un suivi privé |
+    | Article non validé | cocher « Enregistrer dans la base de connaissances » ne suffit pas : il faut **valider le formulaire** qui s'ouvre |
+    | Article sans cible | il est **« non publié »** : seuls son auteur et les admins le voient (bouton **Articles non publiés**) |
+    | Nom de l'action | « Lier des tickets » = **« Associer objet ITIL »** ; ne pas lier le ticket 5 à lui-même |
+
+    **Fiche de révision : effet de chaque action sur le statut**
+
+    | Action | Effet sur le statut |
+    |---|---|
+    | Créer le ticket | **Nouveau** |
+    | Attribuer à un technicien ou un groupe | **En cours (Attribué)** |
+    | Ajouter une tâche **avec une date planifiée** | **En cours (Planifié)** |
+    | Répondre (public ou privé), escalader, tâche **sans date** | **aucun changement** |
+    | Ajouter une solution | **Résolu** (+ date de résolution) |
+    | Le demandeur **approuve** | **Clos** (+ date de fermeture) |
+    | Le demandeur **refuse** | ticket **rouvert** (En cours) |
+    | Solution sur un ticket « dupliqué par » d'autres | les doublons passent **Résolu** aussi |
+
+    **Qui fait quoi**
+
+    | Profil | Dans le TP | Peut |
+    |---|---|---|
+    | Self-Service | Maxime Gagnon, Sophie Laurent | créer, suivre, approuver ses tickets ; lire la FAQ (interface simplifiée) |
+    | Hotliner (N1) | Thierry Nguyen, Ana Costa | prendre en charge, répondre, attribuer, escalader |
+    | Technician (N2) | François Dubois, Manon Chevallier | en plus : **tâches**, **solutions**, actions massives |
+    | Admin / Super-Admin (N3) | Pierre Pichon, ton compte | tout, dont la **configuration** (intitulés, catégories) |
+
+    **Les mots à savoir définir à l'oral**
+
+    | Terme | Définition |
+    |---|---|
+    | Incident | interruption ou dégradation d'un service (« Outlook ne reçoit plus les mails ») |
+    | Demande | requête standard, **sans panne** (« la liste des raccourcis Word ») |
+    | Problème | **cause inconnue** d'un ou plusieurs incidents : 10 tickets Outlook identiques = un problème à traiter |
+    | Escalade fonctionnelle / hiérarchique | vers un niveau **plus compétent** / vers un **responsable** pour une décision (délai, budget, priorité) |
+    | Base de connaissances / FAQ | articles de solutions réutilisables ; la FAQ = articles publiés pour les utilisateurs (« Placer dans la FAQ » = Oui) |
+    | Cible d'un article | **qui peut le lire** (utilisateur, groupe, profil, entité) ; sans cible : non publié |
+    | Doublon (Duplique) | même incident déclaré plusieurs fois : on lie, on résout **une seule fois** |
+
+    **Auto-test**
+
+    | Question | Réponse |
+    |---|---|
+    | Une réponse publique change-t-elle le statut ? | **Non** |
+    | Statut après une escalade N1 → N2 ? | **En cours (Attribué)**, inchangé |
+    | Comment reconnaître un suivi privé ? | **bordure pointillée** + **œil barré** |
+    | Pourquoi créer une catégorie Outlook ? | pour **analyser**, **attribuer** et proposer les **bons articles** |
+    | Qui fait passer un ticket de Résolu à Clos ? | le **demandeur** en approuvant (ou un technicien par action massive) |
+    | Que se passe-t-il quand on résout le ticket 5 ? | ses **9 doublons** passent Résolu automatiquement |
+    | Un article est invisible pour les autres : pourquoi ? | il n'a **pas de cible** (non publié) ou n'est pas dans la FAQ |
+
 === "🧠 À retenir"
 
     | Notion | À retenir |
@@ -143,3 +235,6 @@ tags:
     | Escalade **fonctionnelle** | N1 → N2 → N3 : change l'**attribution**, pas le statut |
     | Disquette dans la solution | crée un **article** de base de connaissances (FAQ ou non, cibles) |
     | Tickets **liés « Duplique »** | une solution sur le ticket principal **résout** tous les doublons |
+    | Filtre par défaut de la liste des tickets | « Statut **est** Non résolu » : il **cache** les résolus et les clos |
+    | Article **sans cible** | **non publié** : invisible pour les autres utilisateurs |
+    | « Lier des tickets » en GLPI 10 | l'action s'appelle **« Associer objet ITIL »** |

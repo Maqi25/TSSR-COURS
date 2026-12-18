@@ -15,6 +15,8 @@ tags:
 !!! warning "Corrigé reconstitué"
     Le support indique que la solution a été **rédigée lors de la migration** (aucun corrigé d'origine) : **à valider par un formateur**.
 
+    **Complété par un corrigé de séance** (décembre 2026) : plan d'adressage de la Comptabilité, schéma de câblage, modes opératoires des parties 10 à 15, erreurs rencontrées et check-list (fin de l'onglet « ✅ Corrigé expliqué »).
+
 !!! info "FusionInventory → inventaire natif"
     Depuis **GLPI 10**, l'inventaire est **intégré** (« GLPI Native Inventory ») et l'agent s'appelle **GLPI Agent**. Le plugin **FusionInventory**, cité dans le titre du module, est **obsolète**.
 
@@ -133,6 +135,36 @@ tags:
     glpi-agent --force
     ```
 
+    **Compléments du corrigé de séance**
+
+    *Windows, installation silencieuse* (pour déployer sur plusieurs postes, par GPO par exemple) :
+
+    ```powershell
+    msiexec /i GLPI-Agent-x.y-x64.msi /quiet SERVER="http://glpi.helptech.bzh/front/inventory.php" TAG="Helptech" RUNNOW=1
+    ```
+
+    *Windows, interface locale de l'agent* : `http://localhost:62354` → lien **Force an Inventory** (équivalent de `glpi-agent --force`).
+
+    *Linux, installation en une ligne puis contrôle du service* :
+
+    ```bash
+    sudo perl glpi-agent-x.y-linux-installer.pl --server="http://glpi.helptech.bzh/front/inventory.php" --tag="Helptech" --runnow
+
+    # configuration : /etc/glpi-agent/agent.cfg (ou un fichier de /etc/glpi-agent/conf.d/)
+    sudo systemctl restart glpi-agent
+    sudo systemctl status glpi-agent
+    sudo glpi-agent --force
+    ```
+
+    Sur Debian 12, sans `sudo` configuré : `su -` puis les mêmes commandes sans `sudo`.
+
+    | Commande | Ce qu'elle fait |
+    |---|---|
+    | `msiexec /i … /quiet` | installe le MSI **sans fenêtre** ; `SERVER`, `TAG` et `RUNNOW=1` remplacent les écrans de l'assistant |
+    | `perl …-linux-installer.pl --server=… --tag=… --runnow` | installe l'agent, écrit la configuration et lance un **premier inventaire** |
+    | `systemctl restart / status glpi-agent` | relance le **service** après une modification de `agent.cfg`, puis vérifie qu'il est **active (running)** |
+    | `glpi-agent --force` | envoie l'inventaire **tout de suite**, sans attendre la prochaine échéance |
+
 === "✅ Corrigé expliqué"
 
     **1. Plugin** : **Configuration > Plugins**, onglet **Installé**, icône d'activation de Data Injection → l'entrée apparaît dans **Outils**.
@@ -201,6 +233,128 @@ tags:
     - Contrôle : les postes arrivent dans **Parc > Ordinateurs** avec la source **« GLPI Native Inventory »**, et dans la liste des **agents**.
     - Un poste créé à la main est **dupliqué** ? Revoir les **règles d'import et de liaison** (**Administration > Règles**) pour rapprocher sur le **numéro de série** ou le **nom**.
 
+    ---
+
+    **📝 Compléments du corrigé de séance**
+
+    **Le plan d'adressage du service Comptabilité** (192.168.50.0/24, **VLAN 50**)
+
+    | Poste | Utilisateur | Matériel | Prise | Switch / port | IP (sur le PC ou le dock) | VLAN |
+    |---|---|---|---|---|---|---|
+    | Dir_Comp | Claire Bouchard | DELL XPS 17-Dir_Comp + dock WD19S 130W-Dir_Comp | P111-01 | Catalyst 9200-02 / Port10 | 192.168.50.11 | 50 |
+    | Sec_Comp | Maxime Gagnon | Optiplex 3090-Sec_Comp | P121-01 | Catalyst 9200-02 / Port11 | 192.168.50.21 | 50 |
+    | Comp01 | Sylvie Tremblay | Inspiron3030-Comp01 | P131-01 | Catalyst 9200-02 / Port13 | 192.168.50.32 | 50 |
+    | Comp02 | Jean-François Roy | Inspiron3030-Comp02 | P131-02 | Catalyst 9200-02 / Port14 | 192.168.50.33 | 50 |
+    | Comp03 | Emile Gagné | Inspiron3030-Comp03 | P131-03 | Catalyst 9200-02 / Port15 | 192.168.50.34 | 50 |
+    | Comp04 | Patrick Lavoie | Inspiron3030-Comp04 | P131-04 | Catalyst 9200-02 / Port16 | 192.168.50.35 | 50 |
+    | Comp05 | Isabelle Martin | Inspiron3030-Comp05 | P131-05 | Catalyst 9200-02 / Port17 | 192.168.50.36 | 50 |
+    | Comp06 | Michel Thibault | Inspiron3030-Comp06 | P131-06 | Catalyst 9200-02 / Port18 | 192.168.50.37 | 50 |
+    | Imprimante | groupe GG_Comptables | LaserJet Pro Color Pro 4302-comp | P131-07 | Catalyst 9200-02 / Port08 | 192.168.200.50 | **200** |
+
+    !!! danger "Piège : le fichier matériel n'est pas le même en PDF et en Excel"
+        En **PDF**, la ligne P131-01 porte l'IP **.31** et le port **12**. En **Excel**, le .31 et le port 12 sont sur la ligne de titre « Comptable », et P131-01 a l'IP **.32** et le port **13**. Le corrigé officiel parle des ports **13 à 18** : on retient donc **Excel + corrigé officiel** (ports 13 à 18, IP .32 à .37). À l'examen, si deux sources se contredisent : **choisis-en une**, applique-la **partout** et **écris ton choix** dans le compte rendu.
+
+    **Le câblage à reproduire : un seul câble par bureau**
+
+    Le téléphone IP **Cisco 7811** contient un petit **switch à 2 ports** : **eth01** part vers le mur (donc vers le switch du local technique), **eth02** alimente le PC du bureau.
+
+    ```mermaid
+    flowchart LR
+      SW["Catalyst 9200-02<br/>Port13 à 18<br/>VLAN 50 non taggué"] -- "câble de brassage" --- P["Prise murale<br/>P131-0X"]
+      P --- T1["Téléphone 7811<br/>eth01 · VLAN 50"]
+      T1 -. "switch interne" .- T2["Téléphone 7811<br/>eth02"]
+      T2 --- PC["PC eth01<br/>nom réseau + Helptech + IP"]
+    ```
+
+    Pour la **directrice**, le portable ne se branche pas en RJ-45 : il se pose sur le **dock WD19S**. C'est donc le **dock** qui porte le port eth01 relié à l'eth02 du téléphone, et l'**adresse IP**. Le portable est relié au dock dans l'onglet **Connexions**.
+
+    **Où se règle quoi ?**
+
+    | Port | Prise (connecteur) | Connecté à | Nom réseau / Helptech / IP | VLAN |
+    |---|---|---|---|---|
+    | Port du switch | - | se remplit **tout seul** | - | **Oui**, VLAN 50 non taggué |
+    | Téléphone **eth01** | **Oui**, P131-0X | **Switch / PortYY** | Non | **Oui**, VLAN 50 non taggué |
+    | Téléphone **eth02** | Non | rien (c'est le PC qui s'y branche) | Non | Non |
+    | PC **eth01** (ou dock eth01) | Non | **Téléphone / eth02** | **Oui** | Non |
+
+    !!! tip "Règle mnémotechnique"
+        « Le **mur** et le **switch** vont sur le **téléphone**, l'**identité IP** va sur le **PC**, le **VLAN** va aux **deux bouts** du câble qui part au switch. » Le lien se crée toujours **depuis le port de l'appareil qui se branche** : le PC choisit l'eth02 du téléphone, pas l'inverse.
+
+    **Partie 10, l'imprimante, mode opératoire**
+
+    1. **Parc > Imprimantes**, rechercher le n° d'inventaire **IMP-2407-0002** ; renommer en **LaserJet Pro Color Pro 4302-comp** ; lieu Comptables, statut **En utilisation**, groupe responsable + groupe **GG_Comptables**.
+    2. Onglet **Cartouches** : choisir chaque toner (noir, cyan, magenta, jaune) → **Installer**. Liste vide ? **Gestion > Cartouches** : ajouter le modèle d'imprimante aux **modèles compatibles** et vérifier le stock.
+    3. **Ports réseau > Port Ethernet > Ajouter** : nom **eth01**, n° 1, paire torsadée, 1 Gbit/s, connecteur **P131-07**, connecté à **Matériel réseau > Catalyst 9200-02 > Port08**. Bloc Nom réseau : nom **sans espace** (ex. `LaserJet-4302-comp`), domaine Helptech, IP **192.168.200.50**.
+    4. Onglet **VLAN** du port : **Vlan Imprimantes (200)**, non taggué, **Associer**. Le faire aussi sur le **Port08 du switch** (les Port06 et 07 l'ont déjà).
+    5. Onglet **Connexions** : type Ordinateur → l'ordinateur **serveur d'impression** de la maquette. Pour le trouver : ouvrir une autre imprimante en service (4302-Comm, 4302-Dir) → Connexions.
+
+    !!! info "Gestion unitaire ou globale ?"
+        En **gestion unitaire**, l'imprimante ne peut être reliée qu'à **un seul** ordinateur dans l'onglet Connexions ; en **gestion globale**, à plusieurs. Ici elle est en gestion unitaire et partagée **en réseau** (Port08, VLAN 200) : le corrigé de séance choisit de **ne pas** la relier aux PC des comptables (à la différence de l'énoncé, qui cite l'imprimante dans les connexions). Ce choix est à **expliquer au jury**.
+
+    **Partie 11, les comptables, mode opératoire**
+
+    1. **Téléphones** : **Parc > Téléphones**, filtre modèle 7811 et lieux Stock 27 / Stock 28 → **6 lignes** à renommer **Cisco IP Phone 7811-Comp01 à -Comp06**. Créer **7811-Dir_Comp** et **7811-Sec_Comp** (Cisco, Téléphone IP, Mod_Cisco_IP_Phone_7811, groupe GLPI_Helptech_N2-Poste de travail). Contrôle : « 7811-Comp » renvoie **6** lignes, « 7811-Comp01 » **une seule**.
+    2. **VLAN 50** (une seule fois) : **Configuration > Intitulés > VLAN**. La maquette n'a pas de TAG 50 (seulement 10, 20, 30, 90, 99, 100, 110, 150, 200, 250) → **+ Ajouter** « VLAN Comptabilité », **TAG ID 50**. Dans les listes, les VLAN s'affichent **par leur nom** : le **i** à côté montre le TAG ID.
+    3. **Fiche du PC** Inspiron3030-CompXX : utilisateur, lieu Comptables, statut **en service** (« Sur Parc » sur la maquette).
+    4. **Connexions du PC** : Moniteur → Ecran S2421HS-CompXX ; Téléphone → Cisco IP Phone 7811-CompXX. Vérifier que l'écran et le téléphone ont repris **l'utilisateur, le lieu et le statut**.
+    5. **Téléphone eth01** : Port Ethernet n° 1, paire torsadée, connecteur **P131-XX**, connecté à **Catalyst 9200-02 > PortYY**, **sans IP**. Puis onglet VLAN : VLAN Comptabilité, **Taggué décoché**, Associer.
+    6. **Téléphone eth02** : n° 2, **pas de prise, pas d'IP, « Connecté à » vide**. Le lien se fera depuis le PC.
+    7. **PC eth01** (créé par le gabarit) : connecteur **vide**, connecté à **Téléphone > 7811-CompXX > eth02**, nom réseau Inspiron3030-CompXX (GLPI le passe en **minuscules**, normal pour un nom DNS), domaine Helptech, IP du tableau.
+    8. **Port du switch** (clic sur le lien vert PortYY depuis le téléphone) : onglet VLAN → VLAN Comptabilité **non taggué**. Contrôle : « Taggué : Non », TAG ID 50.
+
+    !!! question "Pourquoi « non taggué » ?"
+        Le PC et le téléphone envoient des trames **sans étiquette 802.1Q** : le port du switch est en **mode access** dans le VLAN 50. Un VLAN **taggué** sert aux liens qui transportent **plusieurs VLAN** (trunk entre switchs, ou voix taggée).
+
+    **Partie 12, la directrice comptable (Claire Bouchard)**
+
+    1. **DELL XPS 17-Dir_Comp** (créé au TP04, en stock) : utilisatrice, lieu **Direction Comptable**, statut en service.
+    2. **Connexions** du portable : Moniteur → Ecran S2421HS-Dir_Comp ; Téléphone → 7811-Dir_Comp ; Périphérique → **WD19S 130W-Dir_Comp**. Mettre les trois en Direction Comptable, en service.
+    3. **Téléphone eth01** : connecteur **P111-01**, connecté à **Catalyst 9200-02 > Port10**, pas d'IP. S'il porte déjà le **Vlan Téléphone (150)** : le cocher → **Actions > Dissocier** (cela retire seulement le lien avec **ce port**), puis associer VLAN Comptabilité non taggué. **eth02** créé et laissé vide.
+    4. **Dock WD19S** (**Parc > Périphériques**) : utilisatrice, lieu, statut **en service** (pas En stock), fabricant **Dell** (pas Cisco). Port eth01 : paire torsadée, **pas de connecteur**, connecté à **7811-Dir_Comp > eth02** ; nom réseau XPS17-Dir_Comp, Helptech, **192.168.50.11**.
+    5. **Port10 du switch** : dissocier un éventuel Vlan Téléphone, associer VLAN Comptabilité non taggué. **Pas de VLAN** sur l'eth02 du téléphone, ni sur le dock, ni sur le portable : ce câble reste dans le bureau.
+
+    **Partie 13, le secrétaire comptable (Maxime Gagnon)** : même logique que les comptables, **sans dock**. Renommer l'Optiplex 3090 en stock en **Optiplex 3090-Sec_Comp** ; connexions écran + téléphone ; téléphone eth01 → **P121-01** → **Port11** (VLAN 50 non taggué, dissocier un éventuel Vlan Téléphone) ; PC eth01 → téléphone eth02, IP **192.168.50.21** ; Port11 du switch en VLAN Comptabilité seulement.
+
+    **Partie 14, les réglages de l'inventaire**
+
+    - Cocher **Activer l'inventaire**.
+    - Options d'import : volumes, lecteurs, moniteurs, périphériques, logiciels, imprimantes, antivirus, **actifs non gérés**, machines virtuelles.
+    - **Statut par défaut : En utilisation** (sinon les postes remontés arrivent **sans statut**), entité par défaut : entité racine, fréquence : **24 h**. **Sauvegarder** en bas de page.
+    - À dire au jury : depuis **GLPI 10**, l'inventaire est **natif** : plus besoin de FusionInventory. Les agents envoient leurs données à `/front/inventory.php` et la source de mise à jour devient **« GLPI Native Inventory »**.
+
+    **Partie 15, le résultat** : le serveur **srv-ad** (VMware) apparaît dans **Parc > Ordinateurs**, source **GLPI Native Inventory**, aussi visible dans **Administration > Inventaire > Agents**. Il n'a **pas de statut** s'il a remonté avant le réglage de la partie 14 : à corriger à la main.
+
+    **Les pièges rencontrés**
+
+    | Piège | Comment l'éviter / le corriger |
+    |---|---|
+    | Deux téléphones nommés « 7811-Comp01 » | après un renommage en série, chercher chaque nom (**1 ligne** attendue) ; l'onglet **Historique** donne l'ancien nom |
+    | PC branché directement sur le switch | le PC se connecte à l'**eth02 du téléphone** ; prise et port du switch vont sur l'**eth01 du téléphone** |
+    | Téléphone connecté à lui-même (eth01 → eth02) | eth01 va au switch ; eth02 reste **vide**, c'est le PC qui s'y branche |
+    | eth02 introuvable dans la liste du PC | il est **déjà occupé** (par le téléphone lui-même ou un actif non géré) : le libérer avec l'**icône rouge** |
+    | Bloc « Nom réseau » vidé après une déconnexion | revérifier nom, Helptech et IP après chaque sauvegarde (onglet **Noms réseau = 1**) |
+    | Pas de VLAN 50 dans la maquette | le créer dans **Configuration > Intitulés > VLAN** (nom + TAG ID) |
+    | VLAN mis d'un seul côté | le VLAN va aux **deux bouts** du câble vers le switch : téléphone eth01 **et** port du switch, nulle part ailleurs |
+    | Vlan Téléphone (150) déjà présent sur Port10 | le **dissocier du port** ; ne **jamais supprimer** le VLAN dans les intitulés, d'autres ports l'utilisent |
+    | Dir_Com / Dir_Comp, 9200-01 / 9200-02 | lire le nom **en entier** : « Com » = Commercial, « Comp » = Comptabilité |
+    | Port saisi sur un « Actif non géré » | vérifier en haut du formulaire à quel objet appartient le port (ou l'URL `unmanaged.php`) ; mettre l'actif parasite à la corbeille |
+    | Dock « En stock » avec fabricant Cisco | un WD19S est un dock **Dell**, **en service** une fois attribué |
+    | Numéros d'inventaire tous à UC-2612-0001 | un n° d'inventaire est **unique** : corriger en 0001 à 0007 et vérifier que le gabarit contient le motif **entre `< >`** |
+    | Statut par défaut vide (partie 14) | choisir **En utilisation** et sauvegarder |
+    | Data Injection : intitulés parasites | corriger « Sur Park », « Mod_Dell_S2412HS » créés par le CSV des moniteurs |
+
+    **Check-list finale**
+
+    - [ ] Catalyst 9200-02 : Port10, 11 et 13 à 18 reliés aux bons téléphones, en **VLAN Comptabilité [50] non taggué** ; Port08 en **Vlan Imprimantes [200]**.
+    - [ ] Chaque téléphone : eth01 = prise + port du switch + VLAN 50 ; eth02 = PC ou dock en face, avec son IP.
+    - [ ] Chaque PC (et le dock) : nom réseau, domaine Helptech, IP du tableau ; **aucune prise** sur son port.
+    - [ ] Connexions : écran + téléphone pour chaque PC ; dock + écran + téléphone pour le XPS 17.
+    - [ ] Utilisateur, lieu et statut **cohérents** sur PC, écran, téléphone et dock.
+    - [ ] Dock WD19S : en service, fabricant Dell.
+    - [ ] Numéros d'inventaire des ordinateurs **uniques**.
+    - [ ] **Administration > Inventaire** : activé, statut par défaut En utilisation, sauvegardé.
+    - [ ] srv-ad : statut renseigné, source GLPI Native Inventory ; agent Linux installé et poste remonté.
+
 === "🧠 À retenir"
 
     | Notion | À retenir |
@@ -212,3 +366,7 @@ tags:
     | Câblage | **prise murale → eth01 du téléphone**, **eth02 du téléphone → PC** ; vérifier le **VLAN** |
     | Inventaire natif | **Administration > Inventaire** + **GLPI Agent** → `/front/inventory.php` |
     | Doublons d'inventaire | **règles d'import et de liaison** (n° de série, nom) |
+    | Téléphone IP entre le mur et le PC | **eth01** = prise + port du switch + VLAN ; **eth02** = PC (le lien se crée **depuis le PC**) |
+    | VLAN **non taggué** | port en mode **access** : trames sans étiquette 802.1Q ; « taggué » = trunk, plusieurs VLAN |
+    | Statut par défaut de l'inventaire | **En utilisation**, sinon les postes remontés arrivent **sans statut** |
+    | Deux sources qui se contredisent | en **choisir une**, l'appliquer partout, **écrire** le choix |

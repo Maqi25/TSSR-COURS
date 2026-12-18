@@ -15,6 +15,8 @@ tags:
 !!! warning "Énoncé et corrigé reconstitués"
     Le support indique que l'**énoncé** et la **solution** ont été **rédigés lors de la migration** (le planning prévoyait ce TP sans en fournir le contenu) : **à valider par un formateur**.
 
+    **Complété par un exemple de restitution corrigée** (décembre 2026) : le contenu du diaporama, thème par thème, est à la fin de l'onglet « ✅ Corrigé expliqué ».
+
 === "📋 Ce qui est demandé"
 
     **Le principe d'un TP inversé :** tu fais **toi-même** la recherche documentaire **avant** le cours, puis tu **présentes** ce que tu as trouvé au groupe.
@@ -141,6 +143,105 @@ tags:
         - **Incident** ou **problème** : le problème est la **cause**.
         - « Tout changement passe au **CAB** » : **faux**, un changement **standard** est **pré-autorisé**.
         - **Prise en charge** ou **résolution** : deux délais différents.
+
+    ---
+
+    **🎤 Exemple de restitution corrigée** *(diaporama de 28 diapositives, « ITIL 4 au quotidien du support », décembre 2026)*
+
+    **Le fil rouge** : un **technicien support N1** de Helptech.bzh, groupe N1-Support dans GLPI. Environ **300 utilisateurs** sur **3 sites**, support ouvert du **lundi au vendredi, 7h30-19h00** (calendrier Cal_Helptech.bzh). **Tout passe par un ticket GLPI** (téléphone, portail, e-mail via le collecteur), avec une équipe en niveaux : N1-Support → N2 Serveurs et Réseau → N3 experts.
+
+    | Thème | La question posée | Les mots-clés |
+    |---|---|---|
+    | **A** · Niveaux de service | Que promet-on au client, et comment le mesure-t-on ? | SLA · SLR · OLA · UC · KPI · TTO / TTR |
+    | **B** · Incidents | Comment rétablit-on le service au plus vite ? | priorité · escalade · N0 à N3 · incident majeur |
+    | **C** · Changements | Comment modifie-t-on sans casser ? | types · RFC · autorité · risque · RACI |
+
+    **A · Les niveaux de service** *(pratique ITIL 4 : Service Level Management, fixer des objectifs clairs, fondés sur le métier, et les mesurer)*
+
+    ```mermaid
+    flowchart LR
+      CL["Client<br/>Service Comptabilité"] -- "SLR : besoin exprimé" --> FO["Fournisseur<br/>Service informatique Helptech"]
+      FO -- "SLA : accord documenté" --> CL
+      FO -- "OLA : accord interne" --> N2["Équipe interne<br/>N2 Serveurs et Réseau"]
+      FO -- "UC : contrat externe" --> OP["Prestataire externe<br/>Opérateur télécom"]
+    ```
+
+    - **KPI d'exemple** : **99,5 %** de disponibilité de la messagerie ; **90 %** des tickets pris en charge dans les délais ; **70 %** résolus dès le N1 ; satisfaction **4,2 / 5**. Piège : le **« SLA pastèque »**, vert dehors, rouge dedans (indicateurs au vert, utilisateurs mécontents).
+    - **TTO ≠ TTR** : ticket créé à **08:00**, pris en charge à **08:20** (TTO), résolu à **11:30** (TTR, compté **depuis la création**).
+    - **HO / HNO** : en heures **ouvrées** le chrono du SLA tourne ; en heures **non ouvrées** (nuit, week-end, fériés) il s'arrête, sauf **astreinte** prévue au SLA.
+
+    !!! example "Calcul en heures ouvrées"
+        Ticket créé le **vendredi à 17h30**, objectif : résolution en **4 h ouvrées**. Vendredi : **1h30** comptées (jusqu'à 19h00) ; samedi et dimanche : HNO, **0 h** ; lundi : **2h30** comptées à partir de 7h30. Échéance : **lundi 10h00**, et non vendredi 21h30.
+
+    **Dans GLPI** : Calendrier (Cal_Helptech.bzh : 7h30-19h, lun.-ven., 8 fériés) → **SLM** (Configuration > Niveaux de services, TTO et TTR) → **règle métier** qui applique le SLA au ticket → **ticket** avec échéances et barre de progression → **niveaux d'escalade** qui agissent avant l'échéance. Exemple : le ticket 29 « Pas d'accès à Internet » reçoit le SLA de résolution **4 h ouvrées**.
+
+    **B · Les incidents** *(pratique ITIL 4 : Incident Management, réduire l'impact négatif des incidents en rétablissant le service au plus vite)*
+
+    | Notion | Définition | Exemple Helptech |
+    |---|---|---|
+    | Événement | changement d'état significatif, pas forcément une panne | alerte de supervision : disque du serveur à **85 %** |
+    | Incident | interruption non planifiée ou baisse de qualité d'un service | ticket 29 « Pas d'accès à Internet » |
+    | Demande de service | action normale, prévue au catalogue : pas une panne | nouveau compte, écran supplémentaire |
+    | Problème | cause réelle ou potentielle d'un ou plusieurs incidents | les **10 tickets Outlook** liés au ticket 5 |
+
+    **Priorité = impact × urgence** (dans GLPI : **Configuration > Générale > Assistance**, matrice urgence × impact)
+
+    | Impact ↓ · Urgence → | Haute | Moyenne | Basse |
+    |---|---|---|---|
+    | **Haut** | P1 | P2 | P3 |
+    | **Moyen** | P2 | P3 | P4 |
+    | **Bas** | P3 | P4 | P5 |
+
+    | Priorité | TTO (délai d'exemple, HO) | TTR |
+    |---|---|---|
+    | **P1** Critique | 15 min | 4 h |
+    | **P2** Haute | 30 min | 8 h |
+    | **P3** Moyenne | 1 h | 2 j |
+    | **P4** Basse | 4 h | 5 j |
+    | **P5** Planifiable | 1 j | planifié |
+
+    Exemple : toute la compta sans Internet en pleine clôture = impact **moyen** × urgence **haute** = **P2**.
+
+    - **Niveaux** : **N0** accueil (prise d'appel, enregistrement, self-service) ; **N1** support (résolution rapide avec procédures, qualification, escalade) ; **N2** administrateurs (diagnostic approfondi) ; **N3** experts (architectes, éditeurs, constructeurs, opérateur). Plus on monte, plus l'expertise est **rare et coûteuse** et plus le délai **s'allonge** : le but est de résoudre le maximum **dès le N1** (KPI « résolution au premier niveau »).
+    - **Escalade fonctionnelle** : vers plus de compétence (ticket 29 : N1-Support → N2 Serveurs et Réseau → N3, l'opérateur). **Escalade hiérarchique** : on informe ou on fait décider la hiérarchie (échéance SLA menacée, décision ou moyens à valider, client ou impact sensible). Exemple : la responsable **Ji-Yeon Kim** ajoutée en **observatrice** par un niveau d'escalade du SLA. Les deux **se combinent** : le N2 travaille, la hiérarchie est informée.
+    - **Incident majeur** (plus d'Internet sur les 3 sites, messagerie coupée pour les 300 utilisateurs) : **coordinateur** désigné hors file normale, **équipe dédiée** N2/N3, **communication** régulière à heures fixes, **contournement d'abord**, puis un **problème** (revue post-incident, cause racine).
+    - **Les 9 étapes** : 1 identifier (appel, portail, e-mail : ticket 30) → 2 enregistrer (ticket GLPI) → 3 catégoriser (Réseau > Internet) → 4 prioriser (matrice → P2) → 5 diagnostic N1 (base de connaissances) → 6 escalader (→ N2, **facultatif** : la plupart des tickets se résolvent dès le N1) → 7 investiguer (box, switch, DNS…) → 8 résoudre → 9 clôturer (validation de l'utilisateur).
+
+    **C · Les changements** *(pratique ITIL 4 : Change Enablement, réussir un maximum de changements en maîtrisant les risques)*
+
+    - **Habiliter plutôt que contrôler** : contrôler = freiner, tout faire valider ; habiliter = **permettre vite**, risque maîtrisé. ITIL 4 (2019) parlait de « contrôle des changements » ; la pratique a été **renommée « habilitation »** (*change enablement*) par PeopleCert.
+
+    | Type | Principe | Qui autorise ? | Exemple Helptech |
+    |---|---|---|---|
+    | **Standard** | faible risque, procédure connue | **personne à chaque fois** : pré-autorisé une fois pour toutes | préparer le poste d'un nouvel arrivant de la compta (gabarit **Inspiron 3030**) |
+    | **Normal** | évalué puis autorisé | l'**autorité de changement** adaptée au risque (responsable, CAB…) | remplacer le switch **Catalyst 9200-02** de la compta |
+    | **Urgent** | au plus vite | une autorité d'urgence **restreinte** (**ECAB**), joignable vite | correctif de sécurité critique (type **Log4Shell**) |
+
+    Le parcours : **RFC** (quoi, pourquoi, risques, retour arrière) → **évaluation** (impact, risque, ressources) → **autorisation** → **planification** (calendrier des changements) → **mise en œuvre** (+ tests, retour arrière si échec) → **revue** (succès ? leçons apprises). Le **CAB** est un héritage d'ITIL v3, **plus obligatoire** en ITIL 4. Dans GLPI : **Assistance > Changements** (onglets Analyse, Plan, Validations).
+
+    **Le risque = probabilité × impact**
+
+    | Probabilité ↓ · Impact → | Faible | Moyen | Élevé |
+    |---|---|---|---|
+    | **Forte** | Modéré | Élevé | Critique |
+    | **Moyenne** | Faible | Modéré | **Élevé ★** |
+    | **Faible** | Faible | Faible | Modéré |
+
+    ★ = remplacer le switch Catalyst 9200-02 : probabilité **moyenne** (opération connue, mais VLAN **50** et **200** à reprendre), impact **élevé** (6 PC, téléphones IP, imprimante 4302-comp). Donc : changement **normal**, **autorisé**, fait **hors heures ouvrées**, avec **retour arrière**.
+
+    **La matrice RACI de la restitution** *(règle d'or : un seul A par ligne)*
+
+    | Activité | Technicien N1 | Admin N2 Réseau | Autorité de changement | Resp. J.-Y. Kim | Utilisateurs compta |
+    |---|---|---|---|---|---|
+    | Rédiger la RFC | **R** | C | - | **A** | I |
+    | Évaluer le risque | C | **R** | C | **A** | - |
+    | Autoriser le changement | - | C | **R/A** | I | - |
+    | Remplacer le switch | C | **R** | - | **A** | I |
+    | Tester et clôturer | **R** | **R** | I | **A** | C |
+
+    **Quatre confusions à éviter** : incident ≠ demande (une demande n'est pas une panne) ; incident ≠ problème (on répare ≠ on cherche la cause) ; prise en charge ≠ résolution (TTO ≠ TTR, deux engagements) ; « tout changement passe au CAB » est **faux** en ITIL 4 (le standard est pré-autorisé).
+
+    *Sources de la restitution* : AXELOS, *ITIL Foundation, ITIL 4 Edition* (TSO, 2019) ; PeopleCert, *ITIL 4 Practice Guides* (Service Level Management, Incident Management, Change Enablement) ; documentation GLPI (Teclib') ; support de cours, module « Sensibilisation ITIL et Gestion de Parc », TP05 à TP07.
 
 === "📘 Cours détaillé"
 
@@ -496,3 +597,6 @@ tags:
     | Changements | **standard** (pré-autorisé), **normal** (autorité), **urgent** (ECAB) |
     | Risque | **impact × probabilité** |
     | RACI | **un seul A** par activité |
+    | Calcul en heures ouvrées | vendredi 17h30 + **4 h ouvrées** (7h30-19h) → **lundi 10h00** |
+    | « SLA pastèque » | indicateurs **verts**, utilisateurs **mécontents** : mesurer aussi la satisfaction |
+    | Matrice P1 à P5 (exemple) | P1 : TTO **15 min** / TTR **4 h** ; P2 : 30 min / 8 h ; P3 : 1 h / 2 j |
