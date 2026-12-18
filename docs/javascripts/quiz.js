@@ -22,6 +22,10 @@
  *     "correctIndex": 1,
  *     "explanation": "DHCP distribue automatiquement une configuration IP aux postes du réseau."
  *   }
+ *
+ * PLUSIEURS RÉPONSES : remplacer "correctIndex" par "correctIndexes": [0, 2].
+ *   Les réponses deviennent des cases à cocher. Notation comme à l'examen :
+ *   (bonnes cochées − mauvaises cochées) / nombre de bonnes, jamais sous 0.
  * ---------------------------------------------------------------------
  */
 
@@ -88,7 +92,22 @@ window.TSSRQuiz = (function () {
       return;
     }
 
-    var answers = new Array(questions.length).fill(null);
+    function estMulti(q) { return Array.isArray(q.correctIndexes); }
+    function bonnes(q) { return estMulti(q) ? q.correctIndexes : [q.correctIndex]; }
+    function videReponses() {
+      return questions.map(function (q) { return estMulti(q) ? [] : null; });
+    }
+    function sansReponse(a) { return a === null || (Array.isArray(a) && !a.length); }
+    // points d'une question : 0 ou 1 (choix unique), fraction pour plusieurs réponses
+    function points(q, a) {
+      if (!estMulti(q)) return a === q.correctIndex ? 1 : 0;
+      var ok = 0, ko = 0;
+      a.forEach(function (i) { if (q.correctIndexes.indexOf(i) !== -1) ok++; else ko++; });
+      return Math.max(0, (ok - ko) / q.correctIndexes.length);
+    }
+    function arrondi(n) { return Math.round(n * 100) / 100; }
+
+    var answers = videReponses();
     var corrected = false;
 
     var wrap = document.createElement("div");
@@ -102,6 +121,12 @@ window.TSSRQuiz = (function () {
       var qTitle = document.createElement("p");
       qTitle.className = "tssr-q-title";
       qTitle.textContent = (qIndex + 1) + ". " + q.question;
+      if (estMulti(q)) {
+        var aide = document.createElement("em");
+        aide.className = "tssr-q-multi";
+        aide.textContent = " (plusieurs réponses possibles)";
+        qTitle.appendChild(aide);
+      }
       qBlock.appendChild(qTitle);
 
       var optionsWrap = document.createElement("div");
@@ -110,11 +135,14 @@ window.TSSRQuiz = (function () {
       q.options.forEach(function (optionText, oIndex) {
         var label = document.createElement("label");
         var input = document.createElement("input");
-        input.type = "radio";
-        input.name = "tssr-quiz-q" + qIndex;
+        input.type = estMulti(q) ? "checkbox" : "radio";
+        input.name = (config.containerId || "tssr-quiz") + "-q" + qIndex;
         input.value = oIndex;
         input.addEventListener("change", function () {
-          answers[qIndex] = oIndex;
+          if (!estMulti(q)) { answers[qIndex] = oIndex; return; }
+          var a = answers[qIndex], pos = a.indexOf(oIndex);
+          if (input.checked && pos === -1) a.push(oIndex);
+          if (!input.checked && pos !== -1) a.splice(pos, 1);
         });
         label.appendChild(input);
         label.appendChild(document.createTextNode(optionText));
@@ -141,7 +169,7 @@ window.TSSRQuiz = (function () {
     wrap.appendChild(histoEl);
 
     function correctQuiz() {
-      if (answers.indexOf(null) !== -1) {
+      if (answers.some(sansReponse)) {
         var ok = confirm(
           "Certaines questions n'ont pas de réponse sélectionnée. Corriger quand même ?"
         );
@@ -153,27 +181,32 @@ window.TSSRQuiz = (function () {
 
       questions.forEach(function (q, qIndex) {
         var labels = list.children[qIndex].querySelectorAll(".tssr-quiz-options label");
+        var a = answers[qIndex];
         labels.forEach(function (label, oIndex) {
           label.classList.remove("correct", "incorrect");
-          if (oIndex === q.correctIndex) {
+          var coche = estMulti(q) ? a.indexOf(oIndex) !== -1 : oIndex === a;
+          if (bonnes(q).indexOf(oIndex) !== -1) {
             label.classList.add("correct");
-          } else if (oIndex === answers[qIndex]) {
+          } else if (coche) {
             label.classList.add("incorrect");
           }
           label.querySelector("input").disabled = true;
         });
-        if (answers[qIndex] === q.correctIndex) score++;
-        if (q.explanation) {
+        var pts = points(q, a);
+        score += pts;
+        if (q.explanation || (estMulti(q) && pts > 0 && pts < 1)) {
           var ex = document.createElement("p");
           ex.className = "tssr-quiz-expl";
-          ex.textContent = "💡 " + q.explanation;
+          ex.textContent = (estMulti(q) && pts > 0 && pts < 1 ? "⚠️ Partiellement juste (" + String(arrondi(pts)).replace(".", ",") + " / 1). " : "") +
+            (q.explanation ? "💡 " + q.explanation : "");
           list.children[qIndex].appendChild(ex);
         }
       });
 
+      score = arrondi(score);
       var pct = Math.round((score / questions.length) * 100);
       resultEl.textContent =
-        "Score : " + score + " / " + questions.length + " (" + pct + " %)";
+        "Score : " + String(score).replace(".", ",") + " / " + questions.length + " (" + pct + " %)";
       resultEl.classList.add("show");
       histoEl.textContent = resumeHistorique(enregistrer(idQuiz, titreQuiz, score, questions.length));
       submitBtn.textContent = "Recommencer le quiz";
@@ -181,7 +214,7 @@ window.TSSRQuiz = (function () {
 
     function resetQuiz() {
       corrected = false;
-      answers = new Array(questions.length).fill(null);
+      answers = videReponses();
       resultEl.classList.remove("show");
       resultEl.textContent = "";
       submitBtn.textContent = "Corriger le quiz";

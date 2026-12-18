@@ -5,14 +5,21 @@
   affichage : on reprend tout de suite la copie locale du dernier habillage
   reçu (clé tssr-habillage-site, écrite par javascripts/habillage.js).
   Sans ça, la page s'affichait d'abord avec l'ancien thème, puis changeait.
+  Idem pour la couleur 🎨 (clé tssr-theme, écrite par javascripts/theme.js) :
+  les couleurs du site (theme.css) ne s'appliquent que si <html> porte
+  data-tssr-theme, et theme.js n'est chargé qu'en bas de page.
 #}
 {% block extrahead %}
   {{ super() }}
   <script>
     (function () {
+      var html = document.documentElement;
+      html.setAttribute("data-tssr-theme", "cyan");
       try {
         var h = localStorage.getItem("tssr-habillage-site");
-        if (h && /^[a-z0-9]+$/.test(h)) document.documentElement.setAttribute("data-tssr-habillage", h);
+        if (h && /^[a-z0-9]+$/.test(h)) html.setAttribute("data-tssr-habillage", h);
+        var t = localStorage.getItem("tssr-theme");
+        if (t && /^[a-z]+$/.test(t)) html.setAttribute("data-tssr-theme", t);
       } catch (e) {}
     })();
   </script>

@@ -82,7 +82,7 @@ extra_javascript:
   - javascripts/icones.js?v=20261105-3
   - javascripts/statuts.js?v=20261204-2
   - javascripts/filter.js
-  - javascripts/quiz.js?v=20261126-1
+  - javascripts/quiz.js?v=20261218-1
   # En-tête des modules de cours : étiquettes calculées, bouton Version PDF, numéros en pastille
   - javascripts/module-entete.js?v=20261212-2
   - javascripts/quiz-cours.js?v=20261126-1
