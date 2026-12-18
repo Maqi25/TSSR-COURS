@@ -442,11 +442,18 @@
 }
 
 /* Liens du menu latéral : léger glissement au survol */
+/* Seul le contenu glisse : le lien lui-même ne bouge pas. Un translateX
+   sur le lien faisait fuir son bord sous la souris, et un clic commencé
+   dans le lien pouvait se terminer dehors : le navigateur l'ignorait. */
 .md-nav__link {
-  transition: color 0.2s ease, transform 0.2s var(--tssr-ease);
+  transition: color 0.2s ease;
 }
 
-.md-nav__link:hover {
+.md-nav__link > * {
+  transition: transform 0.2s var(--tssr-ease);
+}
+
+.md-nav__link:hover > * {
   transform: translateX(3px);
 }
 

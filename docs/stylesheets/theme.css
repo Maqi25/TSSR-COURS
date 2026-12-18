@@ -147,12 +147,15 @@ html[data-tssr-theme] body[data-md-color-scheme="slate"] {
     font-size: 0.72rem;
     font-weight: 700;
     color: var(--tssr-nav-fg);
-    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--tssr-ease);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
 
+  /* Au survol, seul le contenu glisse de 3 px (règle .md-nav__link:hover > *
+     d'animations.css) : la zone cliquable reste fixe. Un translateX sur le
+     lien entier faisait « fuir » son bord sous la souris et le clic était
+     parfois perdu. */
   .md-sidebar--primary .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link:hover {
     background: rgba(255, 255, 255, 0.06);
-    transform: translateX(3px);
   }
 
   /* Bouton « sommaire » de Material : caché sur grand écran (le sommaire est à droite) */
@@ -788,6 +791,10 @@ html[data-tssr-theme] body[data-md-color-scheme="slate"] {
   .md-sidebar--secondary .md-nav--secondary .md-nav__link:hover {
     color: var(--tssr-nav-fg);
     background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* le texte glisse, le bouton reste en place (clic jamais perdu) */
+  .md-sidebar--secondary .md-nav--secondary .md-nav__link:hover > * {
     transform: translateX(3px);
   }
 
