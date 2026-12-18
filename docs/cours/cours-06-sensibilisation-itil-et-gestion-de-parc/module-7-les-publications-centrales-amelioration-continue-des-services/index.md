@@ -86,6 +86,42 @@ flowchart LR
 !!! tip "À retenir"
     **Roue** = l'amélioration qui avance · **pente** = la qualité qui monte · **cale** = le système qualité qui **garde l'acquis**.
 
+### 6. 📚 ITIL 4 : le modèle d'amélioration continue (nouveau support RES24_0070B)
+
+Dans ITIL 4, l'amélioration continue est à la fois un **composant du système de valeur** (présent à **tous** les niveaux) et une **activité de la chaîne de valeur**, « **Améliorer** » (voir le [module 1](../module-1-presentation-d-itil-et-gestion-de-parc/index.md)). Le référentiel la décrit avec un **modèle officiel en sept étapes** :
+
+```mermaid
+flowchart TD
+    E1["1 · Quelle est la vision ?<br/>vision, mission, buts métier"] --> E2["2 · Où sommes-nous actuellement ?<br/>évaluer le point de départ"]
+    E2 --> E3["3 · Où voulons-nous être ?<br/>cibles mesurables"]
+    E3 --> E4["4 · Comment y parvenir ?<br/>plan d'amélioration"]
+    E4 --> E5["5 · Agir<br/>exécuter les actions"]
+    E5 --> E6["6 · Y sommes-nous parvenus ?<br/>métriques et KPI"]
+    E6 --> E7["7 · Comment maintenir l'élan ?"]
+    E7 -->|"nouveau cycle"| E1
+```
+
+| Étape du modèle ITIL 4 | Équivalent PDCA | Exemple au support |
+|---|---|---|
+| 1 · **Quelle est la vision ?** | Plan | « Un support que les utilisateurs recommandent » |
+| 2 · **Où sommes-nous actuellement ?** | Plan (la **baseline**) | 55 % des tickets résolus en N1, satisfaction 6/10 |
+| 3 · **Où voulons-nous être ?** | Plan (cibles **mesurables**) | 75 % en N1 et 8/10 dans six mois |
+| 4 · **Comment y parvenir ?** | Plan | Base de connaissances, gabarits, formation |
+| 5 · **Agir** | Do | Rédiger les articles, former l'équipe |
+| 6 · **Y sommes-nous parvenus ?** | Check (**KPI**) | Mesurer le taux N1 et refaire l'enquête |
+| 7 · **Comment maintenir l'élan ?** | Act | Standardiser, puis repartir sur une nouvelle vision |
+
+💡 Le support le dit : on peut **préférer la roue de Deming**, plus simple à saisir, dont le fonctionnement est **exactement le même** sur le fond.
+
+**La roue de Deming, définitions du nouveau support** :
+
+- **Plan** : établir les **objectifs** et les processus nécessaires pour produire la valeur attendue ;
+- **Do** : réaliser les actions, **créer** le produit ou le service ;
+- **Check** : analyser les **retours** et les **métriques**, rechercher les **écarts** avec l'objectif ;
+- **Act** : **corriger** les écarts significatifs en cherchant leur **cause première** (*root cause*), et **standardiser**.
+
+👉 La cale « **Standard** » sous la roue : les acquis formalisés à chaque tour (procédures, référentiels) pour empêcher la roue de redescendre.
+
 ## 📝 Fiche de révision
 
 | Notion | À retenir |
@@ -96,6 +132,8 @@ flowchart LR
 | **CSF** | Facteur clé de succès |
 | **Baseline** | Point de départ mesuré |
 | **Métriques de service** | Les seules communiquées au client |
+| **Modèle ITIL 4** | 7 étapes : vision → où sommes-nous → où voulons-nous être → comment → agir → y sommes-nous → maintenir l'élan |
+| **Root cause** | Cause première d'un écart, recherchée à l'étape Act |
 
 ### ⚠️ Les pièges
 
@@ -108,6 +146,9 @@ flowchart LR
 
 ??? question "1. Les utilisateurs se plaignent du support. Applique le PDCA."
     **Plan** : mesurer la satisfaction actuelle (baseline) et viser un objectif · **Do** : actions (base de connaissances, formation, horaires) · **Check** : nouvelle enquête, KPI de délai · **Act** : garder ce qui marche, corriger le reste, et recommencer.
+
+??? question "2. Même situation, mais avec le modèle d'amélioration continue d'ITIL 4. Déroule les 7 étapes."
+    1 · **Vision** : un support réactif et apprécié · 2 · **Où sommes-nous ?** satisfaction actuelle, délais moyens (baseline) · 3 · **Où voulons-nous être ?** une cible chiffrée et datée · 4 · **Comment ?** plan d'actions · 5 · **Agir** · 6 · **Y sommes-nous parvenus ?** mesurer les KPI et refaire l'enquête · 7 · **Maintenir l'élan** : standardiser ce qui marche, puis un nouveau cycle. C'est le PDCA en plus détaillé.
 
 ## 🧠 Quiz — entraîne-toi
 
@@ -202,6 +243,28 @@ flowchart LR
     ],
     "correctIndex": 2,
     "explanation": "Plan → Do → Check → Act, then the cycle starts again."
+  },
+  {
+    "question": "Combien d'étapes compte le modèle d'amélioration continue d'ITIL 4 ?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "Sept étapes, de « Quelle est la vision ? » à « Comment maintenir l'élan ? ». Sur le fond, il fonctionne comme le PDCA."
+  },
+  {
+    "question": "Dans le modèle ITIL 4, à quelle étape mesure-t-on les KPI pour vérifier l'atteinte des cibles ?",
+    "options": [
+      "Où sommes-nous actuellement ?",
+      "Y sommes-nous parvenus ?",
+      "Quelle est la vision ?",
+      "Agir"
+    ],
+    "correctIndex": 1,
+    "explanation": "« Y sommes-nous parvenus ? » évalue les métriques et les KPI. « Où sommes-nous actuellement ? » mesure le point de départ (baseline)."
   }
 ]
 </script>

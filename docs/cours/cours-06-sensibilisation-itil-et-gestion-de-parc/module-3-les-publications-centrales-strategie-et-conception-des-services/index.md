@@ -227,6 +227,58 @@ flowchart LR
 | **Partenariat** | Engagement **à long terme** pour de nouvelles opportunités |
 | **ASP** | Fourniture **partielle ou totale** d'un service à partir de **son propre SI et de son réseau** |
 
+#### 📚 ITIL 4 : la pratique de gestion des niveaux de service (nouveau support RES24_0070B)
+
+**Objectif** : fixer des **objectifs clairs**, fondés sur les **besoins métier**, pour la performance des services · évaluer, piloter et gérer la fourniture des services au regard de ces objectifs · définir, documenter et gérer les niveaux de service.
+
+**SLA, définition ITIL 4** : accord **documenté** entre un fournisseur de services et un client, qui identifie les services requis et le niveau de service attendu. Il définit les **objectifs clés** et les **responsabilités** de chaque partie, et doit être **rattaché à un service du catalogue**. **KPI** (*Key Performance Indicator*) : indicateur clé qui mesure le fonctionnement d'un service.
+
+```mermaid
+flowchart LR
+    SLR["1 · SLR<br/>le client exprime<br/>ses besoins"] --> SLA["2 · SLA<br/>négocié puis signé<br/>(service du catalogue)"]
+    SLA --> OLA["3a · OLA<br/>équipes internes"]
+    SLA --> UC["3b · UC<br/>prestataires externes"]
+    OLA --> KPI["4 · KPI<br/>engagements tenus ?"]
+    UC --> KPI
+```
+
+!!! example "Exemple du support : la messagerie"
+    Le **SLA** engage la DSI à rétablir la messagerie en **4 heures**. L'**OLA** avec l'équipe système l'engage à intervenir en **2 heures** ; l'**UC** avec l'hébergeur l'engage à rétablir l'infrastructure en **1 heure**. 👉 Les engagements **internes et externes** doivent être **plus courts** que celui pris auprès du client.
+
+- Un SLA se **négocie** avec le client : il n'est **pas imposé** par la DSI.
+- 🍉 **L'effet pastèque** : des indicateurs **verts à l'extérieur**, mais un client **rouge à l'intérieur** (tous les KPI sont au vert, et pourtant les utilisateurs sont mécontents). Les SLA doivent refléter les **résultats attendus par le client**, pas seulement des mesures techniques.
+- **OLA** : pas de pénalité facturée à un collègue, d'où leur absence fréquente. **UC** : un vrai contrat commercial, avec des clauses de **responsabilité**, **confidentialité**, **réversibilité**, **résiliation** et des **pénalités** applicables.
+
+**Le contenu d'un SLA, version du nouveau support** (non exhaustif ; il n'existe **pas de modèle unique**, et un SLA doit rester **lisible** par le client, sans jargon) :
+
+| Rubrique | Contenu |
+|---|---|
+| **Identification** | Parties signataires, dates de validité, version du document |
+| **Description du service** | Service concerné (référence au **catalogue**), périmètre, **exclusions** |
+| **Horaires** | Heures de service, **heures ouvrées (HO)** et **non ouvrées (HNO)**, astreintes |
+| **Responsabilités** | Engagements du fournisseur et **obligations du client** |
+| **Niveaux de service** | Disponibilité, performance, délais de **prise en charge** et de **résolution** par priorité |
+| **Gestion des incidents et des changements** | Définition des priorités, **escalades**, **fenêtres de maintenance** |
+| **Mesure et reporting** | **KPI**, méthode de calcul, fréquence et destinataires des rapports |
+| **Pénalités et bonus** | Conséquences du non-respect des engagements |
+| **Révision** | Fréquence des **revues de service**, procédure de modification |
+
+**Les SLA sur le terrain** : pour un technicien, la gestion des niveaux de service, ce sont des **délais à tenir**.
+
+| Priorité | Délai de **prise en charge** (exemple) |
+|---|---|
+| **P1** | 15 minutes |
+| **P2** | 30 minutes |
+| **P3** | 2 heures |
+| **P4** | 8 heures |
+
+- Délais en **heures ouvrées (HO)** ; le SLA peut aussi couvrir les **heures non ouvrées (HNO)**.
+- ⚠️ **Prise en charge ≠ résolution** : **prendre en charge**, c'est attribuer le ticket et commencer à le traiter (premier contact avec l'utilisateur) ; **résoudre**, c'est **rétablir le service**. Deux engagements **distincts**, mesurés séparément.
+- Exemple : un ticket **P3** ouvert à **17 h 30**, heures ouvrées jusqu'à **18 h** : il reste 30 min ce soir, puis 1 h 30 le lendemain → prise en charge avant **9 h 30** le lendemain (si la journée commence à 8 h).
+- 👉 Dans GLPI : chaque SLA ou OLA a un **TTO** (*Time To Own*, prise en charge) et un **TTR** (*Time To Resolve*, résolution), décomptés selon un **calendrier**, avec des **niveaux d'escalade** automatiques ([module 13](../module-13-assistance-traitement-automatise-des-tickets/index.md)). Contrats dans **Gestion > Contrats** ; le catalogue prend la forme de **catégories** de tickets et de **formulaires**.
+
+**L'essentiel** : le SLA fixe le cadre du bon fonctionnement d'un service · le **SLA** est l'accord **signé**, le **SLR** la **demande initiale** · les **KPI** mesurent la qualité du service rendu.
+
 ### 4. Disponibilité, continuité, sécurité : le vocabulaire
 
 | Terme | Sens |
@@ -324,6 +376,10 @@ La formule à connaître :
 | **SPOF** | Point unique de défaillance, à supprimer |
 | **PCA / PRA** | Continuer / redémarrer |
 | **Sécurité** | Disponibilité, confidentialité, intégrité, authenticité, non-répudiation |
+| **KPI** | Indicateur clé : les engagements du SLA sont-ils tenus ? |
+| **Effet pastèque** | KPI au vert, utilisateurs mécontents : mesurer les résultats pour le client |
+| **Prise en charge / résolution** | TTO (attribuer, 1er contact) / TTR (service rétabli) : deux délais distincts |
+| **HO / HNO** | Heures ouvrées / heures non ouvrées |
 
 ### ⚠️ Les pièges
 
@@ -335,6 +391,8 @@ La formule à connaître :
 - **BPO** = on confie un **processus métier** (la paie) · **TMA** = on confie la **maintenance d'une application** · **KPO** = on fait appel à des **experts**.
 - **OLA** : souvent **sans pénalités** (contrat interne) · **UC** : **avec clauses juridiques** (prestataire externe).
 - **MTBSI = MTRS + MTBF** : temps de panne + temps de fonctionnement.
+- **Prise en charge ≠ résolution** : ce sont deux engagements du SLA, mesurés séparément (TTO et TTR dans GLPI).
+- Les délais de l'**OLA** et de l'**UC** doivent être **plus courts** que celui du **SLA**, sinon la DSI ne peut pas tenir sa promesse.
 
 ### ✏️ Entraîne-toi (clique pour voir la correction)
 
@@ -354,6 +412,12 @@ La formule à connaître :
 
 ??? question "5. L'entreprise confie toute sa paie à un prestataire. Puis elle engage un consultant expert en cybersécurité pour 3 mois. Nomme les deux options."
     La paie confiée à l'extérieur = **BPO** (sous-traitance d'un processus métier). Le consultant expert = **KPO** (appel à des connaissances externes).
+
+??? question "6. Le SLA promet de rétablir l'ERP en 6 h. L'équipe base de données s'engage sur 8 h, l'éditeur sur 4 h. Qu'est-ce qui ne va pas ?"
+    L'**OLA** de l'équipe base de données (**8 h**) est **plus long** que le **SLA** (**6 h**) : la DSI ne peut pas tenir sa promesse. Les engagements internes (OLA) et externes (UC) doivent être **plus courts** que le SLA. Il faut renégocier l'OLA (par exemple 3 h) ou le SLA.
+
+??? question "7. Tous les indicateurs du support sont au vert (95 % des tickets pris en charge dans les délais), mais l'enquête de satisfaction est catastrophique. Comment s'appelle ce phénomène, et que faire ?"
+    L'**effet pastèque** : vert dehors, rouge dedans. Les KPI mesurent la **prise en charge**, pas le **résultat** pour l'utilisateur. Il faut ajouter des indicateurs orientés **résultats** (délai de **résolution**, taux de réouverture, satisfaction) et en discuter en **revue de service** avec le client.
 
 ## 🧠 Quiz — entraîne-toi
 
@@ -580,6 +644,39 @@ La formule à connaître :
     ],
     "correctIndex": 0,
     "explanation": "SLA = Service Level Agreement, l'accord de niveau de service signé avec le client."
+  },
+  {
+    "question": "Le SLA promet 4 h pour rétablir la messagerie. Que doivent respecter l'OLA et l'UC ?",
+    "options": [
+      "Des délais plus longs, pour laisser de la marge",
+      "Des délais plus courts que les 4 h du SLA",
+      "Exactement 4 h chacun",
+      "Aucun délai : seul le SLA compte"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exemple du support : OLA 2 h avec l'équipe système, UC 1 h avec l'hébergeur. Les accords d'appui doivent être plus courts que l'engagement pris auprès du client."
+  },
+  {
+    "question": "Qu'appelle-t-on l'« effet pastèque » ?",
+    "options": [
+      "Un SLA signé sans OLA",
+      "Des indicateurs tous au vert alors que les utilisateurs sont mécontents",
+      "Une panne qui touche tous les sites",
+      "Un ticket qui change de couleur dans GLPI"
+    ],
+    "correctIndex": 1,
+    "explanation": "Vert dehors, rouge dedans : les SLA doivent refléter les résultats attendus par le client, pas seulement des mesures techniques."
+  },
+  {
+    "question": "Prendre en charge un ticket, c'est…",
+    "options": [
+      "Rétablir le service",
+      "Clôturer le ticket",
+      "L'attribuer et commencer à le traiter (premier contact avec l'utilisateur)",
+      "Ouvrir un problème"
+    ],
+    "correctIndex": 2,
+    "explanation": "Prise en charge (TTO dans GLPI) ≠ résolution (TTR) : deux engagements distincts, mesurés séparément."
   }
 ]
 </script>

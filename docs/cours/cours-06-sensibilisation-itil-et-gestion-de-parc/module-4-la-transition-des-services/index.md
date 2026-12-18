@@ -306,6 +306,81 @@ Les définitions de ce support : **R** = qui **réalise** la tâche · **A** = *
 - 📌 **l'important n'est pas une base qui contient beaucoup d'informations, mais une base qui est utilisée** ;
 - gérer la **promotion**, l'**information** et la **formation** sur les bases.
 
+### 7. 📚 ITIL 4 : l'habilitation des changements (nouveau support RES24_0070B)
+
+**Objectif** : définir comment les changements sont **évalués**, **autorisés** et **planifiés** avant leur mise en œuvre · périmètre défini par **chaque organisation** · trouver l'**équilibre** entre les **bénéfices** attendus et les **risques**.
+
+- **Changement** (ITIL 4) : **ajout, modification ou retrait** de tout élément (matériel, logiciel…) pouvant avoir un effet **direct ou indirect** sur les services. Il est formalisé par une **RFC** (*Request For Change*).
+- ITIL 4 a renommé la « gestion des changements » en **habilitation des changements** (*change enablement*) : le but est de **maximiser le nombre de changements réussis** en les **facilitant**, tout en maîtrisant les risques, et **non de freiner** les évolutions.
+- ⚠️ Ne confonds pas la **RFC d'ITIL** (*Request For Change*) avec les **RFC** (*Request For Comments*) qui normalisent les **protocoles réseau** (RFC 791 pour IPv4…).
+- 👉 Dans GLPI : **Assistance > Changements**, avec **analyse d'impact**, **plan de déploiement**, **plan de retour arrière** et **validations**.
+
+| Terme ITIL 4 | Définition |
+|---|---|
+| **CI** | Composant qui doit être **géré** pour fournir un ou plusieurs services |
+| **CMS** | Système de gestion des configurations : CI, **CMDB**, liens avec la base de connaissances… |
+| **Autorité de changement** | **Personne ou groupe** chargé d'**autoriser** un changement |
+| **CAB** | Comité **consultatif** qui évalue les changements **normaux** et donne un avis |
+| **ECAB** | Comité **restreint** qui autorise un changement **en urgence** |
+| **RFC** | Demande de changement |
+| **Calendrier des changements** | Planification des changements **normaux et standards** : évite les **conflits** et **informe** les utilisateurs |
+
+!!! info "CAB ou autorité de changement ?"
+    **CAB** et **ECAB** sont des termes **hérités d'ITIL v3**, toujours très répandus en entreprise. ITIL 4 parle plutôt d'**autorité de changement** : selon le **type** et le **risque**, l'autorisation peut venir d'**une personne**, d'**une équipe**, d'**un comité**, ou être **automatisée** (pipelines DevOps). Le CAB n'est donc **plus un passage obligé** pour tous les changements.
+
+**Les trois types de changements, version ITIL 4 :**
+
+| Type | Caractéristiques | Autorisé par | Exemple du support |
+|---|---|---|---|
+| **Normal** | **Planifié** · évaluation et suivi plus ou moins poussés selon les **risques**, la **complexité** et l'**effort** | Une **autorité de changement** (traditionnellement le **CAB**) | Ajouter une **baie de stockage** et **200 To** dans un centre de données (coûts, travaux en salle, migration de données) |
+| **Urgent** | À mettre en œuvre **dès que possible** : faille de sécurité, incident de criticité élevée | L'**autorité d'urgence** (**ECAB**) | Corriger la faille **Log4Shell** (CVE-2021-44228, décembre 2021) dans la bibliothèque Java **Log4j** : exécution de code à distance, exploitation massive |
+| **Standard** | **Pré-autorisé**, faible risque, bien maîtrisé et **documenté** | Personne à chaque fois : la validation technique est faite **une fois pour toutes** | Attribuer un **ordinateur de bureau avec deux écrans** à un nouveau collaborateur |
+
+- **Standard** : actions connues, documentées, **déjà réalisées et testées** · risques faibles · ressources et **coûts connus** · seule une **validation budgétaire** peut rester, gérée par le **demandeur** · déclenchement **clairement défini**. Des **formulaires prédéfinis** forment un **mini-catalogue** de changements pré-autorisés (installer un poste, configurer un serveur, remplacer une imprimante), souvent traités comme des **demandes de service**.
+- **Urgent** : urgence **exceptionnelle**, demandée par l'émetteur de la RFC · procédures **raccourcies** (documentation **après coup**, tests **réduits au minimum**) · **procédure de retour arrière obligatoire** · peut **désorganiser** d'autres services : il doit rester **rare**.
+
+**La gestion du risque** : **risque = impact × probabilité** de survenue.
+
+| Impact ↓ / Probabilité → | **Élevée** | **Moyenne** | **Faible** |
+|---|---|---|---|
+| **Élevé** | 1 | 2 | 3 |
+| **Moyen** | 2 | 3 | 4 |
+| **Faible** | 3 | 4 | 5 |
+
+*Matrice 3 × 3 d'exemple : 1 = risque le plus élevé.* Chaque organisation choisit sa **précision** (plus de lignes, de colonnes, de niveaux que rouge, orange, vert). 👉 Le **niveau de risque** détermine le **type** de changement et son **autorité** : risque faible et maîtrisé → changement **standard** ; risque élevé → évaluation **approfondie**.
+
+**La matrice RACI, définitions du nouveau support :**
+
+| Lettre | Rôle | Combien ? |
+|---|---|---|
+| **R** · *Responsible* (réalise) | Chargé de **réaliser** l'action pour le compte de A | **Au moins un** par action (plusieurs possibles) |
+| **A** · *Accountable* (rend des comptes) | **Autorise** l'action, rend compte de son avancement, en **assume la responsabilité** | **Un seul** par action |
+| **C** · *Consulted* (est consulté) | Donne un **avis** pendant l'action, qui doit être **pris en compte** | Optionnel |
+| **I** · *Informed* (est informé) | Prend connaissance de l'action, de son déroulement et de son **résultat** | Optionnel |
+
+La RACI n'est **pas propre à ITIL** (gestion de projet, autres référentiels). Règle d'or : **un seul A par activité** ; si plusieurs personnes sont « accountable », **personne ne l'est vraiment**.
+
+**Exemple du support : installer une solution GLPI** (volontairement réduit, pédagogique) :
+
+| Activité | Resp. infrastructure | Équipe système | Équipe réseau | Équipe support | Client |
+|---|---|---|---|---|---|
+| Installation du serveur en centre de données | **A** | R | I | C | I |
+| Installation et configuration du système | **A** | R | C | I | |
+| Installation de la base de données | **A** | R | | I | |
+| Installation et configuration de GLPI | I | **R, A** | | I | |
+| Tests de GLPI | I | **R, A** | | C | |
+| Recette client | I | I | | **A** | R |
+| Mise en production | C | R | I | **R, A** | R |
+
+*Dans les lignes incomplètes, la colonne vide est déduite de l'ordre des lettres du tableau d'origine.*
+
+!!! warning "Vérifie toujours : un A et au moins un R par ligne"
+    Le support demande de contrôler qu'il y a **un seul A** et **au moins un R** sur chaque ligne. Lis la ligne **« Recette client »** : le **client réalise** la recette (**R**), l'**équipe support** en **répond** (**A**). Et quand une équipe porte **« R, A »**, elle fait le travail **et** en répond.
+
+**L'essentiel** : trois types (urgent, normal, standard) · les changements **standards pré-autorisés** délivrent vite des services maîtrisés · le **risque** = impact × probabilité · une bonne gestion des **CI** est essentielle : **sans CMDB à jour**, impossible d'évaluer l'impact d'un changement (on ne sait pas quels services dépendent du CI modifié).
+
+👉 La chaîne logique d'ITIL 4 à retenir : **événement → incident → problème → erreur connue → changement** (voir le [module 6](../module-6-les-publications-centrales-exploitation-des-services/index.md)).
+
 ## 📝 Fiche de révision
 
 | Notion | À retenir |
@@ -319,6 +394,10 @@ Les définitions de ce support : **R** = qui **réalise** la tâche · **A** = *
 | **DML** | Bibliothèque des logiciels et licences de référence |
 | **Push / pull** | Envoyé / mis à disposition |
 | **SKMS** | Système de gestion de la connaissance |
+| **Habilitation des changements** | Nom ITIL 4 de la gestion des changements : faciliter les changements réussis |
+| **Autorité de changement** | Qui autorise : personne, équipe, comité ou automate selon le risque |
+| **Risque** | Impact × probabilité · il fixe le type de changement |
+| **RACI** | Un seul A par activité, au moins un R |
 
 ### ⚠️ Les pièges
 
@@ -329,6 +408,9 @@ Les définitions de ce support : **R** = qui **réalise** la tâche · **A** = *
 - **CMDB** = la base · **CMS** = les outils qui **fédèrent plusieurs CMDB** · **DML** = le coffre des **logiciels et licences**.
 - L'**évaluation des changements** est **indépendante** de la gestion des changements.
 - Priorité **5** (très faible) = changement **standard / planifié** ; priorités **1-2** = **urgent**.
+- **Priorité** = impact × **urgence** · **risque** = impact × **probabilité** : deux matrices différentes.
+- **RFC** en ITIL = *Request For Change* · **RFC** en réseau = *Request For Comments* (les normes des protocoles).
+- Un changement **urgent** sans **plan de retour arrière**, c'est une faute : il est **obligatoire**.
 
 ### ✏️ Entraîne-toi (clique pour voir la correction)
 
@@ -343,6 +425,12 @@ Les définitions de ce support : **R** = qui **réalise** la tâche · **A** = *
 
 ??? question "4. Rédige les 7 R de la RFC « installer un antivirus sur les 50 postes de la compta »."
     **Raised** : le responsable sécurité · **Reason** : postes non protégés · **Return** : moins d'infections, conformité · **Risks** : ralentissements, conflit avec un logiciel métier · **Resources** : licences, 1 technicien, 2 jours · **Responsible** : le chef de projet DSI · **Relationship** : lien avec la migration Windows prévue le mois suivant.
+
+??? question "5. Classe ces changements : a) préparer le poste d'une nouvelle arrivante (procédure écrite, testée 50 fois) · b) migrer la messagerie vers le cloud · c) corriger ce soir une faille exploitée sur le VPN."
+    a) **Standard** : pré-autorisé, documenté, sans risque particulier (souvent via un **formulaire** du catalogue) · b) **Normal** : coûts, risques, migration de données → évaluation par une **autorité de changement** (CAB) · c) **Urgent** : autorisé par l'**ECAB**, tests réduits, documentation après coup, **retour arrière obligatoire**.
+
+??? question "6. Un changement a un impact élevé s'il échoue, mais une probabilité d'échec faible. Quel est son niveau de risque dans la matrice 3 × 3 du support ?"
+    Impact **élevé** × probabilité **faible** → niveau **3** (risque moyen). Il ne sera pas pré-autorisé comme un standard : il demande une **évaluation**, mais pas forcément la plus lourde.
 
 ## 🧠 Quiz — entraîne-toi
 
@@ -536,6 +624,61 @@ Les définitions de ce support : **R** = qui **réalise** la tâche · **A** = *
     ],
     "correctIndex": 1,
     "explanation": "ECAB = Emergency Change Advisory Board."
+  },
+  {
+    "question": "Comment ITIL 4 appelle-t-il l'ancienne « gestion des changements » ?",
+    "options": [
+      "Le contrôle des versions",
+      "L'habilitation des changements (change enablement)",
+      "La gestion des mises en production",
+      "Le catalogue de services"
+    ],
+    "correctIndex": 1,
+    "explanation": "Change enablement : maximiser le nombre de changements réussis en les facilitant, tout en maîtrisant les risques."
+  },
+  {
+    "question": "En ITIL 4, qui autorise un changement normal ?",
+    "options": [
+      "Toujours le CAB, sans exception",
+      "Une autorité de changement : personne, équipe, comité ou automate selon le risque",
+      "Le demandeur lui-même",
+      "Personne : il est pré-autorisé"
+    ],
+    "correctIndex": 1,
+    "explanation": "CAB et ECAB sont hérités d'ITIL v3. ITIL 4 parle d'autorité de changement, adaptée au type et au risque."
+  },
+  {
+    "question": "Comment se calcule le risque d'un changement ?",
+    "options": [
+      "Impact × urgence",
+      "Impact × probabilité de survenue",
+      "Coût × durée",
+      "Nombre de CI × nombre d'utilisateurs"
+    ],
+    "correctIndex": 1,
+    "explanation": "Risque = impact × probabilité. La priorité, elle, croise impact et urgence."
+  },
+  {
+    "question": "La correction en urgence de la faille Log4Shell (Log4j, décembre 2021) est un exemple de changement…",
+    "options": [
+      "Standard",
+      "Normal",
+      "Urgent",
+      "Récurrent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Faille exploitée massivement : changement urgent, autorisé par l'ECAB, avec retour arrière obligatoire."
+  },
+  {
+    "question": "Dans une matrice RACI, combien de « A » par activité ?",
+    "options": [
+      "Aucun",
+      "Un seul",
+      "Au moins deux",
+      "Autant que de R"
+    ],
+    "correctIndex": 1,
+    "explanation": "Un seul A (celui qui autorise et en répond) et au moins un R (celui qui réalise). Si plusieurs sont accountable, personne ne l'est."
   }
 ]
 </script>
